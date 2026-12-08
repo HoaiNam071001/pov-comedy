@@ -18,6 +18,8 @@ Series video hài **"một tình huống – nhiều góc nhìn"**: cùng một 
 | [docs/kien-truc.html](docs/kien-truc.html) | Bộ sơ đồ tương tác: hệ thống, sản xuất, quy trình dev, repo, dữ liệu, lộ trình, giao diện (mở bằng trình duyệt) |
 | [docs/04-the-gioi-va-du-lieu.md](docs/04-the-gioi-va-du-lieu.md) | Thế giới 3D, mô hình dữ liệu, lưu trữ local → web, công cụ & kho asset |
 | [docs/05-tao-hinh-dau-tien.md](docs/05-tao-hinh-dau-tien.md) | Các bước và prompt mẫu để ra tạo hình nhân vật đầu tiên |
+| [docs/06-tinh-nang.md](docs/06-tinh-nang.md) | Bản đồ tính năng người xem, cộng đồng, studio và công nghệ web 3D |
+| [docs/prototype/the-gioi-3d.html](docs/prototype/the-gioi-3d.html) | Bản thử viewer 3D: khu phố, văn phòng, POV trực tiếp, lưới 4 POV, timeline |
 | [characters/_template/character-bible.md](characters/_template/character-bible.md) | Mẫu hồ sơ nhân vật |
 
 ## Cấu trúc thư mục
