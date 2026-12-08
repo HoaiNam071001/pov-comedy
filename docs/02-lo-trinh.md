@@ -47,7 +47,7 @@ Mục tiêu: có repo, mô hình dữ liệu và quy ước để mọi bước 
 
 Mục tiêu: chốt phong cách, dựng 4–5 nhân vật/đồ vật 3D có xương và giọng.
 
-- [ ] Chốt 4 quyết định: engine (đề xuất Blender), render (thuần 3D cho MVP), giọng (người thật + AI), phong cách (hoạt hình low-poly)
+- [x] Chốt 4 quyết định: engine Blender, render thuần 3D cho MVP, giọng người thật + AI, phong cách hoạt hình chi tiết theo Máy in già (xem `decisions.md`)
 - [ ] Chốt danh sách nhân vật: Máy in già, Sếp Hùng, Minh, + 1–2 (ví dụ Ghế xoay)
 - [ ] Mỗi nhân vật đi đủ 6 bước: hồ sơ → concept → sheet → ảnh→3D → chỉnh & rig → giọng & duyệt
 - [ ] Cập nhật `data/characters/*.json` (prompt, media, voiceId)

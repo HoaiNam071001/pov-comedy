@@ -8,3 +8,4 @@ Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** 
 - **2026-12-08** – Prototype viewer 3D (POV trực tiếp, lưới 4 POV, timeline) theo phong cách Ghosthand; bản đồ tính năng. Chạy thử headless OK, chưa thử tay.
 - **2026-12-08** – Hướng dẫn tạo hình chất lượng cao.
 - **2026-12-08** – Quy tắc dự án: CLAUDE.md, skill, hook trạng thái, check-docs, CI. validate + check-docs OK.
+- **2026-12-08** – Chốt 4 quyết định GĐ 1 (Blender, render thuần 3D, giọng người thật + AI, phong cách hoạt hình chi tiết theo Máy in già); ghi `decisions.md`, tick lộ trình. Kiểm tra: validate + check-docs OK.
