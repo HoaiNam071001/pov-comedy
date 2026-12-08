@@ -3,7 +3,7 @@
 // Chỉ nghe localhost, chỉ đọc trong media/, lệnh mở app cần token trong trang (chống trang web lạ gọi vào).
 import { createServer } from 'node:http';
 import { createReadStream, realpathSync, existsSync } from 'node:fs';
-import { readdir, stat, readFile } from 'node:fs/promises';
+import { readdir, stat, lstat, readFile } from 'node:fs/promises';
 import { execFile, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import path from 'node:path';
@@ -35,15 +35,23 @@ function send(res, code, body, type = 'application/json') {
   res.end(typeof body === 'string' ? body : JSON.stringify(body));
 }
 
-async function list(rel) {
-  const dir = safePath(rel);
-  if (!dir || !(await stat(dir)).isDirectory()) return null;
-  const names = (await readdir(dir)).filter((n) => !n.startsWith('.'));
-  const items = await Promise.all(names.map(async (name) => {
-    const s = await stat(path.join(dir, name));
-    return { name, dir: s.isDirectory(), size: s.size, mtime: s.mtimeMs };
-  }));
-  return items.sort((a, b) => b.dir - a.dir || a.name.localeCompare(b.name));
+// Duyệt đệ quy toàn bộ media/, trả danh sách phẳng (bỏ file ẩn); giới hạn để không treo khi thư mục quá lớn
+const MAX_FILES = 5000;
+async function walk(dir, rel, out) {
+  for (const name of await readdir(dir)) {
+    if (name.startsWith('.') || out.length >= MAX_FILES) continue;
+    const abs = path.join(dir, name);
+    const s = await lstat(abs);
+    if (s.isSymbolicLink()) continue; // không đi theo symlink: tránh vòng lặp và thoát ra ngoài media/
+    const r = rel ? rel + '/' + name : name;
+    if (s.isDirectory()) await walk(abs, r, out);
+    else out.push({ path: r, name, folder: rel, size: s.size, mtime: s.mtimeMs });
+  }
+}
+async function listAll() {
+  const out = [];
+  await walk(MEDIA, '', out);
+  return out;
 }
 
 // Đọc docs/02-lo-trinh.md (giai đoạn + việc) và docs/tasks/checks.md (việc chờ thử tay) thành JSON cho tab Kế hoạch
@@ -113,10 +121,7 @@ const server = createServer(async (req, res) => {
       const html = (await readFile(path.join(HERE, 'index.html'), 'utf8')).replace('__TOKEN__', TOKEN);
       return send(res, 200, html, 'text/html; charset=utf-8');
     }
-    if (url.pathname === '/api/list') {
-      const items = await list(url.searchParams.get('dir') || '');
-      return items ? send(res, 200, items) : send(res, 404, { error: 'Không có thư mục này' });
-    }
+    if (url.pathname === '/api/files') return send(res, 200, await listAll());
     if (url.pathname === '/api/plan') {
       const [plan, checks] = await Promise.all([
         readFile(path.join(ROOT, 'docs/02-lo-trinh.md'), 'utf8'),
