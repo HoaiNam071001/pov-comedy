@@ -36,7 +36,7 @@ node scripts/check-docs.mjs
 # GĐ 4+: pnpm -r typecheck && pnpm -r test && pnpm -r build
 ```
 
-Lỗi thì sửa đến khi qua; không qua được thì báo người dùng kèm output. Giao diện / 3D: mở trang xem thử (cả theme sáng và tối nếu có), chụp màn hình bằng Playwright nếu chạy được, đọc lỗi console. Việc cần người dùng thử tay (máy thật, điện thoại, Blender) → ghi vào `docs/tasks/checks.md`.
+Lỗi thì sửa đến khi qua; không qua được thì báo người dùng kèm output. Giao diện / cảnh: mở trang xem thử (cả theme sáng và tối nếu có), chụp màn hình bằng Playwright nếu chạy được, đọc lỗi console. Việc cần người dùng thử tay (máy thật, điện thoại, Blender) → ghi vào `docs/tasks/checks.md`.
 
 Sau đó chạy skill `senior-review` trên diff và sửa những gì nó tìm thấy.
 

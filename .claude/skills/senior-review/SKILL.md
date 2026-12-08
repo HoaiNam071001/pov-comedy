@@ -1,6 +1,6 @@
 ---
 name: senior-review
-description: Tự review diff hiện tại theo chuẩn senior của dự án trước khi commit (hoặc khi người dùng nói "review", "rà code", "kiểm tra chất lượng"). Đúng / an toàn trước, rồi dữ liệu, kiến trúc, hiệu năng 3D, test, UI. Sửa luôn chỗ rõ ràng, hỏi chỗ cần người dùng chọn.
+description: Tự review diff hiện tại theo chuẩn senior của dự án trước khi commit (hoặc khi người dùng nói "review", "rà code", "kiểm tra chất lượng"). Đúng / an toàn trước, rồi dữ liệu, kiến trúc, hiệu năng cảnh, test, UI. Sửa luôn chỗ rõ ràng, hỏi chỗ cần người dùng chọn.
 ---
 
 # Review kiểu senior
@@ -9,7 +9,7 @@ Phạm vi: `git diff` + `git diff --cached` + file mới chưa track. Đọc dif
 
 ## 1. Đúng & an toàn (phải sửa)
 
-- Nhánh lỗi: lỗi bị nuốt, `await` thiếu, `undefined` chạy vào cảnh 3D, mảng rỗng vs thiếu trường.
+- Nhánh lỗi: lỗi bị nuốt, `await` thiếu, `undefined` chạy vào cảnh, mảng rỗng vs thiếu trường.
 - Không lộ bí mật: khoá API, `.env`, token không nằm trong code / dữ liệu / commit.
 - Không commit `media/`, file > 5 MB, file build.
 - Dữ liệu người dùng / URL (`?t=`, `?pov=`) được kiểm trước khi dùng; nội dung từ dữ liệu chèn vào HTML phải escape.
@@ -24,16 +24,16 @@ Phạm vi: `git diff` + `git diff --cached` + file mới chưa track. Đọc dif
 ## 3. Kiến trúc (nên sửa)
 
 - Trạng thái cảnh là hàm thuần của `t` – không cộng dồn theo khung hình.
-- Đúng lớp: logic thuần không import React / three / store; component không tự đổi state chung.
+- Đúng lớp: logic thuần không import React / store; component không tự đổi state chung.
 - Một file một việc: diff đưa file vượt ~300 dòng hoặc thêm tính năng thứ hai vào một file → **phải sửa** (tách). Hàm > ~60 dòng nhiều nhánh → tách có tên.
-- Không hard-code nhân vật / thoại / toạ độ POV trong code – lấy từ dữ liệu / `pov_eye`.
+- Không hard-code nhân vật / thoại / toạ độ POV trong code – lấy từ dữ liệu.
 - Dùng lại thành phần sẵn có; hai chỗ giống nhau → gom. Không code chết, không TODO vô chủ.
 
-## 4. Hiệu năng 3D (nên sửa)
+## 4. Hiệu năng cảnh (nên sửa)
 
-- Không `new` object / geometry / material trong `useFrame` hay render; không `setState` trong `useFrame`.
-- `dispose` texture / geometry tự tạo; model qua `useGLTF` + preload; `Suspense` có fallback.
-- Ngân sách: nhân vật web ≤ 20k tam giác, texture 1K, cảnh ≤ ~10 MB; số đèn có bóng tối thiểu.
+- Không tạo đối tượng mới trong vòng lặp mỗi khung hình; không `setState` mỗi khung.
+- Giải phóng tài nguyên tự tạo; ảnh có trạng thái đang tải / lỗi.
+- Ngân sách: mỗi ảnh nhân vật ≤ ~1 MB trên web, ảnh nền ≤ 2K; ảnh lớn dùng bản nén (webp).
 
 ## 5. Test (phải có cho logic mới)
 

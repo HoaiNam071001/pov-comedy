@@ -2,6 +2,8 @@
 
 _Cập nhật: 12/2026. Công cụ AI thay đổi rất nhanh — nên kiểm tra lại giá và tính năng trước khi chốt._
 
+> **Lưu ý (2026-12-08):** dự án đã **bỏ hướng 3D** (xem `docs/tasks/decisions.md`). Các phần nói về dựng 3D / Blender / rig (mục 2–3 và các ghi chú liên quan) là phân tích ban đầu, giữ để tham khảo; hướng đang làm là 2D motion-comic từ character sheet.
+
 ## 1. Ý tưởng cốt lõi
 
 - Một tình huống, nhiều POV (kiểu "Rashomon" phiên bản hài công sở).

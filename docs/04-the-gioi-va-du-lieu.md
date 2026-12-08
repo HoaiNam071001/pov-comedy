@@ -95,17 +95,16 @@ Chạy trước mỗi lần commit.
 
 - `data/`: Git + GitHub (đã có lịch sử).
 - `media/`: ổ ngoài + Google Drive (hoặc R2 khi lên web). Giữ ít nhất 2 bản.
-- File dự án gốc (`.blend`, project Unreal): để trong `media/source/` hoặc thư mục riêng, cũng backup 2 nơi.
+- File dự án gốc (nếu có, vd project dựng video): để trong `media/source/`, cũng backup 2 nơi.
 
 ## 7. Công cụ & kho asset
 
-**3D**: Blender, Unreal Engine 5, Meshy / Tripo / Hunyuan3D (đồ vật từ ảnh), Mixamo, Cascadeur.
+**Ảnh**: Codex (Luna) sinh ảnh, rembg tách nền, Krita / Photoshop chỉnh tay.
 
-**Kho asset 3D**:
-- Quixel Megascans trên Fab — miễn phí toàn bộ từ 11/2026, giấy phép Fab Standard dùng được trong mọi engine/công cụ.
-- Poly Haven, ambientCG — HDRI, texture, model CC0.
-- Kenney, Quaternius — low-poly CC0, hợp cho bản web nhẹ.
-- Sketchfab, BlenderKit — kiểm tra giấy phép từng model.
+**Kho asset ảnh**:
+- Kenney, Quaternius — CC0 (icon, UI, vật dụng 2D).
+- Poly Haven, ambientCG — texture, HDRI CC0 (làm tham chiếu nền).
+- Kiểm tra giấy phép từng file trước khi dùng; ghi vào `data/assets/`.
 
 **Âm thanh**: ElevenLabs (giọng + SFX), Adobe Podcast Enhance (làm sạch giọng thu), Audacity / DaVinci Fairlight (mix), nhạc AI chỉ dùng gói có quyền thương mại.
 

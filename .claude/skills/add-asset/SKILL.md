@@ -1,6 +1,6 @@
 ---
 name: add-asset
-description: Dùng một asset tải từ ngoài (model 3D, texture, HDRI, âm thanh, nhạc, font) – vd "lấy bộ nhà của Kenney", "dùng tiếng còi xe từ Freesound". Kiểm giấy phép, đặt file đúng chỗ, ghi bản ghi asset.
+description: Dùng một asset tải từ ngoài (ảnh, texture, âm thanh, nhạc, font) – vd "dùng bộ icon của Kenney", "dùng tiếng còi xe từ Freesound". Kiểm giấy phép, đặt file đúng chỗ, ghi bản ghi asset.
 ---
 
 # Thêm asset ngoài
@@ -18,7 +18,7 @@ Không có bản ghi asset = không được dùng trong video / web.
 ## 2. Đặt file
 
 - [ ] File vào `media/` đúng nhóm: `models/vendor/<id>/`, `images/textures/`, `audio/sfx/`, `audio/music/`… (không commit `media/`).
-- [ ] Model: kiểm đơn vị, trục, tỉ lệ theo *Quy tắc asset 3D* trong `CLAUDE.md` trước khi đưa vào cảnh.
+- [ ] Ảnh: kiểm nền trong suốt, độ phân giải, phong cách khớp *Quy tắc asset 2D* trong `CLAUDE.md`.
 
 ## 3. Ghi bản ghi
 

@@ -16,7 +16,7 @@
 
 ## File tham chiếu
 - Character sheet:
-- File 3D (.glb/.blend):
+- Ảnh nhân vật (sheet, góc nhìn, biểu cảm):
 - Bộ ảnh render chuẩn:
 
 ## Giọng

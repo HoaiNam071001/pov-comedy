@@ -1,10 +1,10 @@
-// Trình xem media nội bộ: duyệt thư mục media/, xem ảnh / video / âm thanh, mở .blend / .glb bằng Blender.
+// Trình xem media nội bộ: duyệt thư mục media/, xem ảnh / video / âm thanh.
 // Chạy:  node tools/media-browser/server.mjs   rồi mở http://127.0.0.1:4173
 // Chỉ nghe localhost, chỉ đọc trong media/, lệnh mở app cần token trong trang (chống trang web lạ gọi vào).
 import { createServer } from 'node:http';
 import { createReadStream, realpathSync, existsSync } from 'node:fs';
 import { readdir, stat, lstat, readFile } from 'node:fs/promises';
-import { execFile, spawn } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,14 +13,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MEDIA = realpathSync(path.resolve(HERE, '../../media'));
 const PORT = Number(process.env.PORT) || 4173;
 const TOKEN = randomBytes(16).toString('hex');
-const BLENDER_BIN = '/Applications/Blender.app/Contents/MacOS/Blender';
 const MIME = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif',
   '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime',
   '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.json': 'application/json',
   '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
 };
-const IMPORT_EXT = new Set(['.glb', '.gltf', '.fbx', '.obj']);
 
 // Đổi đường dẫn tương đối trong media/ thành tuyệt đối; null nếu thoát ra ngoài (kể cả qua symlink)
 function safePath(rel) {
@@ -84,16 +82,7 @@ function parseChecks(md) {
 }
 
 function openFile(abs, how) {
-  const ext = path.extname(abs).toLowerCase();
   if (how === 'finder') return execFile('open', ['-R', abs]);
-  if (ext === '.blend') return execFile('open', ['-a', 'Blender', abs]);
-  if (IMPORT_EXT.has(ext)) {
-    // Đường dẫn truyền qua biến môi trường, không ghép vào mã Python
-    const code = 'import bpy,os;bpy.ops.wm.read_factory_settings(use_empty=True);' +
-      'p=os.environ["POV_FILE"];e=p.lower().rsplit(".",1)[-1];' +
-      '(bpy.ops.import_scene.gltf(filepath=p) if e in("glb","gltf") else bpy.ops.wm.obj_import(filepath=p) if e=="obj" else bpy.ops.import_scene.fbx(filepath=p))';
-    return spawn(BLENDER_BIN, ['--python-expr', code], { detached: true, stdio: 'ignore', env: { ...process.env, POV_FILE: abs } }).unref();
-  }
   return execFile('open', [abs]);
 }
 

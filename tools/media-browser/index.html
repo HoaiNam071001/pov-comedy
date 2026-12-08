@@ -79,17 +79,17 @@ td.f{color:var(--mute);max-width:200px;overflow:hidden;text-overflow:ellipsis;cu
   </section>
   <section id="view">
     <div id="bar"><span class="name mono" id="title">Chọn một file</span><span style="flex:1"></span><span id="actions"></span></div>
-    <div id="stage"><div class="empty">Bấm một file bên trái để xem.<br>File .blend / .glb có nút <b>Mở bằng Blender</b>.</div></div>
+    <div id="stage"><div class="empty">Bấm một file bên trái để xem.</div></div>
   </section>
 </main>
 <main id="plan" hidden style="display:none"></main>
 <script>
 const TOKEN='__TOKEN__';
 const $=(id)=>document.getElementById(id);
-const TYPES={img:['png','jpg','jpeg','webp','gif','svg'],vid:['mp4','webm','mov'],aud:['wav','mp3','ogg','m4a'],txt:['json','txt','md'],blend:['blend'],mesh:['glb','gltf','fbx','obj']};
-const COLOR={img:'#8EA8FF',vid:'#B9A4FF',aud:'#F28BB8',txt:'#9AA4B5',blend:'#F2B24D',mesh:'#5FD3C4',dir:'#5FD3C4',other:'#9AA4B5'};
-const LABEL={img:'IMG',vid:'VID',aud:'AUD',txt:'TXT',blend:'BLD',mesh:'3D',dir:'DIR',other:'FILE'};
-const NAMES={img:'Ảnh',vid:'Video',aud:'Âm thanh',txt:'Văn bản',blend:'Blender',mesh:'Model 3D',bak:'Bản lưu',other:'Khác'};
+const TYPES={img:['png','jpg','jpeg','webp','gif','svg'],vid:['mp4','webm','mov'],aud:['wav','mp3','ogg','m4a'],txt:['json','txt','md']};
+const COLOR={img:'#8EA8FF',vid:'#B9A4FF',aud:'#F28BB8',txt:'#9AA4B5',dir:'#5FD3C4',other:'#9AA4B5'};
+const LABEL={img:'IMG',vid:'VID',aud:'AUD',txt:'TXT',dir:'DIR',other:'FILE'};
+const NAMES={img:'Ảnh',vid:'Video',aud:'Âm thanh',txt:'Văn bản',bak:'Bản lưu',other:'Khác'};
 let all=[],sel=null,typeF=null,folderF=null,sortK='mtime',asc=false;
 const ext=(n)=>n.includes('.')?n.split('.').pop().toLowerCase():'';
 const kind=(f)=>f.name.endsWith('.blend1')?'bak':(Object.keys(TYPES).find(k=>TYPES[k].includes(ext(f.name)))||'other');
@@ -131,14 +131,13 @@ function show(it){
   const p=it.path,k=it.kind,url='/file?path='+encodeURIComponent(p),st=$('stage');
   $('title').textContent=p;
   const act=$('actions');act.innerHTML='';
-  if(k==='blend'||k==='mesh'){const b=document.createElement('button');b.className='primary';b.textContent='Mở bằng Blender';b.onclick=()=>post('blender',p);act.append(b);}
   const f=document.createElement('button');f.textContent='Hiện trong Finder';f.onclick=()=>post('finder',p);act.append(f);
   st.innerHTML='';
   if(k==='img'){const i=new Image();i.src=url;st.append(i);}
   else if(k==='vid'){const v=document.createElement('video');v.src=url;v.controls=true;st.append(v);}
   else if(k==='aud'){const a=document.createElement('audio');a.src=url;a.controls=true;st.append(a);}
   else if(k==='txt'){fetch(url).then(r=>r.text()).then(t=>{const pre=document.createElement('pre');pre.className='mono';pre.textContent=t;st.append(pre);});}
-  else st.innerHTML=`<div class="empty">${k==='blend'||k==='mesh'?'Model 3D – bấm <b>Mở bằng Blender</b> để xem.':'Không xem trực tiếp được loại file này.'}<br><span class="mono meta">${size(it.size)} · ${when(it.mtime)}</span></div>`;
+  else st.innerHTML=`<div class="empty">Không xem trực tiếp được loại file này.<br><span class="mono meta">${size(it.size)} · ${when(it.mtime)}</span></div>`;
 }
 document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;asc=sortK===k?!asc:(k==='name'||k==='folder'||k==='kind');sortK=k;render();});
 $('q').oninput=render;

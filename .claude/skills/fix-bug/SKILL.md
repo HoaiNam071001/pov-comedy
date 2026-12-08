@@ -21,7 +21,7 @@ Lỗi sâu hơn (nhiều file, đụng timeline / camera / dữ liệu, chưa ch
 Nghi vấn hay gặp:
 
 - **Tua / đổi POV lệch**: trạng thái cộng dồn theo khung hình thay vì hàm thuần của `t`; hai nơi tính `t` khác nhau.
-- **Camera POV sai**: không lấy từ `pov_eye`; quên `updateMatrixWorld`; model chưa *Apply transforms*; trục / tỉ lệ asset sai quy ước.
+- **Khung POV sai**: không lấy từ dữ liệu; ảnh sai góc / biểu cảm so với hồ sơ; khoá `media://` trỏ nhầm file.
 - **Dữ liệu**: id sai / đổi id, tham chiếu tới bản ghi không tồn tại, đường dẫn tuyệt đối thay vì `media://`, file JSON chưa qua zod.
 - **Hiệu năng / rò bộ nhớ**: tạo object trong `useFrame`, `setState` trong `useFrame`, không `dispose`, texture quá lớn.
 - **Giao diện**: màu cứng ngoài token, chỉ thử một theme, bố cục vỡ ở điện thoại.
@@ -31,7 +31,7 @@ Không chắc → thêm log / test nhỏ để chứng minh, không đoán. Nói
 ## 3. Test tái hiện trước khi sửa
 
 - Logic thuần → `*.test.ts` đỏ trước, xanh sau. Dữ liệu → thêm ca vào `validate.mjs` nếu lỗi là loại validate lẽ ra phải bắt.
-- Giao diện / 3D → chụp màn hình Playwright trước / sau nếu chạy được; không thì ghi mục thử tay vào `docs/tasks/checks.md`.
+- Giao diện / cảnh → chụp màn hình Playwright trước / sau nếu chạy được; không thì ghi mục thử tay vào `docs/tasks/checks.md`.
 
 ## 4. Sửa
 

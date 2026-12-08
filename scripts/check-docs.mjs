@@ -56,10 +56,10 @@ for (const f of files) {
 
 // 4. Quy tắc import giữa các vùng
 const RULES = [
-  { from: /^packages\/schema\//, deny: [/@pov\/(core|world3d|ui|i18n)/, /^react/, /^three/], why: 'schema không phụ thuộc package khác, React, three' },
-  { from: /^packages\/core\//, deny: [/@pov\/(world3d|ui)/, /^react/, /^three/, /^@react-three/, /zustand/], why: 'core là logic thuần' },
-  { from: /^packages\/world3d\//, deny: [/@pov\/ui/, /apps\//], why: 'world3d không dùng ui / app' },
-  { from: /^packages\/ui\//, deny: [/^three/, /^@react-three/, /@pov\/(core|world3d)/], why: 'ui không dùng 3D / logic' },
+  { from: /^packages\/schema\//, deny: [/@pov\/(core|scene|ui|i18n)/, /^react/], why: 'schema không phụ thuộc package khác, React' },
+  { from: /^packages\/core\//, deny: [/@pov\/(scene|ui)/, /^react/, /zustand/], why: 'core là logic thuần' },
+  { from: /^packages\/scene\//, deny: [/@pov\/ui/, /apps\//], why: 'scene không dùng ui / app' },
+  { from: /^packages\/ui\//, deny: [/@pov\/(core|scene)/], why: 'ui không dùng cảnh / logic' },
   { from: /^apps\/([^/]+)\//, deny: [/apps\//], why: 'app không import app khác' }
 ];
 const SRC = /\.(m?[jt]sx?)$/;

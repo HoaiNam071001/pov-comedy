@@ -4,11 +4,11 @@ Dự án dùng chung một bộ quy tắc cho mọi agent. **Nguồn quy tắc l
 
 ## Đọc gì trước
 
-1. [CLAUDE.md](CLAUDE.md) – dữ liệu, asset 3D, code, UI, Git.
+1. [CLAUDE.md](CLAUDE.md) – dữ liệu, asset 2D, code, UI, Git.
 2. [docs/02-lo-trinh.md](docs/02-lo-trinh.md) – bảng trạng thái ở đầu file + phần giai đoạn đang làm. Chỉ làm việc thuộc giai đoạn hiện tại hoặc việc người giao ghi rõ.
 3. [docs/08-cau-truc-thu-muc.md](docs/08-cau-truc-thu-muc.md) – trước khi tạo file / thư mục mới.
 4. [docs/tasks/decisions.md](docs/tasks/decisions.md) – đã chốt, không làm ngược.
-5. Làm UI → xem bản mẫu [docs/prototype/the-gioi-3d.html](docs/prototype/the-gioi-3d.html) (token Slate, một màu nhấn, font, bố cục).
+5. Làm UI → xem bản mẫu [docs/prototype/the-gioi-3d.html](docs/prototype/the-gioi-3d.html) (token Slate, một màu nhấn, font, bố cục; phần 3D đã bỏ).
 
 **Không đọc `docs/tasks/log.md`** (dài, chỉ thêm dòng cuối bằng `>>`).
 

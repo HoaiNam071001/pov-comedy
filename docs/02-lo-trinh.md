@@ -24,10 +24,9 @@
 
 **Tuần này**
 - [ ] Character sheet Máy in → bản này là **phong cách chuẩn** của cả dự án
-- [ ] Cài Blender, học cơ bản (tutorial "donut" của Blender Guru): điều hướng, sửa vật thể, camera, render
-- [ ] Đưa Máy in qua Meshy hoặc Tripo → mở `.glb` trong Blender
+- [x] ~~Blender / Meshy~~ – bỏ cùng hướng 3D (2026-12-08)
 
-Làm Máy in trước vì đồ vật hình khối đơn giản ra 3D đẹp nhất; đi hết quy trình một lần rồi mới làm nhân vật người.
+Làm Máy in trước để chốt phong cách; đi hết quy trình một lần rồi mới làm các nhân vật khác.
 
 ---
 
@@ -57,6 +56,7 @@ Mục tiêu: 4 nhân vật dùng được cho video 2D từ character sheet đã
 - [ ] Giọng: thử 3 câu mỗi nhân vật (ElevenLabs)
 - [x] CI, quy tắc dự án, skill, `check-docs.mjs`
 - [x] 3D (Blender, rig, `check_asset.py`): **bỏ hẳn**, đã xoá `tools/blender/` và `media/models/`
+- [ ] Viết lại `docs/kien-truc.html` cho hướng 2D (đang có banner cảnh báo); xem lại `docs/prototype/the-gioi-3d.html` (chỉ giữ làm tham chiếu token UI) và `docs/01` mục 2–3
 
 **Xong khi:** mỗi nhân vật có bộ ảnh biểu cảm nhận ra được, cùng phong cách, có giọng đọc thử 3 câu.
 
@@ -83,11 +83,11 @@ Mục tiêu: 1 tình huống ra 3–5 video POV (motion-comic 2D), đăng thử 
 
 ## GĐ 4 – Web xem thế giới
 
-Mục tiêu: người xem chọn địa điểm, giờ, POV. *Bỏ 3D: R3F / `packages/world3d` thay bằng cảnh 2D; chốt lại khi vào GĐ này.*
+Mục tiêu: người xem chọn địa điểm, giờ, POV. *Bỏ 3D: không dùng R3F / `packages/world3d`; thay bằng `packages/scene` (cảnh 2D), chốt lại khi vào giai đoạn này.*
 
-- [ ] Chuyển repo sang pnpm workspaces theo `docs/08-cau-truc-thu-muc.md`: `apps/web`, `packages/schema`, `packages/core`, `packages/world3d`, `packages/ui`, `packages/i18n`, `packages/config`
+- [ ] Chuyển repo sang pnpm workspaces theo `docs/08-cau-truc-thu-muc.md`: `apps/web`, `packages/schema`, `packages/core`, `packages/scene`, `packages/ui`, `packages/i18n`, `packages/config`
 - [ ] Chuyển `scripts/lib/media.mjs` vào `packages/schema` (`resolveMedia`), `validate.mjs` dùng lại schema zod
-- [ ] Next.js (static export) + React Three Fiber + drei + zustand + Tailwind
+- [ ] Next.js (static export) + zustand + Tailwind; cảnh 2D (Canvas / DOM) chốt khi vào GĐ 4
 - [ ] Đẩy `media/` lên Cloudflare R2, đổi `config/storage.json` → `"r2"`
 - [ ] Deploy Cloudflare Pages (preview cho mỗi PR)
 
@@ -98,7 +98,7 @@ Mục tiêu: người xem chọn địa điểm, giờ, POV. *Bỏ 3D: R3F / `pa
 Mục tiêu: gom việc tạo asset vào một web nội bộ, theo dõi chi phí.
 
 - [ ] `apps/studio` (Next.js App Router) + Supabase (Postgres, Auth)
-- [ ] Job nền (Trigger.dev hoặc Inngest) gọi Meshy, ElevenLabs, fal.ai
+- [ ] Job nền (Trigger.dev hoặc Inngest) gọi ElevenLabs, Codex / fal.ai
 - [ ] Script import `data/` → Supabase
 
 **Xong khi:** làm một tập mới không cần mở 5 công cụ rời.

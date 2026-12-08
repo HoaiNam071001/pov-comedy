@@ -1,22 +1,20 @@
 # Bản đồ tính năng
 
-Điểm mấu chốt: **web 3D (three.js / React Three Fiber) dựng POV trực tiếp trong trình duyệt** – mọi nhân vật, đồ vật đều có camera riêng, không cần render sẵn từng video. Video render sẵn vẫn dùng cho mạng xã hội và người xem trên máy yếu.
-
-Bản thử: [`prototype/the-gioi-3d.html`](prototype/the-gioi-3d.html) (mở bằng trình duyệt).
+Điểm mấu chốt: **web 2D tương tác: người xem chọn địa điểm, giờ và POV; mỗi nhân vật / đồ vật có góc nhìn riêng (ảnh nền + khung hình theo POV).** Video motion-comic dựng sẵn dùng cho mạng xã hội. *(Bỏ 3D từ 2026-12-08; cách thể hiện POV chốt ở GĐ 2 / 4. Các dòng "✅ thử" bên dưới là của bản thử 3D cũ, tính lại khi làm.)*
 
 ## Người xem
 
 | Tính năng | Mô tả | Công nghệ | GĐ |
 |---|---|---|---|
-| POV trực tiếp | Bấm đối tượng → nhìn qua mắt nó, kể cả đồ vật chưa có video | R3F, camera gắn vào model | 4 ✅ thử |
-| Lưới 4 POV | 2–4 góc nhìn chạy đồng bộ cùng lúc | Render nhiều viewport (scissor) | 4 ✅ thử |
+| POV trực tiếp | Bấm đối tượng → nhìn qua mắt nó, kể cả đồ vật chưa có video | Khung POV theo dữ liệu | 4 ✅ thử |
+| Lưới 4 POV | 2–4 góc nhìn chạy đồng bộ cùng lúc | Nhiều khung video / ảnh cạnh nhau | 4 ✅ thử |
 | Timeline tình huống | Tua, phát / dừng, tốc độ; track theo từng nhân vật | zustand, dữ liệu `scenarios/*.json` | 4 ✅ thử |
-| Bản đồ sống | Tua giờ trong ngày, ánh sáng, ai đang ở đâu | drei `Sky`, dữ liệu `timeline` | 4 ✅ thử |
-| Chế độ đạo diễn | Đặt camera tự do, lưu góc máy, chia sẻ | drei `CameraControls`, URL state | 4 |
-| Video render sẵn | Bản đẹp / máy yếu, đồng bộ mốc với 3D | YouTube IFrame / Cloudflare Stream | 3–4 |
+| Bản đồ sống | Tua giờ trong ngày, ánh sáng, ai đang ở đâu | Phông nền theo khung giờ, dữ liệu `timeline` | 4 ✅ thử |
+| Chế độ đạo diễn | Chọn khung hình, lưu, chia sẻ | URL state | 4 |
+| Video render sẵn | Bản dựng sẵn, đồng bộ mốc với timeline | YouTube IFrame / Cloudflare Stream | 3–4 |
 | Hồ sơ nhân vật | Tính cách, "nhật ký" đồ vật, các tập có mặt | `characters/*.json` | 4 |
 | Easter egg, cameo | Chi tiết ẩn, huy hiệu khi tìm ra | `cameos[]`, Supabase | 6 |
-| Âm thanh 3D | Tiếng to nhỏ theo vị trí camera | Web Audio `PositionalAudio` | 4 |
+| Âm thanh theo POV | Tiếng nhỏ / to theo khoảng cách tới nhân vật đang xem | Web Audio | 4 |
 
 ## Tương tác & cộng đồng
 
@@ -26,7 +24,7 @@ Bản thử: [`prototype/the-gioi-3d.html`](prototype/the-gioi-3d.html) (mở b�
 | Gửi ý tưởng | Đề xuất tình huống, đồ vật mới | Supabase + form | 6 |
 | Bình luận theo mốc | Bình luận gắn giây + POV | Supabase realtime | 6 |
 | Chia sẻ đúng đoạn | Link mở đúng địa điểm, giờ, POV, giây | URL `?loc=&t=&pov=` | 4 |
-| Tạo meme | Chụp khung hình 3D + chữ | `canvas.toBlob` | 6 |
+| Tạo meme | Chụp khung hình + chữ | `canvas.toBlob` | 6 |
 | Xem chung | Nhiều người cùng xem, đồng bộ đầu phát | Supabase realtime | 6+ |
 
 ## Sáng tạo (về sau)
@@ -41,23 +39,19 @@ Bản thử: [`prototype/the-gioi-3d.html`](prototype/the-gioi-3d.html) (mở b�
 
 | Tính năng | Mô tả | Công nghệ | GĐ |
 |---|---|---|---|
-| Viewer 3D | Outliner, inspector, timeline nhiều track, status bar | three.js / R3F | ✅ thử |
+| Viewer | Outliner, inspector, timeline nhiều track, status bar | React + zustand | 5 |
 | Thư viện nhân vật | Pipeline 6 bước, trạng thái, file | Next.js + Supabase | 5 |
-| Job AI | Ảnh, 3D, giọng, video qua API, theo dõi chi phí | Trigger.dev, fal.ai, Meshy, ElevenLabs | 5 |
+| Job AI | Ảnh, giọng, video qua API, theo dõi chi phí | Trigger.dev, Codex, fal.ai, ElevenLabs | 5 |
 | Trình dựng timeline | Chỉnh timeline gốc, shot list | Theatre.js | 5 |
-| Kiểm tra đồng nhất | So render với character sheet | So ảnh / AI vision | 5 |
+| Kiểm tra đồng nhất | So ảnh / video với character sheet | So ảnh / AI vision | 5 |
 | Xuất bản đa nền tảng | Tự cắt bản dọc, phụ đề, lên lịch đăng | ffmpeg, API nền tảng | 5 |
 | Phân tích | Tỉ lệ xem hết, tỉ lệ đổi POV, POV được xem nhiều | PostHog | 5 |
 
-## Công nghệ nền cho web 3D
+## Công nghệ nền cho web
 
-- **three.js / @react-three/fiber / @react-three/drei** – cảnh, camera, `useGLTF`, `Sky`, `Html`, `CameraControls`
-- **@react-three/postprocessing** – bloom, viền chọn (outline), độ sâu trường ảnh
-- **Theatre.js** – hoạt cảnh theo timeline ngay trên web
-- **Mixamo → glTF animations** – chuyển động nhân vật
-- **@react-three/rapier** – vật lý (giấy bay, đồ rơi)
-- **gltf-transform** – nén model (Draco / Meshopt, KTX2)
-- **zustand** – trạng thái: địa điểm, giờ, POV, đầu phát
+- **Next.js + React + zustand** – ứng dụng, trạng thái: địa điểm, giờ, POV, đầu phát
+- **Canvas / DOM + CSS / Web Animations** – cảnh 2D, pan / zoom, đổi biểu cảm (chốt ở GĐ 4)
+- **Theatre.js** – hoạt cảnh theo timeline ngay trên web (tuỳ chọn)
 
 ## Giao diện
 

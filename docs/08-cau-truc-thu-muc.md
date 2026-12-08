@@ -15,8 +15,8 @@ pov-comedy/
 ├─ packages/             DÙNG CHUNG (shared) – GĐ 4+
 │  ├─ schema/            types + zod từ schemas/, loadData(), resolveMedia()          ← không phụ thuộc gì
 │  ├─ core/              logic thuần: timeline (poseAt, lineAt), pov, thời gian, toạ độ ← schema
-│  ├─ world3d/           component R3F dùng lại: <World/>, <Character/>, <PovCamera/>, <TimeOfDaySky/> ← core, schema
-│  ├─ ui/                design system Ghosthand: token, Button, Segmented, Inspector, Timeline… ← (không React-three)
+│  ├─ scene/             component cảnh 2D dùng lại (phông nền, nhân vật, POV) – chốt thiết kế ở GĐ 4 ← core, schema
+│  ├─ ui/                design system Ghosthand: token, Button, Segmented, Inspector, Timeline… ← (không dính cảnh)
 │  ├─ i18n/              chuỗi giao diện vi / en
 │  └─ config/            tsconfig, eslint, vitest dùng chung
 │
@@ -26,9 +26,9 @@ pov-comedy/
 │  └─ mobile/            GĐ 6 – Expo
 │
 ├─ tools/                CÔNG CỤ PIPELINE – GĐ 1+
-│  ├─ blender/           script Python cho Blender: kiểm quy ước asset, dựng / chuẩn hoá model, xuất glb hi / web
+│  ├─ images/            xử lý ảnh: cut_sheet.py tách nền character sheet
 │  ├─ gltf/              gltf-transform: nén, giảm lưới, kiểm ngân sách
-│  └─ media-browser/     trình xem media nội bộ (node server.mjs): xem ảnh / video, mở .blend bằng Blender, tab Kế hoạch
+│  └─ media-browser/     trình xem media nội bộ (node server.mjs): xem ảnh / video, tab Kế hoạch
 ├─ scripts/              Script repo: validate.mjs, check-docs.mjs, session-status.sh, lib/
 ├─ docs/                 Tài liệu, prototype/, tasks/ (decisions, checks, log)
 └─ .claude/              Skill + hook cho Claude Code
@@ -67,16 +67,16 @@ modules/pov-player/
 ## Quy tắc phụ thuộc (một chiều)
 
 ```
-data / schemas ──▶ packages/schema ──▶ packages/core ──▶ packages/world3d ──▶ apps/*
+data / schemas ──▶ packages/schema ──▶ packages/core ──▶ packages/scene ──▶ apps/*
                                    └──▶ packages/ui ───────────────────────▶ apps/*
 ```
 
 | Vùng | Được import | Không được import |
 |---|---|---|
 | `packages/schema` | thư viện ngoài (zod) | mọi package / app khác |
-| `packages/core` | `schema` | React, three, store, `world3d`, `ui`, `apps` |
-| `packages/world3d` | `schema`, `core`, three / R3F | `ui`, `apps`, store của app |
-| `packages/ui` | `i18n` | three / R3F, `core` logic, `apps` |
+| `packages/core` | `schema` | React, store, `scene`, `ui`, `apps` |
+| `packages/scene` | `schema`, `core` | `ui`, `apps`, store của app |
+| `packages/ui` | `i18n` | `core` logic, `scene`, `apps` |
 | `apps/*/modules/X` | packages, `shared/`, `store/`, `modules/Y` **qua `index.ts`** | file bên trong `modules/Y/…` (ngoài `index.ts`) |
 | `apps/*/app/` (route) | `modules/*/index.ts`, `shared/` | `modules/*/components…` trực tiếp |
 | `apps/A` | packages | `apps/B` |
@@ -87,8 +87,8 @@ Hai app cần cùng một thứ → chuyển xuống `packages/`, không chép. 
 ## Đặt tên
 
 - Thư mục, file: `kebab-case` (`pov-player/`, `time-of-day.ts`); component React: `PascalCase.tsx`; test cạnh file: `*.test.ts`.
-- Package: `@pov/schema`, `@pov/core`, `@pov/world3d`, `@pov/ui`, `@pov/i18n`.
-- id dữ liệu: không dấu, `kebab-case`; asset: `<id>_v<n>[ _hi].glb`.
+- Package: `@pov/schema`, `@pov/core`, `@pov/scene`, `@pov/ui`, `@pov/i18n`.
+- id dữ liệu: không dấu, `kebab-case`; asset: `<id>_<tên>_v<n>.png`.
 
 ## Hiện trạng
 

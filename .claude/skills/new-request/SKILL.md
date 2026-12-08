@@ -25,7 +25,7 @@ Mục tiêu: không yêu cầu nào chỉ nằm trong chat; lộ trình luôn đ
 ## 3. Chốt với người dùng
 
 - Chỉ hỏi những gì đổi hướng làm (hành vi, UI, phạm vi, ưu tiên, phong cách hình), mỗi câu kèm khuyến nghị + lý do, gom vào một lần AskUserQuestion.
-- Yêu cầu lớn → chia mục con làm được + kiểm tra được; nêu rủi ro (hiệu năng web 3D, chi phí AI, giấy phép asset).
+- Yêu cầu lớn → chia mục con làm được + kiểm tra được; nêu rủi ro (hiệu năng web, chi phí AI, giấy phép asset).
 - Người dùng chỉ đang lên ý tưởng / hỏi → không làm. Bảo làm luôn → chuyển sang `implement-step`.
 
 ## 4. Ghi lại
