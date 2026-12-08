@@ -4,8 +4,18 @@
   "name": "Văn phòng tầng 3",
   "type": "indoor",
   "description": "Văn phòng mở 12 chỗ ngồi, một phòng họp kính, góc pantry và một cái máy in già.",
-  "position": { "x": 12.0, "y": 0.0, "z": -4.5 },
-  "thumbnail": "media://images/locations/van-phong-tang-3_v1.jpg",
+  "position": {
+    "x": 12.0,
+    "y": 0.0,
+    "z": -4.5
+  },
+  "thumbnail": "media://images/locations/van-phong-tang-3/van-phong-tang-3_sang_v1.png",
   "usedAssets": [],
-  "backgrounds": {}
+  "backgrounds": {
+    "sang": "media://images/locations/van-phong-tang-3/van-phong-tang-3_sang_v1.png",
+    "trua": "media://images/locations/van-phong-tang-3/van-phong-tang-3_trua_v1.png",
+    "chieu": "media://images/locations/van-phong-tang-3/van-phong-tang-3_chieu_v1.png",
+    "toi": "media://images/locations/van-phong-tang-3/van-phong-tang-3_toi_v1.png",
+    "dem": "media://images/locations/van-phong-tang-3/van-phong-tang-3_dem_v1.png"
+  }
 }

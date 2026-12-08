@@ -89,6 +89,11 @@ for (const [type, def] of Object.entries(schema.types)) {
     if (type === 'scenario' && data.timeSlot && !timeSlots.has(data.timeSlot)) {
       errors.push(`${rel(file)}: timeSlot "${data.timeSlot}" không có trong world.json`);
     }
+    if (type === 'location') {
+      for (const slot of Object.keys(data.backgrounds ?? {})) {
+        if (!timeSlots.has(slot)) errors.push(`${rel(file)}: backgrounds."${slot}" không phải khung giờ trong world.json`);
+      }
+    }
     if (type === 'video' && data.scenario && data.pov) {
       const sc = db.scenario.get(data.scenario)?.data;
       if (sc && !sc.characters?.includes(data.pov)) {
