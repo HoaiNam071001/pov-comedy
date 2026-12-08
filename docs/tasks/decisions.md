@@ -17,7 +17,8 @@ Không bàn lại điều đã chốt. Muốn đổi → skill `new-request`: gh
 | 2026-12-08 | Phong cách: **hoạt hình chi tiết**, chốt bằng nhân vật mẫu Máy in già *(thay bởi 2026-12-08: bỏ 3D)* | Một nhân vật mẫu làm chuẩn cho cả dự án |
 | 2026-12-08 | **Bỏ hướng 3D**: làm bằng ảnh 2D từ character sheet đã duyệt (motion-comic: cắt sprite, pan / zoom, đổi biểu cảm, lồng tiếng). Giữ nguyên phong cách hoạt hình chi tiết của sheet | Model 3D dựng ra không đạt chất lượng; cần kiểm chứng ý tưởng "một tình huống – nhiều POV" nhanh, rẻ trước |
 | 2026-12-08 | ~~Giữ code Blender làm tham khảo~~ → **xoá** `tools/blender/` và `media/models/` (file .blend thử) | Người dùng: theo plan không cần nữa; code cũ vẫn xem được trong lịch sử git (trừ 2 script chưa commit) |
+| 2026-12-08 | **POV bằng 2D = cảnh chung + góc nhìn theo nhân vật**: mỗi POV dùng cùng ảnh phông của địa điểm + khung giờ (`backgrounds`), cắt / pan / zoom theo vị trí nhân vật đó; nhân vật khác là sprite; POV chính có khung viền, thoại nội tâm, biểu cảm riêng. Không sinh phông riêng cho từng POV | Dùng đúng phông đã có, bố cục nhất quán giữa các POV, rẻ; lưới nhiều POV chỉ là nhiều khung cùng một phông |
 
 ## Chờ chốt
 
-- Định dạng đầu ra 2D: dựng video bằng gì (CapCut / After Effects / script), POV "thế giới" trên web thay 3D bằng gì (lưới ảnh / cảnh 2D tương tác) – chốt khi vào GĐ 2.
+- Định dạng đầu ra 2D: dựng video bằng gì (CapCut / After Effects / script) – chốt khi vào GĐ 3.

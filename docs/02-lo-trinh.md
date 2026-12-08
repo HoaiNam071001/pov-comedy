@@ -66,7 +66,7 @@ Mục tiêu: 3–4 phông nền (văn phòng, ngã tư, quán cà phê, chung c�
 
 - [ ] Sinh phông nền bằng Codex theo phong cách sheet, mỗi địa điểm vài góc + 5 khung giờ (sáng, trưa, chiều, tối, đêm)
 - [ ] `data/locations/*.json` trỏ tới ảnh nền qua `media://`
-- [ ] Chốt cách thể hiện "POV" bằng 2D (góc nhìn ảnh nền từ chỗ nhân vật đứng) – ghi `decisions.md`
+- [x] Chốt cách thể hiện "POV" bằng 2D: cảnh chung + góc nhìn theo nhân vật – ghi `decisions.md`
 
 **Xong khi:** văn phòng có đủ 5 khung giờ, nhân vật đặt vào nền vẫn hợp phong cách.
 
