@@ -16,3 +16,4 @@ Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** 
 - **2026-12-08** – Người dùng duyệt 4 sheet (Máy in già, Sếp Hùng, Minh, Ghế xoay); chốt danh sách nhân vật GĐ 1. Bước tiếp: ảnh→3D cho Máy in già.
 - **2026-12-08** – Thêm `tools/media-browser/` (xem media, mở Blender, tab Kế hoạch) và `tools/blender/build_may_in.py` (Luna dựng Máy in già thô từ khối, check_asset đạt). Mới thử bằng curl (list, chặn ../, chặn không token / host lạ), chưa mở trên trình duyệt.
 - **2026-12-08** – media-browser: tab Media đổi sang danh sách phẳng toàn bộ file (badge loại, cột thư mục, lọc theo loại, tìm kiếm, sắp xếp); không đi theo symlink. Thử bằng curl, chưa mở trên trình duyệt.
+- **2026-12-08** – Luna dựng model thô cho Ghế xoay, Sếp Hùng, Minh (`tools/blender/build_<id>.py`), cả 3 đạt check_asset. Minh còn lỗi: giày tách rời chân, cổ áo trông như râu. Chưa thử rig chuyển động thật.
