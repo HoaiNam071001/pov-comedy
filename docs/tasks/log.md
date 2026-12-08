@@ -28,3 +28,4 @@ Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** 
 - 2026-12-08: giọng thử GĐ 1 – sinh 12 file Edge TTS (tools/audio/voice_test.py); service từ chối rate ≥ +10% và hay ngắt kết nối nên script có thử lại; chờ nghe duyệt
 - 2026-12-08: người dùng đã nghe 12 file giọng thử, chốt commit
 - 2026-12-08: người dùng thử tay xong 2 mục (ảnh Ghế xoay smug/weary, kien-truc.html) – ok; GĐ 1 hoàn tất
+2026-12-08 | chốt GĐ 2: 4 địa điểm × 5 phông, chốt POV 2D; sang GĐ 3

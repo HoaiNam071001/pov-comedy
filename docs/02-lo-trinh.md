@@ -6,8 +6,8 @@
 |---|---|---|---|
 | 0 | Nền tảng | Tuần 1 | ✅ Xong |
 | 1 | Nhân vật (2D) | Tuần 1–3 | ✅ Xong |
-| 2 | Bối cảnh 2D | Tuần 3–6 | ▶ Đang làm |
-| 3 | Video MVP | Tuần 5–8 | Chờ |
+| 2 | Bối cảnh 2D | Tuần 3–6 | ✅ Xong |
+| 3 | Video MVP | Tuần 5–8 | ▶ Đang làm |
 | 4 | Web xem thế giới | Tháng 3 | Chờ |
 | 5 | Studio nội bộ | Tháng 4+ | Chờ |
 | 6 | App và cộng đồng | Khi có khán giả | Chờ |
@@ -64,8 +64,8 @@ Mục tiêu: 4 nhân vật dùng được cho video 2D từ character sheet đã
 
 Mục tiêu: 3–4 phông nền (văn phòng, ngã tư, quán cà phê, chung cư) cùng phong cách nhân vật, theo giờ trong ngày.
 
-- [ ] Sinh phông nền bằng Codex theo phong cách sheet, mỗi địa điểm vài góc + 5 khung giờ (sáng, trưa, chiều, tối, đêm)
-- [ ] `data/locations/*.json` trỏ tới ảnh nền qua `media://`
+- [x] Sinh phông nền bằng Codex: 4 địa điểm (văn phòng, ngã tư, quán cà phê, chung cư) × 5 khung giờ, mỗi nơi một góc
+- [x] `data/locations/*.json` trỏ tới ảnh nền qua `media://` (trường `backgrounds`)
 - [x] Chốt cách thể hiện "POV" bằng 2D: cảnh chung + góc nhìn theo nhân vật – ghi `decisions.md`
 
 **Xong khi:** văn phòng có đủ 5 khung giờ, nhân vật đặt vào nền vẫn hợp phong cách.
