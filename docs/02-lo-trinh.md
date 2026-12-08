@@ -51,11 +51,12 @@ Mục tiêu: 4 nhân vật dùng được cho video 2D từ character sheet đã
 
 - [x] Chốt phong cách hoạt hình chi tiết theo Máy in già; danh sách nhân vật: Máy in già, Sếp Hùng, Minh, Ghế xoay
 - [x] Sinh + duyệt 4 character sheet bằng Codex (`may-in-01`, `sep-hung`, `minh-nhan-vien`, `ghe-xoay`)
-- [ ] Từ mỗi sheet: tách nhân vật khỏi nền, bộ ảnh biểu cảm / góc nhìn cần dùng (sinh thêm bằng Codex nếu thiếu) *(người dùng yêu cầu 2026-12-08)*
+- [x] Tách 8 ô của mỗi sheet khỏi nền (4 góc nhìn + 4 biểu cảm → `media/images/characters/<id>/<id>_<ô>.png`, PNG trong suốt) bằng `tools/images/cut_sheet.py` (rembg chạy cục bộ), cả 4 nhân vật đạt
+- [ ] Bộ biểu cảm còn thiếu so với kịch bản (sinh thêm bằng Codex Luna khi cần), chốt tên biểu cảm theo từng nhân vật *(người dùng yêu cầu 2026-12-08)*
 - [ ] Đổi hồ sơ `data/characters/*.json` + `schemas/schema.json` sang media 2D (bỏ rig / shape keys / `pov_eye`) – dùng skill `new-request` bước "đổi cấu trúc dữ liệu", tăng `schemaVersion` + script chuyển đổi
 - [ ] Giọng: thử 3 câu mỗi nhân vật (ElevenLabs)
 - [x] CI, quy tắc dự án, skill, `check-docs.mjs`
-- [~] 3D (Blender, rig, `check_asset.py`): **tạm bỏ**, giữ code trong `tools/blender/`
+- [x] 3D (Blender, rig, `check_asset.py`): **bỏ hẳn**, đã xoá `tools/blender/` và `media/models/`
 
 **Xong khi:** mỗi nhân vật có bộ ảnh biểu cảm nhận ra được, cùng phong cách, có giọng đọc thử 3 câu.
 

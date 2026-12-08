@@ -16,7 +16,7 @@ Không bàn lại điều đã chốt. Muốn đổi → skill `new-request`: gh
 | 2026-12-08 | Giọng: **người thật cho nhân vật chính + AI cho phụ** | Vai chính cần cảm xúc, vai phụ cần nhanh và rẻ |
 | 2026-12-08 | Phong cách: **hoạt hình chi tiết**, chốt bằng nhân vật mẫu Máy in già *(thay bởi 2026-12-08: bỏ 3D)* | Một nhân vật mẫu làm chuẩn cho cả dự án |
 | 2026-12-08 | **Bỏ hướng 3D**: làm bằng ảnh 2D từ character sheet đã duyệt (motion-comic: cắt sprite, pan / zoom, đổi biểu cảm, lồng tiếng). Giữ nguyên phong cách hoạt hình chi tiết của sheet | Model 3D dựng ra không đạt chất lượng; cần kiểm chứng ý tưởng "một tình huống – nhiều POV" nhanh, rẻ trước |
-| 2026-12-08 | Giữ code Blender đã viết trong `tools/blender/` làm tham khảo, không phát triển thêm | Không xoá, quay lại 3D được nếu sau này cần |
+| 2026-12-08 | ~~Giữ code Blender làm tham khảo~~ → **xoá** `tools/blender/` và `media/models/` (file .blend thử) | Người dùng: theo plan không cần nữa; code cũ vẫn xem được trong lịch sử git (trừ 2 script chưa commit) |
 
 ## Chờ chốt
 
