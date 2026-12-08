@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "nga-tu-gio-cao-diem",
+  "name": "Ngã tư giờ cao điểm",
+  "type": "outdoor",
+  "description": "Ngã tư nhỏ có đèn giao thông, vạch qua đường, vỉa hè và vài cửa hàng hai bên.",
+  "position": {
+    "x": 30.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "thumbnail": "media://images/locations/nga-tu-gio-cao-diem/nga-tu-gio-cao-diem_sang_v1.png",
+  "usedAssets": [],
+  "backgrounds": {
+    "sang": "media://images/locations/nga-tu-gio-cao-diem/nga-tu-gio-cao-diem_sang_v1.png",
+    "trua": "media://images/locations/nga-tu-gio-cao-diem/nga-tu-gio-cao-diem_trua_v1.png",
+    "chieu": "media://images/locations/nga-tu-gio-cao-diem/nga-tu-gio-cao-diem_chieu_v1.png",
+    "toi": "media://images/locations/nga-tu-gio-cao-diem/nga-tu-gio-cao-diem_toi_v1.png",
+    "dem": "media://images/locations/nga-tu-gio-cao-diem/nga-tu-gio-cao-diem_dem_v1.png"
+  }
+}

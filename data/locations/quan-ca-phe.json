@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "quan-ca-phe",
+  "name": "Quán cà phê",
+  "type": "indoor",
+  "description": "Quán cà phê nhỏ có quầy pha chế, vài bàn gỗ, cửa kính nhìn ra phố.",
+  "position": {
+    "x": -8.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "thumbnail": "media://images/locations/quan-ca-phe/quan-ca-phe_sang_v1.png",
+  "usedAssets": [],
+  "backgrounds": {
+    "sang": "media://images/locations/quan-ca-phe/quan-ca-phe_sang_v1.png",
+    "trua": "media://images/locations/quan-ca-phe/quan-ca-phe_trua_v1.png",
+    "chieu": "media://images/locations/quan-ca-phe/quan-ca-phe_chieu_v1.png",
+    "toi": "media://images/locations/quan-ca-phe/quan-ca-phe_toi_v1.png",
+    "dem": "media://images/locations/quan-ca-phe/quan-ca-phe_dem_v1.png"
+  }
+}

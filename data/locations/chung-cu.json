@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "id": "chung-cu",
+  "name": "Chung cư",
+  "type": "indoor",
+  "description": "Hành lang và sảnh chung cư: cửa căn hộ, hộp thư, thang máy, cầu thang bộ.",
+  "position": {
+    "x": -25.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "thumbnail": "media://images/locations/chung-cu/chung-cu_sang_v1.png",
+  "usedAssets": [],
+  "backgrounds": {
+    "sang": "media://images/locations/chung-cu/chung-cu_sang_v1.png",
+    "trua": "media://images/locations/chung-cu/chung-cu_trua_v1.png",
+    "chieu": "media://images/locations/chung-cu/chung-cu_chieu_v1.png",
+    "toi": "media://images/locations/chung-cu/chung-cu_toi_v1.png",
+    "dem": "media://images/locations/chung-cu/chung-cu_dem_v1.png"
+  }
+}
