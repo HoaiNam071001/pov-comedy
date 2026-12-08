@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POV Comedy – Kiến trúc</title>
+<meta name="claude:search" content="Bản kiến trúc kỹ thuật và kế hoạch theo giai đoạn cho một dự án video hài đa góc nhìn dựng bằng nhân vật 3D. Gồm sơ đồ luồng từ dữ liệu đến sản xuất, phát hành và web, mô hình dữ liệu, bảng công nghệ và thư viện, và bản thiết kế giao diện web xem thế giới 3D, trình phát POV, studio nội bộ và app di động. Trông như một bảng sản xuất của studio hoạt hình với minh hoạ thành phố isometric.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vui, rõ ràng, như bảng sản xuất của một studio hoạt hình nhỏ — nghiêm túc về kỹ thuật, nhẹ nhàng về giọng.
+   IDEA: "call sheet" của trường quay: mỗi lớp công nghệ là một làn, mỗi giai đoạn là một tờ lịch quay.
+   PICTURE: thành phố isometric nhỏ, đồ vật có mắt, các nón camera POV chiếu ra từ từng nhân vật.
+   COLOUR and TYPE: nền trắng, mực tím than #1d1a33, đỏ cà chua #ff5a36 làm điểm nhấn, xanh trời #3f8fe0 hỗ trợ; Baloo 2 + Be Vietnam Pro.
+   LAYOUT: dải tiêu đề + hình lớn, các dải ngang toàn chiều rộng, nội dung tối đa 1240px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15132a);--bg2:light-dark(#f3f5fb,#1e1b38);--ink:light-dark(#1d1a33,#eeedf7);--mute:light-dark(#5d5a75,#a9a6c4);--line:light-dark(#dcdff0,#34305a);--red:#ff5a36;--blue:#3f8fe0;--sun:#ffc83d;--card:light-dark(#ffffff,#221f40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 24px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--bg2)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{font-size:17px;max-width:52ch}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.kpi b{display:block;font:800 24px/1 "Baloo 2",sans-serif;color:var(--red)}.kpi span{font-size:13px;color:var(--mute)}
+.hero .fig{min-height:380px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;background:var(--bg2);min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--red);color:#fff;outline:none}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .fig{min-height:300px}}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Một thế giới 3D, mỗi đồ vật một góc nhìn</h1>
+      <p>Kiến trúc kỹ thuật và kế hoạch thực hiện dự án POV Comedy: từ dữ liệu, nhân vật, thành phố 3D, sản xuất video đến web xem thế giới và app. Dữ liệu là nguồn gốc của mọi thứ, mọi thứ chạy local trước rồi mới lên web.</p>
+      <div class="kpis">
+        <div class="kpi"><b>7</b><span>giai đoạn (0–6)</span></div>
+        <div class="kpi"><b>6</b><span>lớp kiến trúc</span></div>
+        <div class="kpi"><b>~0đ</b><span>hạ tầng giai đoạn đầu</span></div>
+        <div class="kpi"><b>4–5</b><span>video POV / tình huống</span></div>
+      </div>
+    </div>
+    <div class="fig" id="city" role="img" aria-label="Minh hoạ thành phố isometric với các nón camera POV từ máy in, cái ghế và nhân viên"><svg id="citySvg"></svg></div>
+  </div>
+</header>
+
+<nav class="toc"><div class="scroll">
+  <a href="#kien-truc">Kiến trúc tổng thể</a><a href="#du-lieu">Dữ liệu</a><a href="#giai-doan">Giai đoạn</a><a href="#thiet-ke">Thiết kế web/app</a><a href="#nhan-vat">Quy trình nhân vật</a><a href="#cong-nghe">Công nghệ & thư viện</a><a href="#quyet-dinh">Quyết định cần chốt</a>
+</div></nav>
+
+<style>
+.lanes{display:grid;gap:12px}
+.lane{display:grid;grid-template-columns:180px minmax(0,1fr) 220px;gap:14px;align-items:stretch;background:var(--bg2);border-radius:18px;padding:14px}
+.lane>h3{font-size:19px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.lane>h3 small{font:400 13px/1.4 "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;flex:1 1 150px;max-width:240px}
+.node b{display:block;font-size:14px}.node span{font-size:12.5px;color:var(--mute);line-height:1.4;display:block}
+.arr{color:var(--red);font-weight:700;flex:none}
+.out{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;flex-direction:column;justify-content:center}
+.out b{font-family:"Baloo 2",sans-serif;font-size:13px;color:var(--sun);letter-spacing:.02em}
+.lane.core{outline:2px solid var(--red);outline-offset:-2px}
+.lane.core>h3{color:var(--red)}
+.down{text-align:center;color:var(--mute);font-size:13px}
+@media(max-width:900px){.lane{grid-template-columns:1fr}.arr{transform:none}}
+</style>
+<section class="band" id="kien-truc"><div class="wrap">
+  <h2>Kiến trúc tổng thể: dữ liệu ở giữa, mọi lớp đọc và ghi vào đó</h2>
+  <p class="lead">Mỗi làn là một lớp. Đọc từ trái sang phải là luồng công việc, cột cuối là kết quả lớp đó tạo ra. Lớp dữ liệu (viền đỏ) là nguồn sự thật: nhân vật, tình huống, video đều được khai báo bằng JSON, file nặng được trỏ tới bằng khoá <code>media://</code>.</p>
+  <div class="lanes" id="lanes"></div>
+</div></section>
+
+<style>
+.erd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ent{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ent h3{font-size:18px;padding:10px 14px;background:var(--blue);color:#fff}
+.ent.k h3{background:var(--red)}
+.ent ul{list-style:none;margin:0;padding:8px 14px 12px;font-size:13.5px}
+.ent li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.ent li:last-child{border:0}.ent li em{color:var(--mute);font-style:normal;font-size:12.5px;text-align:right}
+.store{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.st{border-radius:14px;padding:14px 16px;background:var(--bg2)}
+.st h3{font-size:18px;margin-bottom:6px}.st p{margin:0;font-size:14px;color:var(--mute)}
+.st .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--sun);color:#1d1a33;margin-bottom:6px}
+@media(max-width:900px){.erd,.store{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.erd,.store{grid-template-columns:1fr}}
+</style>
+<section class="band" id="du-lieu" style="background:var(--bg2)"><div class="wrap">
+  <h2>Mô hình dữ liệu: 6 loại bản ghi, nối nhau bằng id</h2>
+  <p class="lead">Mỗi bản ghi là một file JSON trong <code>data/</code>, kiểm tra bằng <code>node scripts/validate.mjs</code>. Mũi tên quan hệ: thế giới có địa điểm, địa điểm có tình huống, tình huống sinh ra nhiều video, mỗi video là góc nhìn của một nhân vật.</p>
+  <div class="erd" id="erd"></div>
+  <div class="store">
+    <div class="st"><span class="tag">Bây giờ</span><h3>Local</h3><p><code>data/</code> trên Git/GitHub. <code>media/</code> trên máy, backup ổ ngoài và Google Drive. <code>config/storage.json</code> → <code>"active": "local"</code>.</p></div>
+    <div class="st"><span class="tag">Giai đoạn 4</span><h3>Web tĩnh</h3><p>Đẩy <code>media/</code> lên Cloudflare R2 cùng cấu trúc, đổi sang <code>"r2"</code>. Video công khai đăng YouTube, điền <code>youtubeId</code>. Web đọc thẳng JSON.</p></div>
+    <div class="st"><span class="tag">Giai đoạn 5–6</span><h3>Có backend</h3><p>Import JSON vào Supabase Postgres (mỗi thư mục một bảng) cho Studio, tài khoản và bình luận. JSON vẫn là nguồn nội dung gốc.</p></div>
+  </div>
+</div></section>
+
+<style>
+.phases{display:grid;gap:14px}
+.ph{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.ph .when{background:var(--ink);color:var(--bg);padding:16px;display:flex;flex-direction:column;gap:4px}
+.ph .when b{font:800 34px/1 "Baloo 2",sans-serif;color:var(--sun)}.ph .when span{font-size:13px;white-space:nowrap}
+.ph .when i{font-style:normal;font-size:12px;margin-top:auto;padding:2px 8px;border-radius:99px;background:var(--red);color:#fff;align-self:flex-start}
+.ph .when i.done{background:#2f9e6b}
+.ph .body{padding:16px 18px}
+.ph h3{margin-bottom:4px}.ph .goal{color:var(--mute);margin:0 0 12px;font-size:15px}
+.ph .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ph .cols h4{margin:0 0 6px;font-size:12.5px;color:var(--red);font-weight:700}
+.ph .cols ul{margin:0;padding-left:18px;font-size:14px}.ph .cols li{margin-bottom:3px}
+.ph .done-when{margin:12px 0 0;font-size:13.5px;background:var(--bg2);padding:8px 12px;border-radius:10px}
+@media(max-width:900px){.ph .cols{grid-template-columns:1fr}}
+@media(max-width:600px){.ph{grid-template-columns:1fr}.ph .when{flex-direction:row;align-items:center;gap:12px}.ph .when i{margin:0 0 0 auto}}
+</style>
+<section class="band" id="giai-doan"><div class="wrap">
+  <h2>Bảy giai đoạn, mỗi giai đoạn ra một thứ dùng được</h2>
+  <p class="lead">Mỗi tờ gồm: mục tiêu, công cụ/thư viện, kết quả đầu ra và tiêu chí coi là xong. Thời gian tính cho một người làm bán thời gian; có thể làm song song giai đoạn 1 và 2.</p>
+  <div class="phases" id="phases"></div>
+</div></section>
+
+<style>
+.screens{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px}
+.scr{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}.bar span{margin-left:8px}
+.cap{padding:10px 14px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);margin-top:auto}
+.cap b{color:var(--ink)}
+/* Màn thế giới */
+.world{display:grid;grid-template-columns:minmax(0,1fr) 210px;min-height:340px}
+.map{position:relative;background:var(--sky,#bfe3ff);transition:background .6s}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.side{border-left:1px solid var(--line);padding:12px;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.side h4{margin:0;font-size:14px}
+.who{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--bg2)}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+.timebar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.timebar output{font:800 20px/1 "Baloo 2",sans-serif;min-width:58px;white-space:nowrap}
+.timebar input{flex:1;accent-color:var(--red);height:44px}
+/* Màn POV */
+.player{aspect-ratio:16/9;background:#1d1a33;position:relative;display:grid;place-items:center;color:#fff;text-align:center;padding:16px}
+.player .say{font:600 clamp(16px,2vw,20px)/1.3 "Baloo 2",sans-serif;max-width:30ch}
+.player .tag{position:absolute;left:12px;top:12px;background:var(--red);font-size:12px;padding:3px 10px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 14px "Be Vietnam Pro",sans-serif;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.track{position:relative;height:34px;margin:4px 14px 12px;background:var(--bg2);border-radius:8px}
+.mk{position:absolute;top:6px;width:4px;height:22px;border-radius:2px;background:var(--blue)}
+.mk.c{background:var(--sun)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);padding:0 14px 8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--blue)}
+.legend span.c::before{background:var(--sun)}
+/* Studio */
+.studio{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:300px}
+.snav{background:var(--bg2);padding:12px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.snav div{padding:7px 10px;border-radius:8px}.snav .on{background:var(--card);font-weight:700}
+.sgrid{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
+.ccard{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.ccard .av{height:70px;border-radius:8px;display:grid;place-items:center;margin-bottom:8px}
+.st-row{display:flex;justify-content:space-between;color:var(--mute);font-size:12px}
+.pill{font-size:11px;padding:1px 8px;border-radius:99px;background:var(--bg2);white-space:nowrap}
+.pill.ok{background:#d7f3e5;color:#1f6b48}.pill.wip{background:#fff1c7;color:#7a5600}
+/* App */
+.phone{width:min(100%,250px);margin:14px auto;border:8px solid var(--ink);border-radius:32px;overflow:hidden;background:#1d1a33;color:#fff;aspect-ratio:9/18;display:flex;flex-direction:column}
+.phone .feed{flex:1;position:relative;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,#3f8fe0 0%,#1d1a33 75%)}
+.phone .feed h5{margin:0;font:800 18px/1.1 "Baloo 2",sans-serif}
+.phone .feed p{margin:4px 0 10px;font-size:12px;opacity:.85}
+.phone .pov{display:flex;gap:6px;flex-wrap:wrap}
+.phone .pov span{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.18)}
+.phone .pov span.on{background:var(--red)}
+.phone .tabs{display:flex;justify-content:space-around;padding:8px 0;font-size:11px;background:#15132a}
+.screens .full{grid-column:1/-1}
+@media(max-width:900px){.screens{grid-template-columns:1fr}.world{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){.studio{grid-template-columns:1fr}.snav{flex-direction:row;overflow-x:auto}.snav div{flex:none}}
+</style>
+<section class="band" id="thiet-ke" style="background:var(--bg2)"><div class="wrap">
+  <h2>Thiết kế web/app: bốn màn hình chính</h2>
+  <p class="lead">Bản phác giao diện có thể bấm thử. Kéo thanh thời gian để đổi trời và xem ai đang ở đâu, bấm các nút POV để đổi góc nhìn. Nội dung là tình huống mẫu "Sáng thứ Hai" trong repo.</p>
+  <div class="screens">
+    <div class="scr full">
+      <div class="bar"><i></i><i></i><i></i><span>povcomedy.vn / the-gioi</span></div>
+      <div class="world">
+        <div class="map" id="map"><svg id="mapSvg" aria-label="Bản đồ khu phố 3D"></svg></div>
+        <div class="side"><h4 id="sideTitle">Văn phòng tầng 3 · 08:05</h4><div id="sideList"></div><div style="font-size:12px;color:var(--mute)" id="sideEvt"></div></div>
+      </div>
+      <div class="timebar"><output id="clock">08:05</output><input type="range" id="t" min="0" max="1439" step="5" value="485" aria-label="Thời gian trong ngày"></div>
+      <div class="cap"><b>Màn Thế giới.</b> React Three Fiber hiển thị <code>world-web.glb</code>; thanh thời gian đổi ánh sáng (drei <code>Sky</code>) và lọc <code>scenarios</code> theo giờ; bấm địa điểm mở danh sách nhân vật có mặt.</div>
+    </div>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i><span>/tinh-huong/sang-thu-hai</span></div>
+      <div class="player"><span class="tag" id="povTag">POV: Máy in già</span><div class="say" id="povSay"></div></div>
+      <div class="chips" id="chips"></div>
+      <div class="track" id="track"></div>
+      <div class="legend"><span>Sự kiện timeline</span><span class="c">Cameo nhân vật khác</span></div>
+      <div class="cap"><b>Trình phát POV.</b> Đổi POV giữ nguyên mốc thời gian của timeline gốc; vạch vàng là lúc nhân vật khác xuất hiện (bấm để nhảy sang video của họ).</div>
+    </div>
+    <div class="scr">
+      <div class="bar"><i></i><i></i><i></i><span>App di động</span></div>
+      <div class="phone"><div class="feed"><h5>Sáng thứ Hai</h5><p>Máy in kẹt giấy đúng lúc sếp cần nhất.</p><div class="pov"><span class="on">Máy in</span><span>Sếp Hùng</span><span>Minh</span></div></div><div class="tabs"><span>Bảng tin</span><span>Thế giới</span><span>Nhân vật</span><span>Tôi</span></div></div>
+      <div class="cap"><b>App (giai đoạn 6).</b> Expo + expo-video; bảng tin dọc như Shorts, vuốt ngang để đổi POV cùng tình huống.</div>
+    </div>
+    <div class="scr full">
+      <div class="bar"><i></i><i></i><i></i><span>studio.povcomedy.vn / nhan-vat</span></div>
+      <div class="studio">
+        <div class="snav"><div class="on">Nhân vật</div><div>Địa điểm</div><div>Tình huống</div><div>Video</div><div>Asset & giấy phép</div><div>Chi phí</div></div>
+        <div class="sgrid" id="sgrid"></div>
+      </div>
+      <div class="cap"><b>Studio nội bộ (giai đoạn 5).</b> Mỗi thẻ là một file <code>data/characters/*.json</code>; nút tạo gọi API (ảnh, 3D, giọng) qua hàng đợi job, kết quả lưu vào R2 và ghi chi phí.</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:800 14px/26px "Baloo 2",sans-serif;text-align:center}
+.step h3{font-size:17px;margin:8px 0 4px}.step p{margin:0;font-size:13px;color:var(--mute)}
+.step .o{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--blue)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
+@media(max-width:600px){.steps{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="nhan-vat"><div class="wrap">
+  <h2>Quy trình dựng một nhân vật: từ chữ đến file 3D có giọng</h2>
+  <p class="lead">Áp dụng cho cả người và đồ vật. Mỗi bước có đầu ra được lưu vào <code>media/</code> và ghi khoá vào file JSON của nhân vật.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:500;padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+.cost{white-space:nowrap;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bg2)}
+.cost.f{background:#d7f3e5;color:#1f6b48}.cost.p{background:#ffe1d9;color:#9c2b12}
+</style>
+<section class="band" id="cong-nghe" style="background:var(--bg2)"><div class="wrap">
+  <h2>Công nghệ và thư viện theo từng lớp</h2>
+  <p class="lead">Chi phí là mức điển hình giai đoạn đầu; giá và gói miễn phí của dịch vụ AI thay đổi thường xuyên, cần kiểm tra lại khi bắt đầu dùng.</p>
+  <table class="stack"><thead><tr><th>Lớp</th><th>Công cụ / dịch vụ</th><th>Thư viện / định dạng</th><th>Chi phí</th><th>Kết quả</th></tr></thead><tbody id="tech"></tbody></table>
+</div></section>
+
+<style>
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.d{border-left:5px solid var(--red);background:var(--bg2);border-radius:0 14px 14px 0;padding:12px 16px}
+.d h3{font-size:19px;margin-bottom:4px}.d p{margin:0;font-size:14.5px}.d p b{color:var(--red)}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:700px){.dec{grid-template-columns:1fr}}
+</style>
+<section class="band" id="quyet-dinh"><div class="wrap">
+  <h2>Quyết định cần chốt trước khi vào giai đoạn 1–2</h2>
+  <div class="dec">
+    <div class="d"><h3>Blender hay Unreal Engine 5?</h3><p><b>Đề xuất: Blender làm lõi.</b> Một công cụ từ dựng hình đến render, xuất <code>.glb</code> cho web trực tiếp, máy yếu vẫn chạy. Thêm Unreal sau nếu cần ánh sáng điện ảnh hoặc thành phố lớn.</p></div>
+    <div class="d"><h3>Render thuần 3D hay có AI làm đẹp?</h3><p><b>Đề xuất: thuần 3D cho MVP.</b> Chi phí gần bằng 0 và nhân vật đồng nhất tuyệt đối. Thử AI video-to-video cho vài shot khi đã có khán giả.</p></div>
+    <div class="d"><h3>Giọng AI hay người thật?</h3><p><b>Đề xuất: trộn.</b> Người thật cho 1–2 nhân vật chính để có nhịp hài; ElevenLabs cho đồ vật và nhân vật phụ.</p></div>
+    <div class="d"><h3>Phong cách hình ảnh</h3><p><b>Đề xuất: hoạt hình low-poly ấm.</b> Hợp hài, dựng nhanh, nhẹ cho web, dễ giữ đồng nhất. Chốt bằng 1 ảnh concept trước khi dựng nhân vật đầu tiên.</p></div>
+  </div>
+  <footer style="margin-top:28px">Nguồn dữ liệu và cấu trúc: repo <code>HoaiNam071001/pov-comedy</code> (data/, docs/01–04). Các màn hình là bản phác thiết kế, chưa phải sản phẩm.</footer>
+</div></section>
+
+<script>
+{
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Kiến trúc ---------- */
+const lanes=[
+ {t:'Kịch bản & ý tưởng',s:'Lớp nội dung',n:[['World bible','Markdown trong docs/'],['Tình huống + timeline','data/scenarios/*.json'],['Kịch bản POV','stories/*.md · LLM brainstorm'],['Storyboard','Excalidraw / giấy · shot 5–10s']],o:'Timeline gốc mà mọi POV bám theo'},
+ {t:'Nhân vật',s:'Lớp tài sản',n:[['Concept & sheet','AI ảnh + chỉnh tay'],['Ảnh → 3D','Meshy · Tripo · Hunyuan3D'],['Chỉnh & rig','Blender · Mixamo'],['Giọng','ElevenLabs · người thật']],o:'.glb có xương + voice ID cho mỗi nhân vật'},
+ {t:'Thế giới & cảnh',s:'Lớp dựng',n:[['Bộ module phố','Kenney · Quaternius · Megascans'],['Lắp khu phố','Blender (Geometry Nodes)'],['Ánh sáng theo giờ','HDRI Poly Haven · Sky'],['Camera POV','1 camera / nhân vật']],o:'Bản nặng để render + bản nhẹ world-web.glb'},
+ {t:'Sản xuất video',s:'Lớp render',n:[['Animatic','Blender · Cascadeur'],['Render','Eevee / Cycles'],['AI làm đẹp (tuỳ chọn)','Seedance · Kling · Veo qua fal.ai'],['Hậu kỳ','DaVinci Resolve · Fairlight · phụ đề']],o:'MP4 + .srt cho từng POV'},
+ {t:'Dữ liệu',s:'Nguồn sự thật',core:1,n:[['Metadata JSON','data/ · schemas/schema.json'],['Kiểm tra','scripts/validate.mjs'],['Khoá media://','config/storage.json'],['Lưu file nặng','media/ local → R2']],o:'Một nguồn dữ liệu cho cả video, web và app'},
+ {t:'Phát hành & trải nghiệm',s:'Lớp người xem',n:[['Mạng xã hội','TikTok · YT Shorts · Reels'],['Web thế giới','Next.js · React Three Fiber'],['Studio nội bộ','Next.js · Supabase · Trigger.dev'],['App','Expo · expo-video']],o:'Người xem chọn địa điểm, giờ, POV'}
+];
+$('#lanes').innerHTML=lanes.map((l,i)=>`<div class="lane${l.core?' core':''}"><h3>${esc(l.t)}<small>${esc(l.s)}</small></h3><div class="flow">${l.n.map((n,j)=>`${j?'<span class="arr" aria-hidden="true">→</span>':''}<div class="node"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div><div class="out"><b>KẾT QUẢ</b>${esc(l.o)}</div></div>`).join('');
+
+/* ---------- Dữ liệu ---------- */
+const ents=[
+ {n:'world',k:1,f:[['id','chuỗi'],['timeSlots[]','sáng → đêm'],['map.webModel','media://'],['style','mô tả']]},
+ {n:'locations',f:[['id','van-phong-tang-3'],['position','x, y, z'],['model, thumbnail','media://'],['usedAssets[]','→ assets']]},
+ {n:'characters',f:[['kind','person · object'],['prompt, colors','giữ đồng nhất'],['media.sheet / model','media://'],['voice','provider, voiceId']]},
+ {n:'scenarios',k:1,f:[['location','→ locations'],['timeSlot, start, end','08:00'],['characters[]','→ characters'],['timeline[]','time, event, who']]},
+ {n:'videos',f:[['scenario, pov','→ scenarios, characters'],['status','planned → published'],['file / youtubeId','media:// · YouTube'],['cameos[]','character, at (giây)']]},
+ {n:'assets',f:[['source','URL gốc'],['license','CC0, Fab…'],['commercialUse','true / false'],['files[]','media://']]}
+];
+$('#erd').innerHTML=ents.map((e)=>`<div class="ent${e.k?' k':''}"><h3>${e.n}</h3><ul>${e.f.map((f)=>`<li><span>${esc(f[0])}</span><em>${esc(f[1])}</em></li>`).join('')}</ul></div>`).join('');
+
+/* ---------- Giai đoạn ---------- */
+const phases=[
+ {n:0,w:'Tuần 1',st:'Xong',done:1,t:'Nền tảng dự án',g:'Có repo, mô hình dữ liệu và quy ước để mọi bước sau ghi vào cùng một chỗ.',tools:['Git, GitHub','Node.js (chạy validate)','VS Code'],libs:['JSON + schemas/schema.json','scripts/validate.mjs (không thư viện ngoài)'],out:['Repo pov-comedy','Dữ liệu mẫu "Sáng thứ Hai"','Tài liệu docs/01–04'],dw:'validate chạy sạch, cấu trúc media/ thống nhất.'},
+ {n:1,w:'Tuần 1–3',st:'Tiếp theo',t:'Nhân vật',g:'Chốt phong cách và dựng 4–5 nhân vật, đồ vật đầu tiên ở dạng 3D có xương và giọng.',tools:['AI ảnh cho concept','Meshy / Tripo / Hunyuan3D','Blender, Mixamo','ElevenLabs'],libs:['.glb (glTF 2.0), .blend','PNG character sheet','Voice ID lưu trong JSON'],out:['4–5 file .glb đã rig','Character sheet + 6 biểu cảm','data/characters/*.json đầy đủ'],dw:'mỗi nhân vật xoay đủ 4 góc vẫn nhận ra, có giọng thử 3 câu thoại.'},
+ {n:2,w:'Tuần 3–6',st:'Song song',t:'Thế giới khu phố',g:'Dựng một khu phố 3–4 địa điểm chính, ánh sáng đổi theo giờ, có camera đặt sẵn.',tools:['Blender (Geometry Nodes)','Kenney, Quaternius, Megascans, Poly Haven','gltf-transform (nén cho web)'],libs:['Draco / Meshopt, KTX2 texture','HDRI theo khung giờ'],out:['world_v1.blend (bản nặng)','world-web_v1.glb dưới ~10 MB','data/locations/*.json'],dw:'render được 1 địa điểm ở 5 khung giờ; bản web mở mượt trên điện thoại.'},
+ {n:3,w:'Tuần 5–8',st:'MVP',t:'Sản xuất video đầu tiên',g:'Một tình huống ra 3–5 video POV và đăng thử để đo phản ứng khán giả.',tools:['Blender animatic + render Eevee','Cascadeur (chuyển động)','DaVinci Resolve (dựng, Fairlight, phụ đề)','AI video tuỳ chọn qua fal.ai'],libs:['MP4 H.264 1080×1920 và 1920×1080','.srt phụ đề tiếng Việt'],out:['3–5 video POV "Sáng thứ Hai"','data/videos/*.json status = published','Bảng chi phí / tập'],dw:'đã đăng trên 2 nền tảng, có số liệu tỉ lệ xem hết và xem tiếp POV khác.'},
+ {n:4,w:'Tháng 3',st:'Web',t:'Web xem thế giới',g:'Người xem mở bản đồ 3D, chọn địa điểm, giờ và POV để xem video.',tools:['Cloudflare Pages (host tĩnh)','Cloudflare R2 (file 3D, ảnh)','YouTube nhúng (video)'],libs:['Next.js (static export), TypeScript','three, @react-three/fiber, @react-three/drei','zustand, Tailwind CSS','YouTube IFrame Player API'],out:['povcomedy web: Thế giới + Trình phát POV','config storage = r2'],dw:'tải trang dưới 3 giây trên 4G, đổi POV giữ đúng mốc thời gian.'},
+ {n:5,w:'Tháng 4+',st:'Tự động hoá',t:'Studio nội bộ',g:'Gom việc tạo ảnh, 3D, giọng, video vào một web nội bộ có hàng đợi job và theo dõi chi phí.',tools:['Supabase (Postgres, Auth)','Trigger.dev hoặc Inngest (job nền)','fal.ai / Replicate, Meshy API, ElevenLabs API'],libs:['Next.js App Router, Server Actions','@supabase/supabase-js','zod (kiểm tra dữ liệu)','<model-viewer> xem .glb'],out:['Thư viện nhân vật, địa điểm, tình huống','Nút tạo asset bằng API','Báo cáo chi phí / tập'],dw:'làm một tập mới mà không phải mở 5 trang công cụ khác nhau.'},
+ {n:6,w:'Khi có khán giả',st:'Mở rộng',t:'App và cộng đồng',g:'App di động, tài khoản, bình luận và bối cảnh mới (trường học, gia đình, quán cà phê).',tools:['Expo (React Native)','Supabase Auth + bảng bình luận','Cloudflare Stream hoặc Mux khi cần tự phát video'],libs:['expo-video, expo-router','PostHog hoặc Plausible (phân tích)'],out:['App iOS / Android','Tài khoản, lưu yêu thích, bình luận'],dw:'người xem quay lại hằng tuần, có nguồn thu đầu tiên.'}
+];
+const li=(a)=>`<ul>${a.map((x)=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+$('#phases').innerHTML=phases.map((p)=>`<article class="ph"><div class="when"><b>GĐ ${p.n}</b><span>${esc(p.w)}</span><i class="${p.done?'done':''}">${esc(p.st)}</i></div><div class="body"><h3>${esc(p.t)}</h3><p class="goal">${esc(p.g)}</p><div class="cols"><div><h4>Công cụ & dịch vụ</h4>${li(p.tools)}</div><div><h4>Thư viện & định dạng</h4>${li(p.libs)}</div><div><h4>Kết quả đạt được</h4>${li(p.out)}</div></div><p class="done-when"><b>Xong khi:</b> ${esc(p.dw)}</p></div></article>`).join('');
+
+/* ---------- Các bước nhân vật ---------- */
+const steps=[
+ ['Hồ sơ','Tính cách, câu cửa miệng, bí mật, quy tắc nhân hoá.','data/characters/*.json'],
+ ['Concept','AI ảnh tạo 4 phương án, chọn 1, chỉnh tay.','concept_v1.png'],
+ ['Character sheet','Trước, bên, sau và 6 biểu cảm, cùng ánh sáng.','sheet_v1.png'],
+ ['Ảnh → 3D','Meshy / Tripo / Hunyuan3D, dùng nhiều góc làm đầu vào.','raw_v1.glb'],
+ ['Chỉnh & rig','Blender sửa lưới, chất liệu; Mixamo gắn xương.','model_v1.glb'],
+ ['Giọng & duyệt','Chọn giọng, đọc thử 3 câu; render 4 góc để duyệt.','voiceId + render']
+];
+$('#steps').innerHTML=steps.map((s)=>`<div class="step"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="o">${esc(s[2])}</div></div>`).join('');
+
+/* ---------- Bảng công nghệ ---------- */
+const tech=[
+ ['Dữ liệu','Git, GitHub','JSON, schema riêng, validate.mjs','f:Miễn phí','Một nguồn dữ liệu, có lịch sử'],
+ ['Concept 2D','Công cụ AI ảnh (gói có quyền thương mại)','PNG','p:Trả phí nhẹ','Character sheet đồng nhất'],
+ ['3D nhân vật','Meshy, Tripo, Hunyuan3D, Blender','glTF 2.0 (.glb), .blend','f:Freemium','Model có thể rig, xuất web'],
+ ['Chuyển động','Mixamo, Cascadeur, Blender','FBX → .glb','f:Miễn phí / freemium','Đi, ngồi, phản ứng cho animatic'],
+ ['Thế giới','Blender, Kenney, Quaternius, Megascans (Fab), Poly Haven','Geometry Nodes, HDRI','f:Miễn phí','Khu phố dùng lại cho mọi tập'],
+ ['Tối ưu web 3D','gltf-transform','Draco, Meshopt, KTX2','f:Miễn phí','world-web.glb nhẹ'],
+ ['Render','Blender Eevee / Cycles','MP4 H.264','f:Miễn phí','Video POV đồng nhất 100%'],
+ ['AI video (tuỳ chọn)','Seedance, Kling, Veo qua fal.ai / Replicate','REST API','p:Theo lượt','Làm đẹp hoặc shot khó'],
+ ['Âm thanh','ElevenLabs, Adobe Podcast Enhance, Audacity, Freesound, Pixabay','MP3 / WAV','f:Freemium','Giọng nhân vật, SFX, nhạc nền'],
+ ['Hậu kỳ','DaVinci Resolve, CapCut','SRT phụ đề','f:Miễn phí','Bản cuối dọc + ngang'],
+ ['Web','Next.js, Cloudflare Pages','three, @react-three/fiber, @react-three/drei, zustand, Tailwind','f:Miễn phí','Bản đồ thế giới + trình phát POV'],
+ ['Lưu trữ','Cloudflare R2, YouTube','S3 API, IFrame API','f:Miễn phí tới 10 GB','Phát file 3D, ảnh, video'],
+ ['Backend','Supabase, Trigger.dev / Inngest','@supabase/supabase-js, zod','f:Free → trả phí khi lớn','Studio, tài khoản, bình luận'],
+ ['App','Expo','expo-video, expo-router','f:Miễn phí (phí store)','App iOS / Android']
+];
+$('#tech').innerHTML=tech.map((r)=>{const [k,v]=r[3].split(':');return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="cost ${k}">${esc(v)}</span></td><td>${esc(r[4])}</td></tr>`}).join('');
+
+/* ---------- Vẽ isometric ---------- */
+function iso(x,y,z,o,s){return [o[0]+(x-y)*0.866*s,o[1]+(x+y)*0.5*s-z*s]}
+function box(x,y,w,d,h,c,o,s){
+  const P=(a,b,cz)=>iso(a,b,cz,o,s).map((v)=>v.toFixed(1)).join(',');
+  const top=[P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)].join(' ');
+  const left=[P(x,y+d,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x,y+d,h)].join(' ');
+  const right=[P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)].join(' ');
+  return `<polygon points="${left}" fill="${c[1]}"/><polygon points="${right}" fill="${c[2]}"/><polygon points="${top}" fill="${c[0]}"/>`;
+}
+const C={red:['#ff7a5c','#e04a2a','#c23a1d'],blue:['#7bb6f0','#3f8fe0','#2c6fb8'],sun:['#ffd968','#f0b21f','#d69a10'],ink:['#5b5680','#3a3560','#2a2650'],wall:['#f4f1fb','#d9d5ea','#c4bfdc'],grass:['#bfe6a8','#8fca74','#78b35e']};
+function city(svg,W,H,label){
+  const s=Math.min(W/17.8,H/14.8),o=[W/2,(H-14.4*s)/2+4.4*s];
+  let g='';
+  const gp=[[0,0],[10,0],[10,10],[0,10]].map((p)=>iso(p[0],p[1],0,o,s).join(',')).join(' ');
+  g+=`<polygon points="${gp}" fill="var(--groundc,#e7e9f5)"/>`;
+  // đường
+  const road=(x,y,w,d)=>`<polygon points="${[[x,y],[x+w,y],[x+w,y+d],[x,y+d]].map((p)=>iso(p[0],p[1],0,o,s).join(',')).join(' ')}" fill="#9a97b5" opacity=".45"/>`;
+  g+=road(0,4.4,10,1.2)+road(4.4,0,1.2,10);
+  const b=[[0.5,0.5,3.2,3.2,4.2,C.blue],[6.2,0.6,3,2.2,2.6,C.sun],[0.6,6.4,2.4,3,2.2,C.red],[6.4,6.2,3,3.2,3.4,C.wall],[7.6,3.2,1.4,0.9,0.9,C.grass]];
+  b.forEach((q)=>g+=box(q[0],q[1],q[2],q[3],q[4],q[5],o,s));
+  // máy in (đồ vật có mắt) ở ngã tư
+  g+=box(4.6,4.6,0.8,0.8,0.7,C.wall,o,s);
+  const e=iso(5.4,5.0,0.45,o,s);
+  g+=`<circle cx="${e[0]-s*0.18}" cy="${e[1]-s*0.05}" r="${s*0.09}" fill="#1d1a33"/><circle cx="${e[0]+s*0.12}" cy="${e[1]+s*0.1}" r="${s*0.09}" fill="#1d1a33"/>`;
+  // nón camera POV
+  const cone=(fx,fy,fz,a,b2,col)=>{const p=iso(fx,fy,fz,o,s),q=iso(a[0],a[1],0,o,s),r=iso(b2[0],b2[1],0,o,s);return `<polygon points="${p} ${q} ${r}" fill="${col}" opacity=".28"/><circle cx="${p[0]}" cy="${p[1]}" r="${s*0.14}" fill="${col}"/>`};
+  if(label){
+    g+=cone(5.4,5.0,0.5,[9.5,4.2],[9.5,7.6],'#ff5a36');
+    g+=cone(2.6,3.7,2.6,[3.6,9.6],[0.4,9.6],'#3f8fe0');
+    g+=cone(7.4,2.8,1.6,[4.2,0.2],[9.8,0.2],'#f0b21f');
+    const t=(x,y,z,txt,col)=>{const p=iso(x,y,z,o,s);const w=txt.length*7.2+16;return `<g transform="translate(${(p[0]-w/2).toFixed(1)},${(p[1]-14).toFixed(1)})"><rect width="${w}" height="24" rx="12" fill="${col}"/><text x="${w/2}" y="16.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff" font-family="Be Vietnam Pro,sans-serif">${txt}</text></g>`};
+    if(W>360){g+=t(5,5,2.4,'POV: Máy in','#ff5a36')+t(2.3,2.3,4.9,'POV: Sếp','#3f8fe0')+t(7.4,1.6,4.2,'POV: Quán cà phê','#c28a00')}
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+const hs=$('#citySvg');
+const drawHero=()=>city(hs,hs.clientWidth||600,hs.clientHeight||380,true);
+const ro1=new ResizeObserver(drawHero);ro1.observe(hs);
+
+/* ---------- Màn thế giới tương tác ---------- */
+const people={'minh-nhan-vien':['Minh','#3f8fe0'],'sep-hung':['Sếp Hùng','#8b1e3f'],'may-in-01':['Máy in già','#8d8774']};
+const tl=[['07:55','Sếp Hùng đến, bấm in báo cáo 40 trang',['sep-hung','may-in-01']],['08:00','Máy in kẹt giấy ở trang 3',['may-in-01']],['08:05','Sếp loay hoay mở nắp máy in',['sep-hung','may-in-01']],['08:10','Minh chạy vào, bị gọi ngay',['minh-nhan-vien','sep-hung']],['08:14','Minh vỗ máy in, máy chạy lại',['minh-nhan-vien','sep-hung','may-in-01']]];
+const toMin=(s)=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const fmt=(m)=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const skyAt=(m)=>{const h=m/60;if(h<5||h>=22)return '#27305a';if(h<7)return '#f7b58a';if(h<17)return '#bfe3ff';if(h<19)return '#ffb07a';return '#4a4f86'};
+const ms=$('#mapSvg'),map=$('#map');
+function drawMap(){city(ms,ms.clientWidth||500,ms.clientHeight||340,false)}
+const ro2=new ResizeObserver(drawMap);ro2.observe(ms);
+function setTime(){
+  const m=Number($('#t').value);$('#clock').textContent=fmt(m);
+  map.style.setProperty('--sky',skyAt(m));
+  const h=m/60;map.style.setProperty('--groundc',(h<5||h>=20)?'#6b6f99':'#e7e9f5');
+  let cur=null;for(const e of tl){if(toMin(e[0])<=m)cur=e}
+  const inScene=m>=toMin('07:55')&&m<=toMin('08:15');
+  $('#sideTitle').textContent=`Văn phòng tầng 3 · ${fmt(m)}`;
+  if(inScene&&cur){
+    $('#sideList').innerHTML=cur[2].map((id)=>`<div class="who"><span class="dot" style="background:${people[id][1]}">${esc(people[id][0][0])}</span>${esc(people[id][0])}</div>`).join('');
+    $('#sideEvt').textContent=`${cur[0]} — ${cur[1]}. Bấm nhân vật để xem POV.`;
+  }else{
+    $('#sideList').innerHTML='<div class="who" style="color:var(--mute)">Chưa có tình huống ở giờ này</div>';
+    $('#sideEvt').textContent='Tình huống mẫu "Sáng thứ Hai" diễn ra 07:55–08:15.';
+  }
+}
+$('#t').addEventListener('input',setTime);setTime();
+
+/* ---------- Trình phát POV ---------- */
+const pov=[
+ {id:'may-in-01',say:'"Bốn mươi trang. Lúc 7 giờ 55. Thứ Hai. Ông ấy biết tôi 9 tuổi rồi chứ?"',ev:[0,12,30,55,80],cam:[[8,'sep-hung'],[62,'minh-nhan-vien']]},
+ {id:'sep-hung',say:'"Bình tĩnh. Mình là trưởng phòng. Cái nắp này mở… từ phía nào nhỉ?"',ev:[0,15,35,58,82],cam:[[3,'may-in-01'],[66,'minh-nhan-vien']]},
+ {id:'minh-nhan-vien',say:'"Đến muộn đúng 5 phút như mọi khi… sao sếp lại nhìn mình như cứu tinh?"',ev:[40,60,85],cam:[[45,'sep-hung'],[84,'may-in-01']]}
+];
+function setPov(i){
+  const p=pov[i];
+  document.querySelectorAll('.chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
+  $('#povTag').textContent=`POV: ${people[p.id][0]}`;$('#povSay').textContent=p.say;
+  $('#track').innerHTML=p.ev.map((x)=>`<span class="mk" style="left:${x}%"></span>`).join('')+p.cam.map((c)=>`<span class="mk c" style="left:${c[0]}%" title="${esc(people[c[1]][0])}"></span>`).join('');
+}
+$('#chips').innerHTML=pov.map((p,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false">${esc(people[p.id][0])}</button>`).join('');
+$('#chips').addEventListener('click',(e)=>{const b=e.target.closest('.chip');if(b)setPov(Number(b.dataset.i))});
+setPov(0);
+
+/* ---------- Studio ---------- */
+const cards=[['Minh','#3f8fe0','person',['Sheet','ok'],['3D','wip'],['Giọng','wip']],['Sếp Hùng','#8b1e3f','person',['Sheet','ok'],['3D','wip'],['Giọng','']],['Máy in già','#8d8774','object',['Sheet','ok'],['3D','ok'],['Giọng','ok']],['Ghế xoay','#f0b21f','object',['Sheet','wip'],['3D',''],['Giọng','']]];
+const lab={ok:'xong',wip:'đang làm','':'chưa'};
+$('#sgrid').innerHTML=cards.map((c)=>`<div class="ccard"><div class="av" style="background:${c[1]}22"><span class="dot" style="background:${c[1]};width:38px;height:38px;font-size:16px">${esc(c[0][0])}</span></div><b>${esc(c[0])}</b><div class="st-row" style="margin:2px 0 6px"><span>${c[2]==='person'?'Người':'Đồ vật'}</span><span>v1</span></div>${c.slice(3).map((s)=>`<div class="st-row"><span>${s[0]}</span><span class="pill ${s[1]}">${lab[s[1]]}</span></div>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
