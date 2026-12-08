@@ -5,8 +5,8 @@
 | GĐ | Tên | Thời gian | Trạng thái |
 |---|---|---|---|
 | 0 | Nền tảng | Tuần 1 | ✅ Xong |
-| 1 | Nhân vật (2D) | Tuần 1–3 | ▶ Đang làm |
-| 2 | Bối cảnh 2D | Tuần 3–6 | Chờ |
+| 1 | Nhân vật (2D) | Tuần 1–3 | ✅ Xong |
+| 2 | Bối cảnh 2D | Tuần 3–6 | ▶ Đang làm |
 | 3 | Video MVP | Tuần 5–8 | Chờ |
 | 4 | Web xem thế giới | Tháng 3 | Chờ |
 | 5 | Studio nội bộ | Tháng 4+ | Chờ |
