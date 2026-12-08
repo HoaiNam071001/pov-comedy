@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "may-in-01",
+  "name": "Máy in già",
+  "kind": "object",
+  "role": "Máy in duy nhất của tầng 3, 9 năm tuổi",
+  "personality": ["mệt mỏi", "thâm thuý", "biết hết bí mật"],
+  "catchphrase": "Lại kẹt giấy à? Không, là tôi kẹt cảm xúc.",
+  "secret": "Biết ai in tài liệu cá nhân bằng máy công ty.",
+  "prompt": "old beige office printer with two round eyes on the display and a paper-tray mouth, stylized 3D cartoon",
+  "anthropomorphism": { "eyes": "trên màn hình LCD", "mouth": "khay giấy ra", "limbs": "không có" },
+  "colors": ["#D9CBB0", "#4A4A4A"],
+  "media": {
+    "sheet": "media://images/characters/may-in-01_sheet_v1.png",
+    "model": "media://models/characters/may-in-01_v1.glb"
+  },
+  "voice": { "provider": "elevenlabs", "voiceId": "TODO", "accent": "Trung", "notes": "Già, rè rè như máy" },
+  "homeLocations": ["van-phong-tang-3"],
+  "usedAssets": []
+}

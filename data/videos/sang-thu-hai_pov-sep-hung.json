@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "sang-thu-hai_pov-sep-hung",
+  "scenario": "sang-thu-hai",
+  "pov": "sep-hung",
+  "title": "Sáng thứ Hai – POV: Sếp Hùng",
+  "status": "planned",
+  "durationSec": null,
+  "file": "media://videos/sang-thu-hai_pov-sep-hung_v1.mp4",
+  "thumbnail": "media://images/videos/sang-thu-hai_pov-sep-hung_v1.jpg",
+  "subtitles": "media://videos/sang-thu-hai_pov-sep-hung_v1.vi.srt",
+  "youtubeId": null,
+  "cameos": [
+    { "character": "may-in-01", "at": 2.0 },
+    { "character": "minh-nhan-vien", "at": 41.0 }
+  ],
+  "production": {
+    "tools": [],
+    "prompts": [],
+    "costUsd": null,
+    "notes": "Độc thoại nội tâm: cố giữ vẻ bình tĩnh trong khi hoảng loạn."
+  }
+}

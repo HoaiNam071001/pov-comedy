@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "thanh-pho-pov",
+  "name": "Thành phố POV",
+  "description": "Một khu phố nhỏ nơi mọi người và mọi đồ vật đều có góc nhìn riêng.",
+  "style": "Hoạt hình 3D, màu ấm, đồ vật nhân hoá có mắt và miệng đơn giản",
+  "timeSlots": [
+    { "id": "sang", "label": "Buổi sáng", "from": "06:00", "to": "11:00" },
+    { "id": "trua", "label": "Buổi trưa", "from": "11:00", "to": "14:00" },
+    { "id": "chieu", "label": "Buổi chiều", "from": "14:00", "to": "18:00" },
+    { "id": "toi", "label": "Buổi tối", "from": "18:00", "to": "23:00" },
+    { "id": "dem", "label": "Ban đêm", "from": "23:00", "to": "06:00" }
+  ],
+  "map": {
+    "webModel": "media://models/world-web_v1.glb",
+    "renderSource": "media://source/world_v1.blend"
+  }
+}

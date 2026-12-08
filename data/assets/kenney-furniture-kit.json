@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "kenney-furniture-kit",
+  "name": "Kenney Furniture Kit",
+  "type": "model-pack",
+  "source": "https://kenney.nl/assets/furniture-kit",
+  "license": "CC0",
+  "attributionRequired": false,
+  "commercialUse": true,
+  "files": ["media://models/vendor/kenney-furniture-kit/"],
+  "notes": "Ví dụ mẫu — kiểm tra lại trang nguồn khi tải về."
+}

@@ -1,0 +1,11 @@
+{
+  "active": "local",
+  "backends": {
+    "local": {
+      "root": "./media"
+    },
+    "r2": {
+      "baseUrl": "https://media.example.com"
+    }
+  }
+}

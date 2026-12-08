@@ -1,7 +1,7 @@
 # Quy trình sản xuất một tập
 
 1. **Tình huống** – mô tả sự việc chung trong 3–5 câu + dòng thời gian các mốc chính (để các POV khớp nhau).
-2. **Kịch bản POV** – mỗi POV một file trong `scripts/<tinh-huong>/pov-<nhan-vat>.md`: thoại, suy nghĩ, twist.
+2. **Kịch bản POV** – mỗi POV một file trong `stories/<tinh-huong>/pov-<nhan-vat>.md`: thoại, suy nghĩ, twist.
 3. **Storyboard** – liệt kê shot: góc máy, hành động, thoại, thời lượng (5–10s/shot).
 4. **Tạo hình ảnh khung đầu** – từ ảnh render 3D / character sheet.
 5. **Tạo video** – image-to-video từng shot, giữ prompt chuẩn trong bible; lưu lại prompt đã dùng.

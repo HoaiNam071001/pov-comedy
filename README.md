@@ -15,15 +15,31 @@ Series video hài **"một tình huống – nhiều góc nhìn"**: cùng một 
 | [docs/01-phan-tich-cong-nghe.md](docs/01-phan-tich-cong-nghe.md) | Phân tích hướng sản xuất, dựng nhân vật, tạo video, lồng tiếng, web/app, lưu trữ, rủi ro |
 | [docs/02-lo-trinh.md](docs/02-lo-trinh.md) | Lộ trình MVP và các giai đoạn tiếp theo |
 | [docs/03-quy-trinh-san-xuat.md](docs/03-quy-trinh-san-xuat.md) | Quy trình làm một tập (từ kịch bản đến đăng) |
+| [docs/04-the-gioi-va-du-lieu.md](docs/04-the-gioi-va-du-lieu.md) | Thế giới 3D, mô hình dữ liệu, lưu trữ local → web, công cụ & kho asset |
 | [characters/_template/character-bible.md](characters/_template/character-bible.md) | Mẫu hồ sơ nhân vật |
 
 ## Cấu trúc thư mục
 
 ```
 docs/          Tài liệu phân tích, lộ trình, quy trình
-characters/    Hồ sơ từng nhân vật/đồ vật (bible, ảnh tham chiếu, file 3D)
-scripts/       Kịch bản theo tình huống và theo POV
-assets/        Bối cảnh, nhạc, hiệu ứng âm thanh (file lớn để trên cloud, chỉ lưu link)
+data/          Metadata thế giới (JSON): world, locations, characters, scenarios, videos, assets
+schemas/       Định nghĩa cấu trúc dữ liệu
+config/        Cấu hình lưu trữ media (local / r2)
+scripts/       Công cụ: validate.mjs kiểm tra dữ liệu
+characters/    Mẫu character bible (bản viết tay)
+stories/       Kịch bản theo tình huống và theo POV
+media/         File nặng: model 3D, ảnh, video, âm thanh — CHỈ Ở LOCAL, không commit
 ```
 
-> File 3D, video và âm thanh dung lượng lớn không nên commit trực tiếp — lưu trên Cloudflare R2 / S3 hoặc dùng Git LFS.
+## Lưu trữ
+
+- **Bây giờ:** mọi thứ trên máy. `data/` commit lên Git, `media/` để local + backup ổ ngoài/Drive.
+- **Sau này:** đẩy `media/` lên Cloudflare R2, đổi `config/storage.json` → `"active": "r2"`. Không sửa dữ liệu.
+- Dữ liệu tham chiếu file bằng khoá `media://...`, không dùng đường dẫn tuyệt đối. Chi tiết: [docs/04](docs/04-the-gioi-va-du-lieu.md).
+
+## Kiểm tra dữ liệu
+
+```
+node scripts/validate.mjs          # kiểm tra id, trường bắt buộc, tham chiếu
+node scripts/validate.mjs --media  # liệt kê file media còn thiếu
+```

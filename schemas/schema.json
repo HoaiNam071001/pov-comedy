@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "_comment": "Định nghĩa các loại dữ liệu. required = trường bắt buộc; refs = trường tham chiếu tới id của loại khác (mảng hoặc giá trị đơn).",
+  "types": {
+    "location": {
+      "dir": "locations",
+      "required": ["schemaVersion", "id", "name", "type", "position"],
+      "refs": { "usedAssets": "asset" }
+    },
+    "character": {
+      "dir": "characters",
+      "required": ["schemaVersion", "id", "name", "kind", "role", "prompt", "media", "voice"],
+      "enums": { "kind": ["person", "object", "animal"] },
+      "refs": { "homeLocations": "location", "usedAssets": "asset" }
+    },
+    "scenario": {
+      "dir": "scenarios",
+      "required": ["schemaVersion", "id", "title", "location", "timeSlot", "start", "end", "characters", "timeline"],
+      "refs": { "location": "location", "characters": "character", "timeline[].who": "character" }
+    },
+    "video": {
+      "dir": "videos",
+      "required": ["schemaVersion", "id", "scenario", "pov", "title", "status", "file"],
+      "enums": { "status": ["planned", "scripted", "in-production", "done", "published"] },
+      "refs": { "scenario": "scenario", "pov": "character", "cameos[].character": "character" }
+    },
+    "asset": {
+      "dir": "assets",
+      "required": ["schemaVersion", "id", "name", "type", "source", "license", "commercialUse"]
+    }
+  }
+}

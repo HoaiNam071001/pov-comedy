@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sep-hung",
+  "name": "Sếp Hùng",
+  "kind": "person",
+  "role": "Trưởng phòng, nghiêm khắc bên ngoài, sợ máy in bên trong",
+  "personality": ["nghiêm", "sĩ diện", "mù công nghệ"],
+  "catchphrase": "Cái này ai làm đấy?",
+  "secret": "Không biết cách đổi giấy máy in.",
+  "prompt": "middle-aged Vietnamese manager, slicked hair, white shirt with tie, round glasses, stylized 3D cartoon",
+  "colors": ["#FFFFFF", "#8B1E3F"],
+  "media": {
+    "sheet": "media://images/characters/sep-hung_sheet_v1.png",
+    "model": "media://models/characters/sep-hung_v1.glb"
+  },
+  "voice": { "provider": "elevenlabs", "voiceId": "TODO", "accent": "Bắc", "notes": "Trầm, chậm, hay ngắt câu" },
+  "homeLocations": ["van-phong-tang-3"],
+  "usedAssets": []
+}

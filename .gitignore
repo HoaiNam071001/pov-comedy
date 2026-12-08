@@ -1,5 +1,7 @@
-*.mp4
-*.mov
-*.wav
+# File nặng chỉ để local
+media/*
+!media/README.md
+
 *.blend1
 .DS_Store
+node_modules/

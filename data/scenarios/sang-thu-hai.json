@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sang-thu-hai",
+  "title": "Sáng thứ Hai",
+  "location": "van-phong-tang-3",
+  "date": "thu-hai",
+  "timeSlot": "sang",
+  "start": "07:55",
+  "end": "08:15",
+  "summary": "Sếp cần in gấp báo cáo trước cuộc họp 8:15, máy in kẹt giấy, Minh đến muộn đúng lúc bị gọi tên.",
+  "characters": ["minh-nhan-vien", "sep-hung", "may-in-01"],
+  "timeline": [
+    { "time": "07:55", "event": "Sếp Hùng đến, bấm in báo cáo 40 trang", "who": ["sep-hung", "may-in-01"] },
+    { "time": "08:00", "event": "Máy in kẹt giấy ở trang 3", "who": ["may-in-01"] },
+    { "time": "08:05", "event": "Sếp loay hoay mở nắp máy in, không ai ở văn phòng", "who": ["sep-hung", "may-in-01"] },
+    { "time": "08:10", "event": "Minh chạy vào, bị gọi ngay: 'Cậu biết sửa máy in không?'", "who": ["minh-nhan-vien", "sep-hung"] },
+    { "time": "08:14", "event": "Minh vỗ máy in một cái, máy chạy lại — sếp tưởng Minh là thiên tài", "who": ["minh-nhan-vien", "sep-hung", "may-in-01"] }
+  ]
+}

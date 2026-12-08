@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "sang-thu-hai_pov-may-in-01",
+  "scenario": "sang-thu-hai",
+  "pov": "may-in-01",
+  "title": "Sáng thứ Hai – POV: Máy in",
+  "status": "planned",
+  "durationSec": null,
+  "file": "media://videos/sang-thu-hai_pov-may-in-01_v1.mp4",
+  "thumbnail": "media://images/videos/sang-thu-hai_pov-may-in-01_v1.jpg",
+  "subtitles": "media://videos/sang-thu-hai_pov-may-in-01_v1.vi.srt",
+  "youtubeId": null,
+  "cameos": [
+    { "character": "sep-hung", "at": 4.0 },
+    { "character": "minh-nhan-vien", "at": 38.0 }
+  ],
+  "production": {
+    "tools": [],
+    "prompts": [],
+    "costUsd": null,
+    "notes": "Góc máy: từ màn hình LCD nhìn ra, mặt sếp chiếm nửa khung hình."
+  }
+}
