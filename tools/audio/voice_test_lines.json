@@ -1,0 +1,34 @@
+{
+  "may-in-01": {
+    "voice": "vi-VN-NamMinhNeural", "rate": "-18%", "pitch": "-22Hz",
+    "lines": [
+      "Lại in hai trăm bản... Tôi nhớ hồi mới về, một ngày chỉ in có mười tờ.",
+      "Cậu Minh à, giấy kẹt thì cứ để tôi kẹt. Có những bí mật phải kẹt lại mới an toàn.",
+      "Tôi biết hết. Tôi chỉ không nói thôi. Mà nói thì ai nghe một cái máy in?"
+    ]
+  },
+  "minh-nhan-vien": {
+    "voice": "vi-VN-NamMinhNeural", "rate": "+5%", "pitch": "+6Hz",
+    "lines": [
+      "Dạ em đang làm, đang làm mà sếp! Chỉ là... nó đang chạy ngầm thôi ạ.",
+      "Khoan, khoan, để em giải thích, cái này không phải lỗi của em, em nghĩ vậy.",
+      "Trời ơi hết giấy rồi... ai thay giấy lần cuối vậy? À, chắc là em."
+    ]
+  },
+  "sep-hung": {
+    "voice": "vi-VN-NamMinhNeural", "rate": "-12%", "pitch": "-12Hz",
+    "lines": [
+      "Minh này. Cái file đó. Sao nó cứ... không mở được nhỉ?",
+      "Tôi không phải không biết công nghệ. Chỉ là... công nghệ nó không biết tôi.",
+      "Họp. Năm phút nữa. Mang theo... cái cậu biết rồi đấy."
+    ]
+  },
+  "ghe-xoay": {
+    "voice": "vi-VN-HoaiMyNeural", "rate": "-8%", "pitch": "-20Hz",
+    "lines": [
+      "Hôm nay lại ngồi ba tiếng không nhúc nhích. Lưng tôi cũng có lương tâm đấy.",
+      "Ồ, sếp vừa ngồi xuống. Nghe này... ông ấy lại thở dài.",
+      "Cứ xoay đi, xoay đi. Rồi cũng quay về đúng cái bàn ấy thôi."
+    ]
+  }
+}

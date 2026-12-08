@@ -2,6 +2,10 @@
 
 Mới nhất ở trên. Người dùng thử xong → tick `[x]` + ghi `log.md`. Script `session-status.sh` đếm các mục `[ ]`.
 
+## Giọng đọc thử GĐ 1 · `media/audio/voices/<id>/`
+
+- [x] Nghe 12 file `<id>_voicetest_<1-3>_v1.mp3` (Edge TTS, chỉ có 2 giọng `vi-VN`, khác nhau bằng tốc độ + cao độ): mỗi nhân vật có nhận ra được không, giọng nào cần đổi. Sinh lại: `python3 tools/audio/voice_test.py <id>` (cần `pip install edge-tts`)
+
 ## Biểu cảm thêm GĐ 1 · `media/images/characters/<id>/`
 
 - [ ] Xem lại `ghe-xoay_smug_v1.png` và `ghe-xoay_weary_v1.png` (cắt từ bản gốc Codex vì bản chép sang `_new/` hỏng) – đúng ảnh đã duyệt, hợp phong cách sheet

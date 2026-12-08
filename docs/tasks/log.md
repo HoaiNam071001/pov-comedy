@@ -25,3 +25,5 @@ Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** 
 - **2026-12-08** – Nạp tiêu chuẩn kỹ thuật: thêm docs/09-tieu-chuan-ky-thuat.md (trỏ tới engineering-standards, nêu chỗ khác chuẩn), cập nhật CLAUDE.md + README. check-docs: xem lần chạy sau.
 - **2026-12-08** – GĐ 1: thêm 8 biểu cảm (smug/pained, impressed/flustered, relieved/proud, smug/weary), tách nền rembg; bản Codex chép của ghe-xoay hỏng CRC chunk caBX nên cắt từ ~/.codex/generated_images. Kiểm tra: validate + check-docs OK; chưa thử tay ảnh Ghế xoay.
 - **2026-12-08** – GĐ 1: viết lại docs/kien-truc.html sang 2D (công cụ, pipeline, repo packages/scene, dữ liệu, Gantt, quyết định). Kiểm tra: cú pháp JS + check-docs OK; chưa mở trình duyệt.
+- 2026-12-08: giọng thử GĐ 1 – sinh 12 file Edge TTS (tools/audio/voice_test.py); service từ chối rate ≥ +10% và hay ngắt kết nối nên script có thử lại; chờ nghe duyệt
+- 2026-12-08: người dùng đã nghe 12 file giọng thử, chốt commit

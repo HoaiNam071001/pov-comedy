@@ -53,7 +53,7 @@ Mục tiêu: 4 nhân vật dùng được cho video 2D từ character sheet đã
 - [x] Tách 8 ô của mỗi sheet khỏi nền (4 góc nhìn + 4 biểu cảm → `media/images/characters/<id>/<id>_<ô>.png`, PNG trong suốt) bằng `tools/images/cut_sheet.py` (rembg chạy cục bộ), cả 4 nhân vật đạt
 - [x] Bộ biểu cảm còn thiếu so với kịch bản (sinh thêm bằng Codex Luna khi cần), chốt tên biểu cảm theo từng nhân vật (mỗi nhân vật +2, tổng 6 biểu cảm; Ghế xoay cần người dùng nhìn lại) *(người dùng yêu cầu 2026-12-08)*
 - [x] Đổi dữ liệu sang media 2D: `schemaVersion` 2, `media.views` + `media.expressions`, location bỏ `model` (thêm `backgrounds`), world bỏ `map`, xoá asset 3D Kenney; script `scripts/migrate/002-sang-2d.mjs`; `validate.mjs` kiểm schemaVersion + trường lồng
-- [ ] Giọng: thử 3 câu mỗi nhân vật (ElevenLabs)
+- [x] Giọng: thử 3 câu mỗi nhân vật – đã sinh 12 file bằng Edge TTS (`tools/audio/voice_test.py`, không cần key); người dùng đã nghe (2026-12-08). Giọng cuối chọn sau (người thật cho vai chính, theo `decisions.md`)
 - [x] CI, quy tắc dự án, skill, `check-docs.mjs`
 - [x] 3D (Blender, rig, `check_asset.py`): **bỏ hẳn**, đã xoá `tools/blender/` và `media/models/`
 - [x] Viết lại `docs/kien-truc.html` cho hướng 2D (đã xong 2026-12-08, bỏ banner cảnh báo); xem lại `docs/prototype/the-gioi-3d.html` (chỉ giữ làm tham chiếu token UI) và `docs/01` mục 2–3
