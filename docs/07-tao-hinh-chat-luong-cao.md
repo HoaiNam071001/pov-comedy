@@ -6,6 +6,7 @@ Khối hình trong [prototype](prototype/the-gioi-3d.html) chỉ để giữ ch�
 
 | Việc | Công cụ | Ghi chú |
 |---|---|---|
+| Concept / character sheet (ảnh) | **Codex** (tạo ảnh, gọi từ dòng lệnh) | Xem mục "Gọi Codex" bên dưới; ảnh lưu `media/images/characters/<id>_sheet_v1.png` |
 | Phác hình nhanh | Meshy, Tripo, Hunyuan3D | Model thô từ character sheet; chưa đủ đẹp để quay cận, chỉ làm điểm bắt đầu |
 | Điêu khắc, sửa lưới, UV | **Blender** (miễn phí) | ZBrush chỉ khi cần chi tiết rất sâu |
 | Vật liệu (texture) | Blender; Substance Painter (trả phí) | Nhựa cũ, vải, kim loại trầy… |
@@ -16,6 +17,19 @@ Khối hình trong [prototype](prototype/the-gioi-3d.html) chỉ để giữ ch�
 | Nhân vật người nhanh | Character Creator (Reallusion, trả phí); MetaHuman (Unreal) | MetaHuman siêu thực, khó hợp phong cách hài hoạt hình |
 
 Giá và gói miễn phí của các công cụ thay đổi – kiểm tra lại trước khi mua.
+
+## Gọi Codex để sinh character sheet
+
+Codex cài qua extension VS Code nên không có trong PATH; binary nằm trong thư mục extension:
+
+```bash
+C=$(ls -d ~/.vscode/extensions/openai.chatgpt-*/bin/macos-aarch64/codex | tail -1)
+"$C" exec -s workspace-write -C "$PWD" "<prompt>"
+```
+
+- Prompt: lấy `prompt` + `colors` + `personality` từ `data/characters/<id>.json`; yêu cầu sheet 4 góc nhìn + 4 biểu cảm, nền xám, không chữ, phong cách hoạt hình 3D chi tiết như Máy in già; chỉ cho ghi đúng một file đích.
+- Một sheet mất vài phút. Ảnh nằm trong `media/` (local, không commit) – người dùng duyệt bằng mắt trước khi sang bước ảnh → 3D.
+- Codex chỉ lo ảnh; dữ liệu và kiểm quy ước vẫn làm trong repo.
 
 ## Một model, hai phiên bản
 
