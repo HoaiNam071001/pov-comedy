@@ -20,6 +20,7 @@ Series video hài **"một tình huống – nhiều góc nhìn"**: cùng một 
 | [docs/06-tinh-nang.md](docs/06-tinh-nang.md) | Bản đồ tính năng người xem, cộng đồng, studio và công nghệ web |
 | [docs/07-tao-hinh-chat-luong-cao.md](docs/07-tao-hinh-chat-luong-cao.md) | Sinh ảnh bằng Codex (Luna), giữ nhân vật nhất quán |
 | [docs/08-cau-truc-thu-muc.md](docs/08-cau-truc-thu-muc.md) | Cấu trúc thư mục: nội dung, packages dùng chung, apps, modules, quy tắc import |
+| [docs/09-tieu-chuan-ky-thuat.md](docs/09-tieu-chuan-ky-thuat.md) | Tiêu chuẩn kỹ thuật (engineering-standards): file nào áp dụng, chỗ dự án khác chuẩn |
 | [docs/prototype/the-gioi-3d.html](docs/prototype/the-gioi-3d.html) | Bản mẫu giao diện cũ (token, bố cục); phần viewer 3D đã bỏ |
 | [characters/_template/character-bible.md](characters/_template/character-bible.md) | Mẫu hồ sơ nhân vật |
 

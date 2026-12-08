@@ -9,7 +9,8 @@ Series video hài "một tình huống – nhiều góc nhìn" dựng bằng nh�
 3. Tài liệu khác chỉ mở khi cần: `docs/tasks/decisions.md` (đã chốt – không bàn lại), `docs/tasks/checks.md` (chờ người dùng thử tay), `docs/06-tinh-nang.md` (bản đồ tính năng), `docs/07-tao-hinh-chat-luong-cao.md` (sinh ảnh bằng Codex). **Không đọc `docs/tasks/log.md`** – chỉ thêm dòng bằng `>>`.
 4. **Skill dự án** (`.claude/skills/`): `implement-step` (làm việc theo lộ trình), `new-request` (yêu cầu mới → ghi plan, hỏi chốt trước khi code), `add-character`, `add-scenario`, `add-asset` (thêm dữ liệu đúng chuẩn), `fix-bug`, `senior-review` (review diff trước commit), `wrap-up` (kiểm tra + tài liệu + commit).
 5. Cấu trúc thư mục + quy tắc import giữa các vùng: `docs/08-cau-truc-thu-muc.md` – đọc trước khi tạo file / thư mục mới.
-6. Người dùng trao đổi bằng **tiếng Việt** – trả lời, comment, UI, tài liệu tiếng Việt; tên biến / hàm / id tiếng Anh hoặc không dấu.
+6. Viết / review code (từ GĐ 4): tiêu chuẩn kỹ thuật chung nằm ở repo `HoaiNam071001/engineering-standards`; `docs/09-tieu-chuan-ky-thuat.md` chỉ ra file nào cần đọc và chỗ dự án khác chuẩn (quy ước dự án thắng).
+7. Người dùng trao đổi bằng **tiếng Việt** – trả lời, comment, UI, tài liệu tiếng Việt; tên biến / hàm / id tiếng Anh hoặc không dấu.
 
 ## Lệnh
 
