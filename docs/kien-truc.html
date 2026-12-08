@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>POV Comedy – Kiến trúc</title>
-<meta name="claude:search" content="Bộ sơ đồ kỹ thuật tương tác cho dự án video hài đa góc nhìn dựng bằng nhân vật 3D: kiến trúc hệ thống theo lớp, luồng sản xuất một tập, quy trình Git và CI, cấu trúc repo, mô hình dữ liệu, lộ trình dạng Gantt và wireframe web/app. Mỗi khối bấm vào để mở bảng chi tiết công cụ, thư viện, đầu vào, đầu ra. Giống một bản architecture diagram kiểu C4 cho đội dev.">
+<meta name="claude:search" content="Bộ sơ đồ kỹ thuật tương tác cho dự án video hài đa góc nhìn dựng bằng nhân vật 2D (motion-comic từ character sheet): kiến trúc hệ thống theo lớp, luồng sản xuất một tập, quy trình Git và CI, cấu trúc repo, mô hình dữ liệu, lộ trình dạng Gantt và wireframe web/app. Mỗi khối bấm vào để mở bảng chi tiết công cụ, thư viện, đầu vào, đầu ra. Giống một bản architecture diagram kiểu C4 cho đội dev.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@ nav.toc a:hover,nav.toc a:focus-visible{background:var(--ink);color:var(--bg);ou
 @media(max-width:900px){nav.toc{position:static}}
 </style>
 <header class="band" style="padding-bottom:12px"><div class="wrap top">
-  <div><h1>POV Comedy · Kiến trúc kỹ thuật</h1><p>Bấm vào bất kỳ khối nào để xem công cụ, thư viện, đầu vào, đầu ra và lệnh chạy.</p><p style="color:var(--red,#c0392b)"><b>Chưa cập nhật:</b> dự án đã bỏ 3D từ 2026-12-08 (Blender, Meshy, .glb, R3F, world3d trong sơ đồ này là bản cũ). Xem <code>docs/02-lo-trinh.md</code> và <code>docs/tasks/decisions.md</code>.</p></div>
+  <div><h1>POV Comedy · Kiến trúc kỹ thuật</h1><p>Bấm vào bất kỳ khối nào để xem công cụ, thư viện, đầu vào, đầu ra và lệnh chạy.</p><p style="color:var(--mute)">Hướng 2D (từ 2026-12-08): ảnh nhân vật tách từ character sheet, phông nền 2D, dựng motion-comic. Chi tiết quyết định: <code>docs/tasks/decisions.md</code>.</p></div>
   <div class="legend"><span><i style="background:var(--tool)"></i>Công cụ</span><span><i style="background:var(--red)"></i>Sản xuất</span><span><i style="background:var(--core)"></i>Dữ liệu</span><span><i style="background:var(--sun)"></i>Phân phối</span><span><i style="background:var(--blue)"></i>Ứng dụng</span></div>
 </div></header>
 <nav class="toc"><div class="scroll">
@@ -207,44 +207,44 @@ const isCode=(x)=>/^(node|git|rclone|pnpm|next|tsc) /.test(x)||(!/\s/.test(x)&&/
 
 /* ================= Chi tiết cho mọi khối ================= */
 const D={
-'t-img':{t:'AI ảnh (concept)',g:'Công cụ · GĐ 1',s:'Tạo concept và character sheet trước khi dựng 3D.',r:[['Công cụ',['Công cụ AI ảnh có quyền thương mại (gói trả phí)','Chỉnh tay: Krita / Photoshop']],['Đầu ra',['media/images/characters/<id>_concept_v1.png','media/images/characters/<id>_sheet_v1.png']],['Ghi vào',['data/characters/<id>.json → media.sheet, prompt, colors']]]},
-'t-3d':{t:'Ảnh → 3D',g:'Công cụ · GĐ 1',s:'Sinh model thô từ character sheet nhiều góc.',r:[['Công cụ',['Meshy','Tripo','Hunyuan3D (mã nguồn mở, chạy local nếu có GPU)']],['Định dạng',['glTF 2.0 (.glb)']],['Đầu ra',['media/models/characters/<id>_raw_v1.glb']],['Sau này',['Gọi qua API từ Studio (GĐ 5)']]]},
-'t-blender':{t:'Blender',g:'Công cụ · GĐ 1–3',s:'Công cụ lõi: sửa lưới, rig, dựng cảnh, animatic, render.',r:[['Tính năng dùng',['Modeling, Geometry Nodes (lắp phố)','Rigging, import chuyển động Mixamo','Eevee (nhanh) / Cycles (đẹp)','Export glTF']],['Đầu ra',['media/source/*.blend','media/models/**/*.glb','frames / MP4']]]},
+'t-img':{t:'AI ảnh (Codex Luna)',g:'Công cụ · GĐ 1–2',s:'Sinh character sheet, biểu cảm thêm và phông nền.',r:[['Công cụ',['Codex model gpt-6-luna gọi từ dòng lệnh','Chỉnh tay: Krita / Photoshop']],['Đầu ra',['media/images/characters/<id>_sheet_v1.png','media/images/backgrounds/<địa điểm>_<giờ>_v1.png']],['Ghi vào',['data/characters/<id>.json → media.sheet, prompt, colors']]]},
+'t-cut':{t:'Tách nền',g:'Công cụ · GĐ 1',s:'Cắt 8 ô của sheet, xoá nền thành PNG trong suốt.',r:[['Công cụ',['tools/images/cut_sheet.py (rembg chạy local)']],['Đầu ra',['media/images/characters/<id>/<id>_<góc|biểu cảm>_v<n>.png']],['Ghi vào',['data/characters/<id>.json → media.views, media.expressions']]]},
+'t-anim':{t:'Dựng motion-comic',g:'Công cụ · GĐ 3',s:'Đặt sprite lên phông, pan / zoom, đổi biểu cảm theo thoại.',r:[['Công cụ',['Chốt ở GĐ 3: CapCut / After Effects / script']],['Đầu vào',['Ảnh nhân vật tách nền, phông nền, giọng']],['Đầu ra',['media/videos/raw/<tap>_pov-<id>.mp4']]]},
 't-voice':{t:'Giọng nói',g:'Công cụ · GĐ 1–3',s:'Giọng cố định cho từng nhân vật.',r:[['Công cụ',['ElevenLabs (TTS, SFX)','Micro + Audacity cho người thật','Adobe Podcast Enhance (làm sạch)']],['Đầu ra',['media/audio/voice/<tap>/<nhan-vat>_<shot>.wav']],['Ghi vào',['data/characters/<id>.json → voice.voiceId']]]},
-'t-lib':{t:'Kho asset',g:'Công cụ · GĐ 2',s:'Dùng asset có sẵn thay vì dựng từ đầu.',r:[['3D',['Fab: Quixel Megascans','Kenney, Quaternius (CC0, low-poly)','Poly Haven, ambientCG (HDRI, texture)']],['Âm thanh',['Freesound, Pixabay, YouTube Audio Library','Tự thu âm thanh phố Việt Nam']],['Bắt buộc',['Mỗi asset có bản ghi data/assets/<id>.json kèm license']]]},
+'t-lib':{t:'Kho asset',g:'Công cụ · GĐ 2',s:'Dùng asset có sẵn thay vì dựng từ đầu.',r:[['Ảnh',['Kenney (icon, UI, CC0)','Ảnh phông chỉ khi hợp phong cách sheet']],['Âm thanh',['Freesound, Pixabay, YouTube Audio Library','Tự thu âm thanh phố Việt Nam']],['Bắt buộc',['Mỗi asset có bản ghi data/assets/<id>.json kèm license']]]},
 'p-script':{t:'Kịch bản & timeline',g:'Sản xuất · GĐ 3',s:'Một timeline gốc, nhiều kịch bản POV bám theo.',r:[['Đầu vào',['Ý tưởng tình huống']],['Đầu ra',['data/scenarios/<id>.json','stories/<id>/pov-<nhan-vat>.md']],['Lệnh',['node scripts/validate.mjs']]]},
-'p-char':{t:'Pipeline nhân vật',g:'Sản xuất · GĐ 1',s:'Hồ sơ → concept → sheet → 3D → rig → giọng.',r:[['Đầu vào',['Character bible']],['Công cụ',['AI ảnh, Meshy/Tripo, Blender, Mixamo, ElevenLabs']],['Đầu ra',['<id>_v1.glb có xương','Sheet + 6 biểu cảm','voiceId']]],done:'Xoay 4 góc vẫn nhận ra; đọc thử 3 câu thoại đúng giọng.'},
-'p-world':{t:'Thế giới khu phố',g:'Sản xuất · GĐ 2',s:'Bản nặng để render, bản nhẹ cho web.',r:[['Công cụ',['Blender Geometry Nodes','Kenney / Megascans / Poly Haven','gltf-transform (nén)']],['Đầu ra',['media/source/world_v1.blend','media/models/world-web_v1.glb','data/locations/*.json']],['Tối ưu web',['Draco hoặc Meshopt cho lưới, KTX2 cho texture']]],done:'Render 1 địa điểm ở 5 khung giờ; bản web dưới ~10 MB.'},
-'p-render':{t:'Animatic & render',g:'Sản xuất · GĐ 3',s:'Chuyển động thô theo timeline, đặt 1 camera mỗi POV.',r:[['Công cụ',['Blender (NLA, camera markers)','Cascadeur (chuyển động)','Tuỳ chọn: AI video qua fal.ai']],['Đầu ra',['media/videos/raw/<tap>_pov-<id>.mp4']]]},
+'p-char':{t:'Pipeline nhân vật',g:'Sản xuất · GĐ 1',s:'Hồ sơ → sheet → tách nền → biểu cảm thêm → giọng.',r:[['Đầu vào',['Character bible']],['Công cụ',['Codex Luna, cut_sheet.py, ElevenLabs']],['Đầu ra',['4 góc nhìn + 6 biểu cảm PNG trong suốt','voiceId']]],done:'Mỗi nhân vật có bộ biểu cảm nhận ra được; đọc thử 3 câu thoại đúng giọng.'},
+'p-world':{t:'Bối cảnh 2D',g:'Sản xuất · GĐ 2',s:'Phông nền theo địa điểm và khung giờ, cùng phong cách sheet.',r:[['Công cụ',['Codex Luna (phông ≤ 2K)']],['Đầu ra',['media/images/backgrounds/…','data/locations/*.json → backgrounds']],['Khung giờ',['sáng, trưa, chiều, tối, đêm']]],done:'Văn phòng đủ 5 khung giờ; nhân vật đặt vào nền vẫn hợp phong cách.'},
+'p-render':{t:'Motion-comic',g:'Sản xuất · GĐ 3',s:'Dựng chuyển động 2D theo timeline, mỗi POV một góc nhìn ảnh nền.',r:[['Công cụ',['Chốt ở GĐ 3 (xem decisions.md)']],['Đầu ra',['media/videos/raw/<tap>_pov-<id>.mp4']]]},
 'p-post':{t:'Hậu kỳ',g:'Sản xuất · GĐ 3',s:'Ghép shot, giọng, SFX, nhạc, phụ đề.',r:[['Công cụ',['DaVinci Resolve (Edit, Fairlight)','CapCut cho bản dọc nhanh']],['Đầu ra',['<tap>_pov-<id>_v1.mp4','<tap>_pov-<id>_v1.vi.srt']],['Kích thước',['1080×1920 (dọc) và 1920×1080 (ngang)']]]},
 's-data':{t:'data/ (JSON + Git)',g:'Dữ liệu · GĐ 0 · đã có',s:'Nguồn sự thật cho video, web và app.',r:[['Thư mục',['world.json','locations/ characters/ scenarios/ videos/ assets/']],['Quy tắc',['id = tên file, không đổi','Tham chiếu bằng id','Media bằng khoá media://']]]},
-'s-ci':{t:'Kiểm tra (CI)',g:'Dữ liệu · GĐ 1',s:'Chặn dữ liệu sai trước khi merge.',r:[['Chạy',['node scripts/validate.mjs','GĐ 4+: pnpm -r typecheck và pnpm -r build']],['Ở đâu',['Local trước khi commit','GitHub Actions trên mỗi PR: .github/workflows/ci.yml']]]},
+'s-ci':{t:'Kiểm tra (CI)',g:'Dữ liệu · GĐ 1',s:'Chặn dữ liệu sai trước khi merge.',r:[['Chạy',['node scripts/validate.mjs','node scripts/check-docs.mjs','GĐ 4+: pnpm -r typecheck, test, build']],['Ở đâu',['Local trước khi commit','GitHub Actions trên mỗi PR: .github/workflows/ci.yml']]]},
 's-media':{t:'media/ → R2',g:'Dữ liệu · GĐ 0 → 4',s:'File nặng tách khỏi Git, đổi nơi lưu bằng cấu hình.',r:[['Bây giờ',['media/ trên máy + backup ổ ngoài, Google Drive']],['GĐ 4',['rclone sync media/ r2:pov-media','config/storage.json → "active": "r2"']],['Nguyên tắc',['Cùng cấu trúc thư mục ở mọi nơi','Không bao giờ ghi đường dẫn tuyệt đối']]]},
 's-db':{t:'Supabase',g:'Dữ liệu · GĐ 5',s:'Postgres + Auth cho Studio, tài khoản, bình luận.',r:[['Dùng cho',['Bảng mirror từ data/ (script import)','users, comments, favorites, jobs, costs']],['Thư viện',['@supabase/supabase-js','zod']],['Lưu ý',['Gói free tạm dừng nếu 7 ngày không có truy vấn, nên nội dung chính vẫn ở JSON']]]},
 'd-pages':{t:'Cloudflare Pages',g:'Phân phối · GĐ 4',s:'Host web tĩnh, preview cho mỗi PR.',r:[['Build',['next build với output: export']],['Nhánh',['main → production','PR → preview URL']]]},
-'d-r2':{t:'Cloudflare R2',g:'Phân phối · GĐ 4',s:'File 3D, ảnh cho web; không tính phí tải xuống.',r:[['Bucket',['pov-media (public, custom domain)']],['Gói free',['10 GB lưu trữ mỗi tháng']],['Đồng bộ',['rclone hoặc wrangler']]]},
+'d-r2':{t:'Cloudflare R2',g:'Phân phối · GĐ 4',s:'Ảnh nhân vật, phông nền cho web; không tính phí tải xuống.',r:[['Bucket',['pov-media (public, custom domain)']],['Gói free',['10 GB lưu trữ mỗi tháng']],['Đồng bộ',['rclone hoặc wrangler']]]},
 'd-yt':{t:'YouTube',g:'Phân phối · GĐ 3',s:'Lưu và phát video miễn phí, nhúng vào web.',r:[['Ghi vào',['data/videos/<id>.json → youtubeId']],['Web',['YouTube IFrame Player API: seekTo, onStateChange']]]},
 'd-social':{t:'Mạng xã hội',g:'Phân phối · GĐ 3',s:'Kênh kiểm chứng format trước khi làm web.',r:[['Kênh',['TikTok, YouTube Shorts, Facebook/Instagram Reels']],['Quy ước',['Tiêu đề: <Tình huống> – POV: <Nhân vật>','Gắn nhãn nội dung AI nếu có dùng','Playlist theo tình huống']],['Đo',['Tỉ lệ xem hết, tỉ lệ xem tiếp POV khác']]]},
-'a-world':{t:'Web · Thế giới',g:'Ứng dụng · GĐ 4',s:'Bản đồ 3D: chọn địa điểm, giờ, nhân vật.',r:[['Route',['/the-gioi','/the-gioi/[location]?t=08:05']],['Thư viện',['next, react, typescript','three, @react-three/fiber','@react-three/drei: useGLTF, Sky, Html','zustand: time, location, pov','tailwindcss']],['Dữ liệu',['world.json, locations, scenarios, characters']]]},
+'a-world':{t:'Web · Thế giới 2D',g:'Ứng dụng · GĐ 4',s:'Chọn địa điểm, giờ, nhân vật; cảnh 2D ghép từ phông và sprite.',r:[['Route',['/the-gioi','/the-gioi/[location]?t=08:05']],['Thư viện',['next, react, typescript','zustand: t, playing, location, povId','tailwindcss']],['Logic',['Trạng thái cảnh là hàm thuần của t (poseAt, lineAt)']],['Dữ liệu',['world.json, locations, scenarios, characters (qua packages/schema)']]]},
 'a-player':{t:'Web · Trình phát POV',g:'Ứng dụng · GĐ 4',s:'Đổi POV giữ nguyên mốc thời gian.',r:[['Route',['/tinh-huong/[scenario]?pov=<id>&t=<giây>']],['Thư viện',['YouTube IFrame Player API','zustand']],['Logic',['Lưu offset mỗi video so với timeline gốc, gọi seekTo khi đổi POV','cameos[] hiện thành vạch trên thanh thời gian']]]},
-'a-studio':{t:'Studio nội bộ',g:'Ứng dụng · GĐ 5',s:'Một nơi tạo asset, theo dõi trạng thái và chi phí.',r:[['Thư viện',['Next.js App Router, Server Actions','@supabase/supabase-js, zod','Trigger.dev hoặc Inngest (job nền)','<model-viewer> để xem .glb']],['API ngoài',['fal.ai / Replicate (ảnh, video)','Meshy API (3D)','ElevenLabs API (giọng)']],['Đầu ra',['File vào R2, bản ghi và chi phí vào Supabase']]]},
+'a-studio':{t:'Studio nội bộ',g:'Ứng dụng · GĐ 5',s:'Một nơi tạo asset, theo dõi trạng thái và chi phí.',r:[['Thư viện',['Next.js App Router, Server Actions','@supabase/supabase-js, zod','Trigger.dev hoặc Inngest (job nền)','Xem trước ảnh nhân vật và phông']],['API ngoài',['Codex / fal.ai (ảnh, video)','ElevenLabs API (giọng)']],['Đầu ra',['File vào R2, bản ghi và chi phí vào Supabase']]]},
 'a-app':{t:'App di động',g:'Ứng dụng · GĐ 6',s:'Bảng tin dọc, vuốt ngang đổi POV.',r:[['Thư viện',['Expo, expo-router, expo-video','@supabase/supabase-js (auth, bình luận)','PostHog hoặc Plausible (phân tích)']],['Dùng chung',['packages/schema, dữ liệu từ cùng nguồn']]]},
 'r-root':{t:'pov-comedy/',g:'Repo',s:'Một repo chứa dữ liệu, công cụ và các ứng dụng.',r:[['Quản lý',['pnpm workspaces (khi có apps/ ở GĐ 4)','Node LTS']],['Nhánh',['main luôn chạy được','feat/*, data/*, fix/*']]]},
 'r-data':{t:'data/',g:'Nội dung · đã có',s:'Metadata JSON.',r:[['Gồm',['world.json, locations/, characters/, scenarios/, videos/, assets/']]]},
 'r-stories':{t:'stories/',g:'Nội dung · đã có',s:'Kịch bản Markdown theo tình huống và POV.',r:[['Mẫu',['stories/sang-thu-hai/pov-may-in-01.md']]]},
 'r-schemas':{t:'schemas/',g:'Nội dung · đã có',s:'Định nghĩa trường, enum, tham chiếu.',r:[['GĐ 4',['Sinh type TypeScript và zod sang packages/schema']]]},
-'r-scripts':{t:'scripts/',g:'Công cụ · đã có',s:'Script dòng lệnh.',r:[['Đã có',['validate.mjs','lib/media.mjs (media:// → đường dẫn)']],['Thêm sau',['sync-media.mjs (rclone → R2)','import-supabase.mjs']]]},
+'r-scripts':{t:'scripts/',g:'Công cụ · đã có',s:'Script dòng lệnh.',r:[['Đã có',['validate.mjs, check-docs.mjs','lib/media.mjs (media:// → đường dẫn)']],['Thêm sau',['sync-media.mjs (rclone → R2)','import-supabase.mjs']]]},
 'r-config':{t:'config/ + .github/',g:'Hạ tầng',s:'Cấu hình lưu trữ và CI.',r:[['Đã có',['config/storage.json']],['GĐ 1',['.github/workflows/ci.yml chạy validate trên PR']]]},
-'r-media':{t:'media/',g:'Local · không commit',s:'File nặng, cấu trúc khớp khoá media://.',r:[['Thư mục',['models/ images/ videos/ audio/ source/']]]},
-'r-web':{t:'apps/web',g:'Ứng dụng · GĐ 4',s:'Next.js: Thế giới + Trình phát POV.',r:[['Phụ thuộc',['packages/schema, packages/world3d, packages/ui']]]},
+'r-media':{t:'media/',g:'Local · không commit',s:'File nặng, cấu trúc khớp khoá media://.',r:[['Thư mục',['images/ videos/ audio/ source/']]]},
+'r-web':{t:'apps/web',g:'Ứng dụng · GĐ 4',s:'Next.js: Thế giới + Trình phát POV.',r:[['Phụ thuộc',['packages/schema, packages/scene, packages/ui']]]},
 'r-studio':{t:'apps/studio',g:'Ứng dụng · GĐ 5',s:'Next.js + Supabase, chạy nội bộ.',r:[['Phụ thuộc',['packages/schema, packages/ui']]]},
 'r-mobile':{t:'apps/mobile',g:'Ứng dụng · GĐ 6',s:'Expo app.',r:[['Phụ thuộc',['packages/schema']]]},
 'r-pschema':{t:'packages/schema',g:'Thư viện · GĐ 4',s:'Type + zod dùng chung cho web, studio, app, script.',r:[['Xuất',['Types: World, Location, Character, Scenario, Video, Asset','Hàm resolveMedia()']]]},
-'r-pworld':{t:'packages/world3d',g:'Thư viện · GĐ 4',s:'Component R3F dùng lại.',r:[['Gồm',['<World/>, <Location/>, <CharacterPin/>, <TimeOfDaySky/>']]]},
+'r-pworld':{t:'packages/scene',g:'Thư viện · GĐ 4',s:'Component cảnh 2D dùng lại.',r:[['Gồm',['Phông nền, sprite nhân vật, phụ đề; nhận pose theo t']]]},
 'r-pui':{t:'packages/ui',g:'Thư viện · GĐ 4',s:'Nút, thẻ, thanh thời gian, chip POV.',r:[['Công nghệ',['React + Tailwind']]]},
-'e-world':{t:'world.json',g:'Dữ liệu',s:'Thông tin chung của thế giới.',r:[['Trường',['id, name, style','timeSlots[] {id, from, to}','map.webModel, map.renderSource (media://)']]]},
-'e-loc':{t:'locations/',g:'Dữ liệu',s:'Địa điểm trên bản đồ.',r:[['Trường',['id, name, type','position {x, y, z}','model, thumbnail (media://)','usedAssets[] → assets']]]},
-'e-char':{t:'characters/',g:'Dữ liệu',s:'Người và đồ vật.',r:[['Trường',['id, name, kind (person | object | animal)','role, personality[], catchphrase, secret','prompt, colors[]','media.sheet, media.model','voice {provider, voiceId, accent}','homeLocations[] → locations']]]},
+'e-world':{t:'world.json',g:'Dữ liệu',s:'Thông tin chung của thế giới.',r:[['Trường',['id, name, style','timeSlots[] {id, label, from, to}']]]},
+'e-loc':{t:'locations/',g:'Dữ liệu',s:'Địa điểm.',r:[['Trường',['id, name, type, description','backgrounds (khung giờ → media://)','thumbnail (media://)','usedAssets[] → assets']]]},
+'e-char':{t:'characters/',g:'Dữ liệu',s:'Người và đồ vật.',r:[['Trường',['id, name, kind (person | object | animal)','role, personality[], catchphrase, secret','prompt, colors[]','media.sheet, media.views (4 góc), media.expressions','voice {provider, voiceId, accent}','homeLocations[] → locations']]]},
 'e-sc':{t:'scenarios/',g:'Dữ liệu',s:'Tình huống với timeline gốc.',r:[['Trường',['id, title, location → locations','timeSlot, start, end','characters[] → characters','timeline[] {time, event, who[]}']]]},
 'e-vid':{t:'videos/',g:'Dữ liệu',s:'Mỗi bản ghi là một POV.',r:[['Trường',['id, scenario → scenarios, pov → characters','status: planned → scripted → in-production → done → published','file, thumbnail, subtitles (media://)','youtubeId','cameos[] {character, at}','production {tools, prompts, costUsd}']]]},
 'e-asset':{t:'assets/',g:'Dữ liệu',s:'Asset bên ngoài và giấy phép.',r:[['Trường',['id, name, type','source (URL), license','commercialUse, attributionRequired','files[] (media://)']]]}
@@ -252,26 +252,26 @@ const D={
 
 /* ================= 1. Kiến trúc ================= */
 const cols=[
- ['Công cụ','var(--tool)','tool',[['t-img','AI ảnh','Concept, sheet',1],['t-3d','Ảnh → 3D','Meshy · Tripo',1],['t-blender','Blender','Model · cảnh · render',1],['t-voice','Giọng','ElevenLabs · mic',1],['t-lib','Kho asset','Fab · Kenney · Poly Haven',2]]],
- ['Sản xuất','var(--red)','pipe',[['p-script','Kịch bản','timeline + POV',3],['p-char','Nhân vật','.glb + giọng',1],['p-world','Thế giới','khu phố 3D',2],['p-render','Render','animatic · camera',3],['p-post','Hậu kỳ','DaVinci',3]]],
+ ['Công cụ','var(--tool)','tool',[['t-img','AI ảnh','Codex Luna',1],['t-cut','Tách nền','rembg · cut_sheet',1],['t-anim','Motion-comic','CapCut · AE · script',3],['t-voice','Giọng','ElevenLabs · mic',1],['t-lib','Kho asset','Kenney · âm thanh',2]]],
+ ['Sản xuất','var(--red)','pipe',[['p-script','Kịch bản','timeline + POV',3],['p-char','Nhân vật','sheet · biểu cảm · giọng',1],['p-world','Bối cảnh','phông 2D · 5 khung giờ',2],['p-render','Motion-comic','sprite · pan · zoom',3],['p-post','Hậu kỳ','DaVinci',3]]],
  ['Dữ liệu','var(--core)','core',[['s-data','data/ JSON','Git · nguồn sự thật',0],['s-ci','Validate / CI','GitHub Actions',1],['s-media','media/','local → R2',0],['s-db','Supabase','Postgres · Auth',5]]],
- ['Phân phối','var(--sun)','dlv',[['d-social','Mạng xã hội','TikTok · Shorts · Reels',3],['d-yt','YouTube','nhúng video',3],['d-pages','CF Pages','web tĩnh',4],['d-r2','CF R2','file 3D · ảnh',4]]],
- ['Ứng dụng','var(--blue)','app',[['a-world','Web Thế giới','R3F · Next.js',4],['a-player','Trình phát POV','YouTube API',4],['a-studio','Studio','nội bộ',5],['a-app','App','Expo',6]]]
+ ['Phân phối','var(--sun)','dlv',[['d-social','Mạng xã hội','TikTok · Shorts · Reels',3],['d-yt','YouTube','nhúng video',3],['d-pages','CF Pages','web tĩnh',4],['d-r2','CF R2','ảnh · video',4]]],
+ ['Ứng dụng','var(--blue)','app',[['a-world','Web Thế giới','Next.js · cảnh 2D',4],['a-player','Trình phát POV','YouTube API',4],['a-studio','Studio','nội bộ',5],['a-app','App','Expo',6]]]
 ];
 const PH={};
 const nodeHTML=(k,t,s,cls,ic)=>`<button class="nd ${cls}" data-k="${k}" type="button"><span class="ic">${esc(String(ic).toUpperCase())}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></button>`;
 $('#arch').innerHTML=cols.map((c)=>`<div class="col"><h3><i style="background:${c[1]}"></i>${esc(c[0])}</h3>${c[3].map((n)=>{PH[n[0]]=n[3];return nodeHTML(n[0],n[1],n[2],'k-'+c[2],n[1][0])}).join('')}</div>`).join('');
-const archEdges=[['t-img','p-char'],['t-3d','p-char'],['t-blender','p-world'],['t-blender','p-render'],['t-lib','p-world'],['t-voice','p-post'],['p-script','s-data'],['p-char','s-data'],['p-char','s-media'],['p-world','s-media'],['p-post','s-media'],['s-data','s-ci'],['s-ci','d-pages'],['s-media','d-r2'],['s-media','d-yt'],['s-media','d-social'],['d-pages','a-world'],['d-r2','a-world'],['d-yt','a-player'],['s-db','a-studio'],['s-db','a-app']];
+const archEdges=[['t-img','p-char'],['t-cut','p-char'],['t-img','p-world'],['t-anim','p-render'],['t-lib','p-world'],['t-voice','p-post'],['p-script','s-data'],['p-char','s-data'],['p-char','s-media'],['p-world','s-media'],['p-post','s-media'],['s-data','s-ci'],['s-ci','d-pages'],['s-media','d-r2'],['s-media','d-yt'],['s-media','d-social'],['d-pages','a-world'],['d-r2','a-world'],['d-yt','a-player'],['s-db','a-studio'],['s-db','a-app']];
 
 /* ================= 2. Sản xuất ================= */
 const prod=[
  ['x1','Tình huống','data/scenarios/',0,'Viết tình huống và timeline gốc','Timeline từng phút: ai làm gì, ở đâu.',['data/scenarios/<id>.json'],'Mọi POV dùng chung mốc thời gian.'],
  ['x2','Kịch bản POV','stories/<id>/',0,'Mỗi POV một file','Thoại, độc thoại nội tâm, twist riêng.',['stories/<id>/pov-<nhan-vat>.md'],'Mỗi POV có ít nhất 1 điều POV khác không biết.'],
- ['x3','Storyboard','shot list',1,'Chia shot 5–10 giây','Góc máy, hành động, thoại, thời lượng.',['stories/<id>/shots.md'],'Duyệt: đọc to kịch bản theo shot list thấy buồn cười.'],
- ['x4','Animatic','.blend',1,'Chuyển động thô trong Blender','Đặt nhân vật, chuyển động thô theo timeline, chưa ánh sáng.',['media/source/<id>_animatic_v1.blend'],'Duyệt: nhịp hài đúng trước khi render đẹp.'],
- ['x5','Camera & render','raw .mp4',0,'1 camera / POV','Cùng một cảnh, mỗi POV một camera. Eevee để nhanh.',['media/videos/raw/<id>_pov-<nv>.mp4'],'Đủ POV, không lỗi hình.'],
+ ['x3','Storyboard','shot list',1,'Chia shot 5–10 giây','Khung hình, vị trí nhân vật, biểu cảm, thoại, thời lượng.',['stories/<id>/shots.md'],'Duyệt: đọc to kịch bản theo shot list thấy buồn cười.'],
+ ['x4','Animatic','pan · zoom',1,'Ghép ảnh thô theo timeline','Đặt sprite lên phông, chuyển cảnh và đổi biểu cảm thô, chưa chỉnh màu.',['media/source/<id>_animatic_v1.*'],'Duyệt: nhịp hài đúng trước khi làm kỹ.'],
+ ['x5','Dựng cảnh POV','raw .mp4',0,'1 góc nhìn / POV','Cùng một tình huống, mỗi POV một khung hình riêng (nhìn từ chỗ nhân vật đứng).',['media/videos/raw/<id>_pov-<nv>.mp4'],'Đủ POV, không lỗi hình.'],
  ['x6','Giọng & SFX','.wav',0,'Lồng tiếng theo bible','Giọng cố định, SFX, nhạc có giấy phép.',['media/audio/voice/<id>/*.wav'],'Giọng khớp nhân vật, tiếng rõ.'],
- ['x7','Dựng & phụ đề','.mp4 + .srt',1,'DaVinci Resolve','Ghép, mix âm, phụ đề, xuất dọc và ngang.',['<id>_pov-<nv>_v1.mp4','<id>_pov-<nv>_v1.vi.srt'],'QC: so nhân vật với sheet, nghe lại toàn bộ.'],
+ ['x7','Dựng & phụ đề','.mp4 + .srt',1,'Công cụ dựng chốt ở GĐ 3','Ghép, mix âm, phụ đề, xuất dọc và ngang.',['<id>_pov-<nv>_v1.mp4','<id>_pov-<nv>_v1.vi.srt'],'QC: so nhân vật với sheet, nghe lại toàn bộ.'],
  ['x8','Phát hành','data/videos/',0,'Đăng + cập nhật dữ liệu','Đăng MXH/YouTube, điền youtubeId, status = published, ghi chi phí.',['data/videos/<id>_pov-<nv>.json'],'validate sạch, video có trong playlist tình huống.']
 ];
 $('#prod').innerHTML=prod.map((p,i)=>`${i?'<div class="ar"><span>→</span></div>':''}<div class="st"><button class="nd k-pipe" data-k="${p[0]}" type="button"><span class="ic">${i+1}</span><b>${esc(p[1])}</b><code>${esc(p[2])}</code>${p[3]?'<span class="gate">◆ duyệt</span>':''}</button></div>`).join('');
@@ -298,7 +298,7 @@ const tree=[
  ['Nội dung',[['r-data','data/','JSON',0],['r-stories','stories/','Markdown',0],['r-schemas','schemas/','định nghĩa',0]]],
  ['Công cụ & hạ tầng',[['r-scripts','scripts/','validate · sync',0],['r-config','config/ · .github/','storage · CI',1],['r-media','media/','local, gitignore',0]]],
  ['apps/',[['r-web','apps/web','Next.js',4],['r-studio','apps/studio','Next.js',5],['r-mobile','apps/mobile','Expo',6]]],
- ['packages/',[['r-pschema','packages/schema','types · zod',4],['r-pworld','packages/world3d','R3F',4],['r-pui','packages/ui','React',4]]]
+ ['packages/',[['r-pschema','packages/schema','types · zod',4],['r-pworld','packages/scene','cảnh 2D',4],['r-pui','packages/ui','React',4]]]
 ];
 const appLike=(k)=>/^r-(web|studio|mobile|p)/.test(k);
 $('#tree').innerHTML=`<div class="root">${nodeHTML('r-root','pov-comedy/','monorepo','k-core','R')}</div>`+tree.map((g)=>`<div class="grp"><h3>${esc(g[0])}</h3>${g[1].map((n)=>`<button class="nd ${n[3]?'later ':''}k-${appLike(n[0])?'app':'core'}" data-k="${n[0]}" type="button"><span class="ic">${esc(n[1].replace(/^(apps|packages)\//,'')[0].toUpperCase())}</span><span><b>${esc(n[1])}</b><small>${esc(n[2])}</small></span>${n[3]?`<span class="ph">GĐ ${n[3]}</span>`:''}</button>`).join('')}</div>`).join('');
@@ -313,11 +313,11 @@ const erdEdges=[['e-world','e-loc'],['e-asset','e-loc'],['e-loc','e-sc'],['e-cha
 const heads=['T1','T2','T3','T4','T5','T6','T7','T8','Th3','Th4','Th5','Th6+'];
 const phases=[
  [0,'Nền tảng',1,1,'#2f9e6b','Xong','Repo, mô hình dữ liệu, quy ước.',['Repo pov-comedy','data/ mẫu "Sáng thứ Hai"','validate.mjs, docs/01–04'],'validate sạch, cấu trúc media/ thống nhất.'],
- [1,'Nhân vật',1,3,'var(--red)','Tiếp theo','4–5 nhân vật, đồ vật 3D có xương và giọng.',['4–5 file .glb đã rig','Sheet + 6 biểu cảm','CI chạy validate trên PR'],'Xoay 4 góc vẫn nhận ra; có giọng thử.'],
- [2,'Thế giới',3,6,'var(--red)','Song song','Khu phố 3–4 địa điểm, ánh sáng theo giờ.',['world_v1.blend','world-web_v1.glb dưới ~10 MB','data/locations/*.json'],'Render 1 địa điểm ở 5 khung giờ.'],
- [3,'Video MVP',5,8,'var(--red)','MVP','1 tình huống × 3–5 POV, đăng thử.',['3–5 video POV','data/videos status = published','Bảng chi phí mỗi tập'],'Đăng 2 nền tảng, có số liệu xem hết, xem tiếp POV.'],
- [4,'Web',9,9,'var(--blue)','Web','Bản đồ 3D + trình phát POV.',['apps/web trên Cloudflare Pages','media trên R2','packages/schema, world3d, ui'],'Tải dưới 3 giây trên 4G; đổi POV đúng mốc.'],
- [5,'Studio',10,11,'var(--blue)','Tự động hoá','Tạo asset qua API, theo dõi chi phí.',['apps/studio + Supabase','Job nền gọi Meshy, ElevenLabs, fal.ai'],'Làm một tập không cần mở 5 công cụ rời.'],
+ [1,'Nhân vật',1,3,'var(--red)','Tiếp theo','4 nhân vật 2D từ sheet đã duyệt, đủ biểu cảm và giọng.',['4 sheet đã tách nền','Mỗi nhân vật 4 góc + 6 biểu cảm','CI chạy validate trên PR'],'Biểu cảm nhận ra được, cùng phong cách; có giọng thử 3 câu.'],
+ [2,'Bối cảnh 2D',3,6,'var(--red)','Song song','3–4 phông nền, 5 khung giờ.',['Phông nền ≤ 2K theo địa điểm','data/locations/*.json → backgrounds'],'Văn phòng đủ 5 khung giờ, nhân vật đặt vào vẫn hợp.'],
+ [3,'Video MVP',5,8,'var(--red)','MVP','1 tình huống × 3–5 POV motion-comic, đăng thử.',['3–5 video POV','data/videos status = published','Bảng chi phí mỗi tập'],'Đăng 2 nền tảng, có số liệu xem hết, xem tiếp POV.'],
+ [4,'Web',9,9,'var(--blue)','Web','Thế giới 2D + trình phát POV.',['apps/web trên Cloudflare Pages','media trên R2','packages/schema, core, scene, ui'],'Tải dưới 3 giây trên 4G; đổi POV đúng mốc.'],
+ [5,'Studio',10,11,'var(--blue)','Tự động hoá','Tạo asset qua API, theo dõi chi phí.',['apps/studio + Supabase','Job nền gọi Codex, ElevenLabs, fal.ai'],'Làm một tập không cần mở 5 công cụ rời.'],
  [6,'App',12,12,'var(--blue)','Mở rộng','App, tài khoản, bình luận.',['apps/mobile (Expo)','Auth, bình luận, yêu thích'],'Người xem quay lại hằng tuần.']
 ];
 let g=`<div></div>${heads.map((h)=>`<div class="hd">${h}</div>`).join('')}`;
@@ -340,7 +340,7 @@ const uis=[
  ['u4','App','apps/mobile',W(34,4,32,92,'d')+W(38,62,24,6)+W(38,72,8,5,'r')+W(48,72,8,5)+W(34,88,32,8),'a-app']
 ];
 $('#uis').innerHTML=uis.map((u)=>`<button class="ui" data-k="${u[5]}" type="button"><div class="sc" aria-hidden="true">${u[3]}</div><div class="cap"><b>${esc(u[1])}</b><small>${esc(u[2])}</small></div></button>`).join('');
-const dec=[['q1','Engine 3D','Blender làm lõi','Một công cụ từ dựng hình đến render, xuất .glb cho web trực tiếp, máy yếu vẫn chạy. Thêm Unreal Engine 5 sau nếu cần ánh sáng điện ảnh.'],['q2','Render','Thuần 3D cho MVP','Chi phí gần 0, nhân vật đồng nhất tuyệt đối. Thử AI video-to-video cho vài shot khi đã có khán giả.'],['q3','Giọng','Trộn người thật + AI','Người thật cho 1–2 nhân vật chính để có nhịp hài; ElevenLabs cho đồ vật và vai phụ.'],['q4','Phong cách','Hoạt hình low-poly','Hợp hài, dựng nhanh, nhẹ cho web, dễ giữ đồng nhất. Chốt bằng 1 ảnh concept trước.']];
+const dec=[['q1','Cách dựng','Motion-comic 2D (đã chốt)','Bỏ 3D từ 2026-12-08: dựng bằng ảnh tách từ character sheet đã duyệt, kiểm chứng ý tưởng nhanh và rẻ.'],['q2','Công cụ dựng video','Chốt ở GĐ 3','CapCut / After Effects / script; chọn khi đã có phông nền và ảnh nhân vật để thử.'],['q3','Giọng','Trộn người thật + AI (đã chốt)','Người thật cho nhân vật chính để có nhịp hài; ElevenLabs cho đồ vật và vai phụ.'],['q4','POV trên web','Chốt ở GĐ 2','Lưới ảnh hay cảnh 2D tương tác; POV = góc nhìn ảnh nền từ chỗ nhân vật đứng.']];
 $('#dec').innerHTML=dec.map((d)=>nodeHTML(d[0],d[1],'Đề xuất: '+d[2],'k-pipe','?')).join('');
 dec.forEach((d)=>D[d[0]]={t:d[1],g:'Quyết định cần chốt',s:'Đề xuất: '+d[2],r:[['Lý do',[d[3]]]]});
 
