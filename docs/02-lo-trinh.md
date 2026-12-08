@@ -51,7 +51,9 @@ Mục tiêu: chốt phong cách, dựng 4–5 nhân vật/đồ vật 3D có xư
 - [ ] Chốt danh sách nhân vật: Máy in già, Sếp Hùng, Minh, + 1–2 (ví dụ Ghế xoay)
 - [ ] Mỗi nhân vật đi đủ 6 bước: hồ sơ → concept → sheet → ảnh→3D → chỉnh & rig → giọng & duyệt
 - [ ] Cập nhật `data/characters/*.json` (prompt, media, voiceId)
-- [ ] Thêm `.github/workflows/ci.yml` chạy validate trên mỗi PR
+- [x] Thêm `.github/workflows/ci.yml` chạy validate + check-docs trên mỗi push / PR
+- [x] Quy tắc dự án: `CLAUDE.md`, skill `.claude/skills/`, hook trạng thái, `check-docs.mjs`, cấu trúc thư mục (`docs/08`)
+- [ ] Tạo `tools/blender/` khi làm nhân vật đầu tiên: script kiểm quy ước asset (đơn vị, trục, tên bone, shape keys, `pov_eye`)
 
 Công cụ: AI ảnh, Meshy / Tripo / Hunyuan3D, Blender, Mixamo, ElevenLabs.
 
@@ -84,7 +86,8 @@ Mục tiêu: 1 tình huống ra 3–5 video POV, đăng thử để đo phản �
 
 Mục tiêu: người xem chọn địa điểm, giờ, POV trên bản đồ 3D.
 
-- [ ] Chuyển repo sang pnpm workspaces: `apps/web`, `packages/schema`, `packages/world3d`, `packages/ui`
+- [ ] Chuyển repo sang pnpm workspaces theo `docs/08-cau-truc-thu-muc.md`: `apps/web`, `packages/schema`, `packages/core`, `packages/world3d`, `packages/ui`, `packages/i18n`, `packages/config`
+- [ ] Chuyển `scripts/lib/media.mjs` vào `packages/schema` (`resolveMedia`), `validate.mjs` dùng lại schema zod
 - [ ] Next.js (static export) + React Three Fiber + drei + zustand + Tailwind
 - [ ] Đẩy `media/` lên Cloudflare R2, đổi `config/storage.json` → `"r2"`
 - [ ] Deploy Cloudflare Pages (preview cho mỗi PR)

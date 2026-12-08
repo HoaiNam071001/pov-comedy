@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kiểm dữ liệu
+        run: node scripts/validate.mjs
+      - name: Kiểm tài liệu, file nặng, quy tắc import
+        run: node scripts/check-docs.mjs
+      # Từ GĐ 4, khi có pnpm-workspace.yaml: typecheck + test + build mọi package / app
+      - uses: pnpm/action-setup@v4
+        if: hashFiles('pnpm-workspace.yaml') != ''
+        with:
+          version: 9
+      - name: Typecheck, test, build
+        if: hashFiles('pnpm-workspace.yaml') != ''
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r typecheck
+          pnpm -r test
+          pnpm -r build

@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/session-status.sh\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/validate.mjs:*)",
+      "Bash(node scripts/check-docs.mjs)",
+      "Bash(sh scripts/session-status.sh)",
+      "Bash(pnpm -r typecheck)",
+      "Bash(pnpm -r test)",
+      "Bash(pnpm -r build)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)"
+    ],
+    "deny": [
+      "Read(./media/**)",
+      "Read(./**/node_modules/**)",
+      "Read(./pnpm-lock.yaml)",
+      "Read(./**/dist/**)",
+      "Read(./**/.next/**)"
+    ]
+  }
+}

@@ -20,21 +20,30 @@ Series video hài **"một tình huống – nhiều góc nhìn"**: cùng một 
 | [docs/05-tao-hinh-dau-tien.md](docs/05-tao-hinh-dau-tien.md) | Các bước và prompt mẫu để ra tạo hình nhân vật đầu tiên |
 | [docs/06-tinh-nang.md](docs/06-tinh-nang.md) | Bản đồ tính năng người xem, cộng đồng, studio và công nghệ web 3D |
 | [docs/07-tao-hinh-chat-luong-cao.md](docs/07-tao-hinh-chat-luong-cao.md) | Công cụ và quy trình tạo hình chi tiết cho video 3D chất lượng cao |
+| [docs/08-cau-truc-thu-muc.md](docs/08-cau-truc-thu-muc.md) | Cấu trúc thư mục: nội dung, packages dùng chung, apps, modules, quy tắc import |
 | [docs/prototype/the-gioi-3d.html](docs/prototype/the-gioi-3d.html) | Bản thử viewer 3D: khu phố, văn phòng, POV trực tiếp, lưới 4 POV, timeline |
 | [characters/_template/character-bible.md](characters/_template/character-bible.md) | Mẫu hồ sơ nhân vật |
 
 ## Cấu trúc thư mục
 
+Chi tiết và quy tắc phụ thuộc: [docs/08-cau-truc-thu-muc.md](docs/08-cau-truc-thu-muc.md).
+
 ```
-docs/          Tài liệu phân tích, lộ trình, quy trình
-data/          Metadata thế giới (JSON): world, locations, characters, scenarios, videos, assets
-schemas/       Định nghĩa cấu trúc dữ liệu
-config/        Cấu hình lưu trữ media (local / r2)
-scripts/       Công cụ: validate.mjs kiểm tra dữ liệu
-characters/    Mẫu character bible (bản viết tay)
-stories/       Kịch bản theo tình huống và theo POV
-media/         File nặng: model 3D, ảnh, video, âm thanh — CHỈ Ở LOCAL, không commit
+data/  stories/  schemas/  config/   Nội dung – dữ liệu JSON, kịch bản, schema, cấu hình
+media/                               File nặng – chỉ local, không commit
+packages/   (GĐ 4+)                  Dùng chung: schema, core, world3d, ui, i18n, config
+apps/       (GĐ 4+)                  Ứng dụng: web, studio, mobile (mỗi app chia modules/ theo tính năng)
+tools/      (GĐ 1+)                  Pipeline asset: Blender, gltf-transform
+scripts/                             validate.mjs, check-docs.mjs, session-status.sh
+docs/                                Tài liệu, prototype/, tasks/ (decisions, checks, log)
+.claude/                             Quy tắc (CLAUDE.md), skill, hook cho Claude Code
 ```
+
+## Quy tắc dự án
+
+- [CLAUDE.md](CLAUDE.md) – quy tắc dữ liệu, asset 3D, code, UI, Git.
+- Skill trong `.claude/skills/`: `implement-step`, `new-request`, `add-character`, `add-scenario`, `add-asset`, `fix-bug`, `senior-review`, `wrap-up`.
+- CI (`.github/workflows/ci.yml`): validate + check-docs mỗi push / PR.
 
 ## Lưu trữ
 
@@ -47,4 +56,5 @@ media/         File nặng: model 3D, ảnh, video, âm thanh — CHỈ Ở LOCA
 ```
 node scripts/validate.mjs          # kiểm tra id, trường bắt buộc, tham chiếu
 node scripts/validate.mjs --media  # liệt kê file media còn thiếu
+node scripts/check-docs.mjs        # link tài liệu, file nặng, quy tắc import
 ```

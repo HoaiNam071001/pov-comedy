@@ -1,0 +1,10 @@
+# Nhật ký
+
+Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** – <việc>. <kiểm tra: lệnh nào OK / chưa thử tay>.`
+
+- **2026-12-08** – Khởi tạo repo, phân tích công nghệ, lộ trình, quy trình sản xuất, mẫu character bible.
+- **2026-12-08** – Mô hình dữ liệu local-first (`data/`, `media://`, `config/storage.json`), dữ liệu mẫu, `validate.mjs`. validate OK.
+- **2026-12-08** – Trang kiến trúc dạng sơ đồ tương tác, lộ trình 7 giai đoạn, hướng dẫn tạo hình đầu tiên.
+- **2026-12-08** – Prototype viewer 3D (POV trực tiếp, lưới 4 POV, timeline) theo phong cách Ghosthand; bản đồ tính năng. Chạy thử headless OK, chưa thử tay.
+- **2026-12-08** – Hướng dẫn tạo hình chất lượng cao.
+- **2026-12-08** – Quy tắc dự án: CLAUDE.md, skill, hook trạng thái, check-docs, CI. validate + check-docs OK.
