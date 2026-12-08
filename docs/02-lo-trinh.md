@@ -1,29 +1,112 @@
 # Lộ trình
 
-## Giai đoạn 0 – Chuẩn bị (tuần 1)
-- [ ] Chốt bối cảnh đầu tiên: **văn phòng**
-- [ ] Chốt danh sách 4–5 nhân vật/đồ vật (ví dụ: nhân viên, quản lý, cái ghế, cái bàn, máy in)
-- [ ] Viết character bible cho từng nhân vật
-- [ ] Chọn công cụ: ảnh AI, image-to-3D, video AI, TTS, dựng
+7 giai đoạn (0–6), khớp với sơ đồ trong [kien-truc.html](kien-truc.html). Thời gian tính cho một người làm bán thời gian; giai đoạn 1 và 2 có thể làm song song.
 
-## Giai đoạn 1 – Dựng nhân vật (tuần 1–2)
-- [ ] Thiết kế 2D + character sheet
-- [ ] Chuyển 3D, chỉnh trong Blender
-- [ ] Render bộ ảnh tham chiếu chuẩn (nhiều góc, nhiều biểu cảm)
-- [ ] Chốt giọng cho từng nhân vật
+| GĐ | Tên | Thời gian | Trạng thái |
+|---|---|---|---|
+| 0 | Nền tảng | Tuần 1 | ✅ Xong |
+| 1 | Nhân vật | Tuần 1–3 | ▶ Đang làm |
+| 2 | Thế giới khu phố | Tuần 3–6 | Chờ |
+| 3 | Video MVP | Tuần 5–8 | Chờ |
+| 4 | Web xem thế giới | Tháng 3 | Chờ |
+| 5 | Studio nội bộ | Tháng 4+ | Chờ |
+| 6 | App và cộng đồng | Khi có khán giả | Chờ |
 
-## Giai đoạn 2 – MVP nội dung (tuần 3–4)
-- [ ] Viết 1 tình huống + 4–5 kịch bản POV
-- [ ] Storyboard, tạo video, lồng tiếng, dựng
-- [ ] Đăng thử TikTok / YouTube Shorts / Reels
-- [ ] Đo: lượt xem, tỉ lệ xem hết, bình luận, số người xem tiếp POV khác
+---
 
-## Giai đoạn 3 – Mở rộng (tháng 2–3)
-- [ ] Nếu format hiệu quả: làm 3–5 tình huống văn phòng nữa
-- [ ] Làm web trình phát chọn POV (Next.js + Cloudflare Stream/Mux)
-- [ ] Thêm bối cảnh mới: trường học, gia đình, quán cà phê
+## ▶ Bắt đầu ngay
 
-## Giai đoạn 4 – Sản phẩm (sau tháng 3)
-- [ ] Cảnh 3D tương tác trên web (Three.js / React Three Fiber)
-- [ ] App mobile
-- [ ] Mô hình kiếm tiền: quảng cáo, tài trợ, nội dung độc quyền
+**Hôm nay**
+- [ ] Clone repo: `git clone https://github.com/HoaiNam071001/pov-comedy`
+- [ ] Cài Node.js, chạy `node scripts/validate.mjs` → thấy "✓ Dữ liệu hợp lệ"
+- [ ] Đặt thư mục dự án (hoặc `media/`) trong Google Drive để tự backup
+- [ ] Tạo 4–8 concept **Máy in già**, chọn 1 bản (prompt: [05-tao-hinh-dau-tien.md](05-tao-hinh-dau-tien.md))
+
+**Tuần này**
+- [ ] Character sheet Máy in → bản này là **phong cách chuẩn** của cả dự án
+- [ ] Cài Blender, học cơ bản (tutorial "donut" của Blender Guru): điều hướng, sửa vật thể, camera, render
+- [ ] Đưa Máy in qua Meshy hoặc Tripo → mở `.glb` trong Blender
+
+Làm Máy in trước vì đồ vật hình khối đơn giản ra 3D đẹp nhất; đi hết quy trình một lần rồi mới làm nhân vật người.
+
+---
+
+## GĐ 0 – Nền tảng ✅
+
+Mục tiêu: có repo, mô hình dữ liệu và quy ước để mọi bước sau ghi vào cùng một chỗ.
+
+- [x] Repo `pov-comedy`, tài liệu `docs/01–04`
+- [x] Mô hình dữ liệu `data/`, `schemas/schema.json`, khoá `media://`, `config/storage.json`
+- [x] `scripts/validate.mjs`
+- [x] Dữ liệu mẫu: tình huống "Sáng thứ Hai", 3 nhân vật, 2 video POV
+- [x] Trang kiến trúc `docs/kien-truc.html`
+
+**Xong khi:** validate chạy sạch, cấu trúc `media/` thống nhất.
+
+## GĐ 1 – Nhân vật ▶
+
+Mục tiêu: chốt phong cách, dựng 4–5 nhân vật/đồ vật 3D có xương và giọng.
+
+- [ ] Chốt 4 quyết định: engine (đề xuất Blender), render (thuần 3D cho MVP), giọng (người thật + AI), phong cách (hoạt hình low-poly)
+- [ ] Chốt danh sách nhân vật: Máy in già, Sếp Hùng, Minh, + 1–2 (ví dụ Ghế xoay)
+- [ ] Mỗi nhân vật đi đủ 6 bước: hồ sơ → concept → sheet → ảnh→3D → chỉnh & rig → giọng & duyệt
+- [ ] Cập nhật `data/characters/*.json` (prompt, media, voiceId)
+- [ ] Thêm `.github/workflows/ci.yml` chạy validate trên mỗi PR
+
+Công cụ: AI ảnh, Meshy / Tripo / Hunyuan3D, Blender, Mixamo, ElevenLabs.
+
+**Xong khi:** mỗi nhân vật xoay 4 góc vẫn nhận ra, cùng phong cách, có giọng đọc thử 3 câu.
+
+## GĐ 2 – Thế giới khu phố
+
+Mục tiêu: khu phố 3–4 địa điểm, ánh sáng đổi theo giờ, camera đặt sẵn.
+
+- [ ] Chọn bộ asset (Kenney, Quaternius, Megascans, Poly Haven), ghi vào `data/assets/`
+- [ ] Dựng văn phòng tầng 3 trước, sau đó ngã tư, quán cà phê, chung cư
+- [ ] Ánh sáng 5 khung giờ (sáng, trưa, chiều, tối, đêm)
+- [ ] Xuất bản nhẹ cho web bằng gltf-transform (Draco/Meshopt, KTX2)
+- [ ] `data/locations/*.json` cho từng địa điểm
+
+**Xong khi:** render 1 địa điểm ở 5 khung giờ; `world-web_v1.glb` dưới ~10 MB.
+
+## GĐ 3 – Video MVP
+
+Mục tiêu: 1 tình huống ra 3–5 video POV, đăng thử để đo phản ứng.
+
+- [ ] Viết kịch bản POV cho "Sáng thứ Hai" vào `stories/sang-thu-hai/`
+- [ ] Đi đủ 8 bước sản xuất (xem [03-quy-trinh-san-xuat.md](03-quy-trinh-san-xuat.md)), qua 3 cổng duyệt: storyboard, animatic, QC
+- [ ] Đăng TikTok / YouTube Shorts / Reels, điền `youtubeId`, `status = published`
+- [ ] Ghi chi phí mỗi tập
+
+**Xong khi:** đăng trên 2 nền tảng, có số liệu tỉ lệ xem hết và tỉ lệ xem tiếp POV khác.
+
+## GĐ 4 – Web xem thế giới
+
+Mục tiêu: người xem chọn địa điểm, giờ, POV trên bản đồ 3D.
+
+- [ ] Chuyển repo sang pnpm workspaces: `apps/web`, `packages/schema`, `packages/world3d`, `packages/ui`
+- [ ] Next.js (static export) + React Three Fiber + drei + zustand + Tailwind
+- [ ] Đẩy `media/` lên Cloudflare R2, đổi `config/storage.json` → `"r2"`
+- [ ] Deploy Cloudflare Pages (preview cho mỗi PR)
+
+**Xong khi:** tải dưới 3 giây trên 4G; đổi POV giữ đúng mốc thời gian.
+
+## GĐ 5 – Studio nội bộ
+
+Mục tiêu: gom việc tạo asset vào một web nội bộ, theo dõi chi phí.
+
+- [ ] `apps/studio` (Next.js App Router) + Supabase (Postgres, Auth)
+- [ ] Job nền (Trigger.dev hoặc Inngest) gọi Meshy, ElevenLabs, fal.ai
+- [ ] Script import `data/` → Supabase
+
+**Xong khi:** làm một tập mới không cần mở 5 công cụ rời.
+
+## GĐ 6 – App và cộng đồng
+
+Mục tiêu: app di động, tài khoản, bình luận, bối cảnh mới.
+
+- [ ] `apps/mobile` (Expo, expo-video)
+- [ ] Đăng nhập, bình luận, yêu thích (Supabase)
+- [ ] Bối cảnh mới: trường học, gia đình, quán cà phê
+
+**Xong khi:** người xem quay lại hằng tuần, có nguồn thu đầu tiên.

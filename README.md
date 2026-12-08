@@ -13,10 +13,11 @@ Series video hài **"một tình huống – nhiều góc nhìn"**: cùng một 
 | File | Nội dung |
 |---|---|
 | [docs/01-phan-tich-cong-nghe.md](docs/01-phan-tich-cong-nghe.md) | Phân tích hướng sản xuất, dựng nhân vật, tạo video, lồng tiếng, web/app, lưu trữ, rủi ro |
-| [docs/02-lo-trinh.md](docs/02-lo-trinh.md) | Lộ trình MVP và các giai đoạn tiếp theo |
+| [docs/02-lo-trinh.md](docs/02-lo-trinh.md) | Lộ trình 7 giai đoạn, trạng thái, việc cần làm ngay |
 | [docs/03-quy-trinh-san-xuat.md](docs/03-quy-trinh-san-xuat.md) | Quy trình làm một tập (từ kịch bản đến đăng) |
 | [docs/kien-truc.html](docs/kien-truc.html) | Bộ sơ đồ tương tác: hệ thống, sản xuất, quy trình dev, repo, dữ liệu, lộ trình, giao diện (mở bằng trình duyệt) |
 | [docs/04-the-gioi-va-du-lieu.md](docs/04-the-gioi-va-du-lieu.md) | Thế giới 3D, mô hình dữ liệu, lưu trữ local → web, công cụ & kho asset |
+| [docs/05-tao-hinh-dau-tien.md](docs/05-tao-hinh-dau-tien.md) | Các bước và prompt mẫu để ra tạo hình nhân vật đầu tiên |
 | [characters/_template/character-bible.md](characters/_template/character-bible.md) | Mẫu hồ sơ nhân vật |
 
 ## Cấu trúc thư mục
