@@ -4,7 +4,11 @@
   "name": "Ghế xoay",
   "kind": "object",
   "role": "Ghế xoay của sếp Hùng, gánh sức nặng cả phòng suốt nhiều năm",
-  "personality": ["chịu đựng", "hay nghe lén", "khinh khỉnh"],
+  "personality": [
+    "chịu đựng",
+    "hay nghe lén",
+    "khinh khỉnh"
+  ],
   "catchphrase": "Tôi chỉ ngồi im thôi… nhưng tôi nghe hết.",
   "secret": "Nghe được mọi cuộc gọi riêng của sếp Hùng khi ông nghĩ không ai nghe.",
   "prompt": "worn dark grey office swivel chair with five-star wheeled base, two round eyes on top of the backrest and a mouth as the seat-cushion seam, stylized detailed cartoon",
@@ -13,7 +17,10 @@
     "mouth": "đường may đệm ngồi",
     "limbs": "không có"
   },
-  "colors": ["#4A4A4A", "#C0392B"],
+  "colors": [
+    "#4A4A4A",
+    "#C0392B"
+  ],
   "media": {
     "sheet": "media://images/characters/ghe-xoay_sheet_v1.png",
     "views": {
@@ -26,10 +33,19 @@
       "tired": "media://images/characters/ghe-xoay/ghe-xoay_tired_v1.png",
       "sly": "media://images/characters/ghe-xoay/ghe-xoay_sly_v1.png",
       "shocked": "media://images/characters/ghe-xoay/ghe-xoay_shocked_v1.png",
-      "angry": "media://images/characters/ghe-xoay/ghe-xoay_angry_v1.png"
+      "angry": "media://images/characters/ghe-xoay/ghe-xoay_angry_v1.png",
+      "smug": "media://images/characters/ghe-xoay/ghe-xoay_smug_v1.png",
+      "weary": "media://images/characters/ghe-xoay/ghe-xoay_weary_v1.png"
     }
   },
-  "voice": { "provider": "elevenlabs", "voiceId": "TODO", "accent": "Nam", "notes": "Thì thầm, kẽo kẹt, hơi khinh khỉnh" },
-  "homeLocations": ["van-phong-tang-3"],
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "TODO",
+    "accent": "Nam",
+    "notes": "Thì thầm, kẽo kẹt, hơi khinh khỉnh"
+  },
+  "homeLocations": [
+    "van-phong-tang-3"
+  ],
   "usedAssets": []
 }

@@ -4,11 +4,18 @@
   "name": "Minh",
   "kind": "person",
   "role": "Nhân viên văn phòng, luôn đến muộn 5 phút",
-  "personality": ["lười biếng", "tốt bụng", "hay chống chế"],
+  "personality": [
+    "lười biếng",
+    "tốt bụng",
+    "hay chống chế"
+  ],
   "catchphrase": "Em đang trên đường rồi ạ!",
   "secret": "Đặt ba cái báo thức nhưng tắt cả ba.",
   "prompt": "young Vietnamese office worker, messy hair, oversized blue shirt, lanyard, stylized detailed cartoon",
-  "colors": ["#3B6FB6", "#F2C14E"],
+  "colors": [
+    "#3B6FB6",
+    "#F2C14E"
+  ],
   "media": {
     "sheet": "media://images/characters/minh-nhan-vien_sheet_v1.png",
     "views": {
@@ -21,10 +28,19 @@
       "tired": "media://images/characters/minh-nhan-vien/minh-nhan-vien_tired_v1.png",
       "sheepish": "media://images/characters/minh-nhan-vien/minh-nhan-vien_sheepish_v1.png",
       "panic": "media://images/characters/minh-nhan-vien/minh-nhan-vien_panic_v1.png",
-      "laughing": "media://images/characters/minh-nhan-vien/minh-nhan-vien_laughing_v1.png"
+      "laughing": "media://images/characters/minh-nhan-vien/minh-nhan-vien_laughing_v1.png",
+      "relieved": "media://images/characters/minh-nhan-vien/minh-nhan-vien_relieved_v1.png",
+      "proud": "media://images/characters/minh-nhan-vien/minh-nhan-vien_proud_v1.png"
     }
   },
-  "voice": { "provider": "elevenlabs", "voiceId": "TODO", "accent": "Nam", "notes": "Nói nhanh, hơi hụt hơi" },
-  "homeLocations": ["van-phong-tang-3"],
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "TODO",
+    "accent": "Nam",
+    "notes": "Nói nhanh, hơi hụt hơi"
+  },
+  "homeLocations": [
+    "van-phong-tang-3"
+  ],
   "usedAssets": []
 }
