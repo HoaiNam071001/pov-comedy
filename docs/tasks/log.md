@@ -13,3 +13,4 @@ Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** 
 - **2026-12-08** – Dùng Codex (extension VS Code) sinh `may-in-01_sheet_v1.png` (chờ người dùng duyệt); ghi cách gọi vào docs/07, thêm việc vào GĐ 1.
 - **2026-12-08** – Thêm nhân vật Ghế xoay (`data/characters/ghe-xoay.json`, sheet sinh bằng Codex gpt-6-luna sau khi so với sol); thêm `tools/blender/check_asset.py` (Blender 5.3 đã cài sẵn). Kiểm tra: validate + check-docs OK.
 - **2026-12-08** – Thêm `tools/blender/prepare_object.py` (model thô → .blend đúng quy ước + rig root/lid/eye_L/eye_R + pov_eye), hướng dẫn từng bước ở docs/05. Thử trên khối mẫu: check_asset đạt. Chưa thử trên model thật (chờ ảnh→3D).
+- **2026-12-08** – Người dùng duyệt 4 sheet (Máy in già, Sếp Hùng, Minh, Ghế xoay); chốt danh sách nhân vật GĐ 1. Bước tiếp: ảnh→3D cho Máy in già.
