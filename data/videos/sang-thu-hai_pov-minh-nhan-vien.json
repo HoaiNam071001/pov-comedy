@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "id": "sang-thu-hai_pov-minh-nhan-vien",
+  "scenario": "sang-thu-hai",
+  "pov": "minh-nhan-vien",
+  "title": "Sáng thứ Hai – POV: Minh",
+  "status": "planned",
+  "durationSec": null,
+  "file": "media://videos/sang-thu-hai_pov-minh-nhan-vien_v1.mp4",
+  "thumbnail": "media://images/videos/sang-thu-hai_pov-minh-nhan-vien_v1.jpg",
+  "subtitles": "media://videos/sang-thu-hai_pov-minh-nhan-vien_v1.vi.srt",
+  "youtubeId": null,
+  "cameos": [
+    {
+      "character": "sep-hung",
+      "at": 3.0
+    },
+    {
+      "character": "may-in-01",
+      "at": 40.0
+    }
+  ],
+  "production": {
+    "tools": [],
+    "prompts": [],
+    "costUsd": null,
+    "notes": "Góc máy vai Minh: chạy hụt hơi, hoảng khi bị gọi, đắc ý khi máy chạy."
+  }
+}

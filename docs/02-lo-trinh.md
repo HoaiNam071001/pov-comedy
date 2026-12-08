@@ -74,7 +74,7 @@ Mục tiêu: 3–4 phông nền (văn phòng, ngã tư, quán cà phê, chung c�
 
 Mục tiêu: 1 tình huống ra 3–5 video POV (motion-comic 2D), đăng thử để đo phản ứng. *Quy trình 8 bước ở `03-quy-trinh-san-xuat.md` còn viết cho 3D – sửa lại khi vào GĐ này.*
 
-- [ ] Viết kịch bản POV cho "Sáng thứ Hai" vào `stories/sang-thu-hai/`
+- [x] Viết kịch bản POV cho "Sáng thứ Hai" vào `stories/sang-thu-hai/` (3 POV: máy in, sếp Hùng, Minh)
 - [ ] Đi đủ 8 bước sản xuất (xem [03-quy-trinh-san-xuat.md](03-quy-trinh-san-xuat.md)), qua 3 cổng duyệt: storyboard, animatic, QC
 - [ ] Đăng TikTok / YouTube Shorts / Reels, điền `youtubeId`, `status = published`
 - [ ] Ghi chi phí mỗi tập
