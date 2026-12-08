@@ -77,8 +77,10 @@ Mục tiêu: 1 tình huống ra 3–5 video POV (motion-comic 2D), đăng thử 
 - [x] Viết kịch bản POV cho "Sáng thứ Hai" vào `stories/sang-thu-hai/` (3 POV: máy in, sếp Hùng, Minh)
 - [ ] Đi đủ 8 bước sản xuất (xem [03-quy-trinh-san-xuat.md](03-quy-trinh-san-xuat.md)), qua 3 cổng duyệt: storyboard, animatic, QC
   - [x] Sửa quy trình cho 2D / CapCut, chốt công cụ dựng
-  - [x] Storyboard 3 POV (`stories/sang-thu-hai/storyboard-*.md`) – **chờ duyệt (cổng 1)**
-  - [ ] Lồng tiếng, dựng animatic, QC
+  - [x] Storyboard 3 POV – đã duyệt (cổng 1)
+  - [x] Danh sách lồng tiếng `stories/sang-thu-hai/long-tieng.md` (22 dòng + 1 dòng sếp)
+  - [ ] Chốt giọng (`voiceId`) và thu / sinh 23 file thoại
+  - [ ] Dựng animatic, QC
 - [ ] Đăng TikTok / YouTube Shorts / Reels, điền `youtubeId`, `status = published`
 - [ ] Ghi chi phí mỗi tập
 
