@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "sep-hung",
   "name": "Sếp Hùng",
   "kind": "person",
@@ -7,11 +7,22 @@
   "personality": ["nghiêm", "sĩ diện", "mù công nghệ"],
   "catchphrase": "Cái này ai làm đấy?",
   "secret": "Không biết cách đổi giấy máy in.",
-  "prompt": "middle-aged Vietnamese manager, slicked hair, white shirt with tie, round glasses, stylized 3D cartoon",
+  "prompt": "middle-aged Vietnamese manager, slicked hair, white shirt with tie, round glasses, stylized detailed cartoon",
   "colors": ["#FFFFFF", "#8B1E3F"],
   "media": {
     "sheet": "media://images/characters/sep-hung_sheet_v1.png",
-    "model": "media://models/characters/sep-hung_v1.glb"
+    "views": {
+      "front": "media://images/characters/sep-hung/sep-hung_front_v1.png",
+      "three_quarter": "media://images/characters/sep-hung/sep-hung_three_quarter_v1.png",
+      "side": "media://images/characters/sep-hung/sep-hung_side_v1.png",
+      "back": "media://images/characters/sep-hung/sep-hung_back_v1.png"
+    },
+    "expressions": {
+      "stern": "media://images/characters/sep-hung/sep-hung_stern_v1.png",
+      "puzzled": "media://images/characters/sep-hung/sep-hung_puzzled_v1.png",
+      "shocked": "media://images/characters/sep-hung/sep-hung_shocked_v1.png",
+      "angry": "media://images/characters/sep-hung/sep-hung_angry_v1.png"
+    }
   },
   "voice": { "provider": "elevenlabs", "voiceId": "TODO", "accent": "Bắc", "notes": "Trầm, chậm, hay ngắt câu" },
   "homeLocations": ["van-phong-tang-3"],

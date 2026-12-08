@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "_comment": "Định nghĩa các loại dữ liệu. required = trường bắt buộc; refs = trường tham chiếu tới id của loại khác (mảng hoặc giá trị đơn).",
+  "schemaVersion": 2,
+  "_comment": "Định nghĩa các loại dữ liệu. required = trường bắt buộc (cho phép đường dẫn lồng, vd media.views.front); refs = trường tham chiếu tới id của loại khác (mảng hoặc giá trị đơn).",
   "types": {
     "location": {
       "dir": "locations",
@@ -9,7 +9,7 @@
     },
     "character": {
       "dir": "characters",
-      "required": ["schemaVersion", "id", "name", "kind", "role", "prompt", "media", "voice"],
+      "required": ["schemaVersion", "id", "name", "kind", "role", "prompt", "media.sheet", "media.views.front", "media.expressions", "voice"],
       "enums": { "kind": ["person", "object", "animal"] },
       "refs": { "homeLocations": "location", "usedAssets": "asset" }
     },

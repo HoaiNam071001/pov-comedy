@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "may-in-01",
   "name": "Máy in già",
   "kind": "object",
@@ -7,12 +7,27 @@
   "personality": ["mệt mỏi", "thâm thuý", "biết hết bí mật"],
   "catchphrase": "Lại kẹt giấy à? Không, là tôi kẹt cảm xúc.",
   "secret": "Biết ai in tài liệu cá nhân bằng máy công ty.",
-  "prompt": "old beige office printer with two round eyes on the display and a paper-tray mouth, stylized 3D cartoon",
-  "anthropomorphism": { "eyes": "trên màn hình LCD", "mouth": "khay giấy ra", "limbs": "không có" },
+  "prompt": "old beige office printer with two round eyes on the display and a paper-tray mouth, stylized detailed cartoon",
+  "anthropomorphism": {
+    "eyes": "trên màn hình LCD",
+    "mouth": "khay giấy ra",
+    "limbs": "không có"
+  },
   "colors": ["#D9CBB0", "#4A4A4A"],
   "media": {
     "sheet": "media://images/characters/may-in-01_sheet_v1.png",
-    "model": "media://models/characters/may-in-01_v1.glb"
+    "views": {
+      "front": "media://images/characters/may-in-01/may-in-01_front_v1.png",
+      "three_quarter": "media://images/characters/may-in-01/may-in-01_three_quarter_v1.png",
+      "side": "media://images/characters/may-in-01/may-in-01_side_v1.png",
+      "back": "media://images/characters/may-in-01/may-in-01_back_v1.png"
+    },
+    "expressions": {
+      "tired": "media://images/characters/may-in-01/may-in-01_tired_v1.png",
+      "sly": "media://images/characters/may-in-01/may-in-01_sly_v1.png",
+      "shocked": "media://images/characters/may-in-01/may-in-01_shocked_v1.png",
+      "angry": "media://images/characters/may-in-01/may-in-01_angry_v1.png"
+    }
   },
   "voice": { "provider": "elevenlabs", "voiceId": "TODO", "accent": "Trung", "notes": "Già, rè rè như máy" },
   "homeLocations": ["van-phong-tang-3"],

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "minh-nhan-vien",
   "name": "Minh",
   "kind": "person",
@@ -7,11 +7,22 @@
   "personality": ["lười biếng", "tốt bụng", "hay chống chế"],
   "catchphrase": "Em đang trên đường rồi ạ!",
   "secret": "Đặt ba cái báo thức nhưng tắt cả ba.",
-  "prompt": "young Vietnamese office worker, messy hair, oversized blue shirt, lanyard, stylized 3D cartoon",
+  "prompt": "young Vietnamese office worker, messy hair, oversized blue shirt, lanyard, stylized detailed cartoon",
   "colors": ["#3B6FB6", "#F2C14E"],
   "media": {
     "sheet": "media://images/characters/minh-nhan-vien_sheet_v1.png",
-    "model": "media://models/characters/minh-nhan-vien_v1.glb"
+    "views": {
+      "front": "media://images/characters/minh-nhan-vien/minh-nhan-vien_front_v1.png",
+      "three_quarter": "media://images/characters/minh-nhan-vien/minh-nhan-vien_three_quarter_v1.png",
+      "side": "media://images/characters/minh-nhan-vien/minh-nhan-vien_side_v1.png",
+      "back": "media://images/characters/minh-nhan-vien/minh-nhan-vien_back_v1.png"
+    },
+    "expressions": {
+      "tired": "media://images/characters/minh-nhan-vien/minh-nhan-vien_tired_v1.png",
+      "sheepish": "media://images/characters/minh-nhan-vien/minh-nhan-vien_sheepish_v1.png",
+      "panic": "media://images/characters/minh-nhan-vien/minh-nhan-vien_panic_v1.png",
+      "laughing": "media://images/characters/minh-nhan-vien/minh-nhan-vien_laughing_v1.png"
+    }
   },
   "voice": { "provider": "elevenlabs", "voiceId": "TODO", "accent": "Nam", "notes": "Nói nhanh, hơi hụt hơi" },
   "homeLocations": ["van-phong-tang-3"],

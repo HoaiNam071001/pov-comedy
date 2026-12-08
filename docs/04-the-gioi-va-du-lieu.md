@@ -1,4 +1,4 @@
-# Thế giới 3D, dữ liệu và lưu trữ
+# Thế giới, dữ liệu và lưu trữ
 
 ## 1. Nguyên tắc
 
@@ -9,28 +9,27 @@ Tách làm hai phần độc lập:
 | Phần | Là gì | Lưu ở đâu bây giờ | Lưu ở đâu khi lên web |
 |---|---|---|---|
 | **Metadata** | Mô tả thế giới: địa điểm, nhân vật, tình huống, video, asset | `data/*.json` trong repo (Git) | Vẫn là JSON (web tĩnh đọc trực tiếp) → sau này có thể import vào Postgres/Supabase |
-| **Media** | File nặng: model 3D, ảnh, video, âm thanh | `media/` trên máy (không commit) + backup ổ ngoài/Drive | Cloudflare R2 (file 3D, ảnh) + YouTube/Stream (video) |
+| **Media** | File nặng: ảnh nhân vật / phông nền, video, âm thanh | `media/` trên máy (không commit) + backup ổ ngoài/Drive | Cloudflare R2 (ảnh) + YouTube/Stream (video) |
 
 Metadata **không bao giờ chứa đường dẫn tuyệt đối**. Mọi file media được tham chiếu bằng **khoá logic**:
 
 ```
-media://models/may-in-01_v1.glb
+media://images/characters/may-in-01/may-in-01_front_v1.png
 ```
 
 Khoá này được dịch ra đường dẫn thật bởi `config/storage.json`:
 
-| Backend | `media://models/may-in-01_v1.glb` thành |
+| Backend | `media://images/characters/may-in-01/may-in-01_front_v1.png` thành |
 |---|---|
-| `local` | `./media/models/may-in-01_v1.glb` |
-| `r2` | `https://<cdn-cua-ban>/models/may-in-01_v1.glb` |
+| `local` | `./media/images/characters/may-in-01/may-in-01_front_v1.png` |
+| `r2` | `https://<cdn-cua-ban>/images/characters/may-in-01/may-in-01_front_v1.png` |
 
 → Chuyển lên web = upload thư mục `media/` lên R2 với cùng cấu trúc + đổi `"active": "r2"`. Không phải sửa file JSON nào.
 
 ## 2. Thế giới trên web (giai đoạn sau)
 
-- **Hai phiên bản thế giới**: bản nặng (Blender/Unreal) để render video; bản nhẹ (low-poly, `.glb` nén) để hiển thị trên web bằng Three.js / React Three Fiber.
-- **Trải nghiệm**: chọn địa điểm trên bản đồ 3D → kéo thanh thời gian → bấm nhân vật/đồ vật → phát video POV của nó ở tình huống đó.
-- Không stream Unreal trực tiếp (Pixel Streaming) vì tốn GPU server.
+- **Bỏ 3D (2026-12-08)**: nhân vật là ảnh 2D tách từ character sheet, phông nền là ảnh theo khung giờ; web 2D tương tác (cách thể hiện POV chốt ở GĐ 2 / 4).
+- **Trải nghiệm**: chọn địa điểm → kéo thanh thời gian → bấm nhân vật/đồ vật → phát video POV của nó ở tình huống đó.
 - Web tĩnh (Cloudflare Pages / GitHub Pages) đọc `data/*.json` → miễn phí, gần như không thể sập.
 
 ## 3. Mô hình dữ liệu
@@ -117,3 +116,7 @@ Chạy trước mỗi lần commit.
 - Cloudflare R2: 10 GB lưu trữ/tháng miễn phí, không tính phí băng thông tải xuống.
 - Supabase free: 500 MB database, 1 GB file, 2 dự án; tự tạm dừng nếu 7 ngày không có truy vấn → chỉ dùng cho phần tương tác, nội dung chính giữ ở JSON.
 - Video: YouTube nhúng là cách miễn phí nhất.
+
+## Nhân vật (schemaVersion 2)
+
+`media.sheet` (sheet gốc), `media.views` (`front`, `three_quarter`, `side`, `back`), `media.expressions` (tên biểu cảm → ảnh, tên tự do theo nhân vật). Location: `backgrounds` (timeSlot → ảnh nền, điền ở GĐ 2). Nâng từ v1: `scripts/migrate/002-sang-2d.mjs`.

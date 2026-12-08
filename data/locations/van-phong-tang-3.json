@@ -1,11 +1,11 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "van-phong-tang-3",
   "name": "Văn phòng tầng 3",
   "type": "indoor",
   "description": "Văn phòng mở 12 chỗ ngồi, một phòng họp kính, góc pantry và một cái máy in già.",
   "position": { "x": 12.0, "y": 0.0, "z": -4.5 },
   "thumbnail": "media://images/locations/van-phong-tang-3_v1.jpg",
-  "model": "media://models/locations/van-phong-tang-3_v1.glb",
-  "usedAssets": ["kenney-furniture-kit"]
+  "usedAssets": [],
+  "backgrounds": {}
 }

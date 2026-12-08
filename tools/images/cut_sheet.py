@@ -2,7 +2,8 @@
 
 Chạy: python tools/images/cut_sheet.py <id> [<id> ...]   (cần: pip install "rembg[cpu]" pillow numpy)
 Vào : media/images/characters/<id>_sheet_v1.png
-Ra  : media/images/characters/<id>/<id>_<ô>.png  (hàng 1: góc nhìn, hàng 2: biểu cảm)
+Ra  : media/images/characters/<id>/<id>_<ô>.png  (hàng 1: góc nhìn, hàng 2: expr_1..4)
+Sau đó đổi tên expr_N → tên biểu cảm + hậu tố _v1 như `scripts/migrate/002-sang-2d.mjs` (cho nhân vật mới: làm tay + ghi `media.expressions`).
 """
 import sys
 from pathlib import Path

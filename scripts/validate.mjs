@@ -71,7 +71,10 @@ for (const [type, def] of Object.entries(schema.types)) {
   for (const { file, data } of db[type].values()) {
     allRecords.push({ file, data });
     for (const field of def.required ?? []) {
-      if (data[field] === undefined) errors.push(`${rel(file)}: thiếu trường bắt buộc "${field}"`);
+      if (getValues(data, field).length === 0) errors.push(`${rel(file)}: thiếu trường bắt buộc "${field}"`);
+    }
+    if (data.schemaVersion !== undefined && data.schemaVersion !== schema.schemaVersion) {
+      errors.push(`${rel(file)}: schemaVersion ${data.schemaVersion} ≠ ${schema.schemaVersion} (chạy script trong scripts/migrate/)`);
     }
     for (const [field, allowed] of Object.entries(def.enums ?? {})) {
       if (data[field] !== undefined && !allowed.includes(data[field])) {
@@ -94,6 +97,7 @@ for (const [type, def] of Object.entries(schema.types)) {
     }
   }
 }
+if (world && world.schemaVersion !== schema.schemaVersion) errors.push(`data/world.json: schemaVersion ${world.schemaVersion} ≠ ${schema.schemaVersion}`);
 if (world) allRecords.push({ file: join(dataDir, 'world.json'), data: world });
 
 // 3. Kiểm tra file media (chỉ khi backend là local)

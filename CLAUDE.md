@@ -1,6 +1,6 @@
 # POV Comedy
 
-Series video hài "một tình huống – nhiều góc nhìn" dựng bằng nhân vật 3D, kèm web/app xem thế giới 3D và chọn POV. Dữ liệu JSON là nguồn gốc; file nặng ở `media/` (local, không commit).
+Series video hài "một tình huống – nhiều góc nhìn" dựng bằng nhân vật 2D (motion-comic từ character sheet), kèm web/app xem thế giới và chọn POV. Dữ liệu JSON là nguồn gốc; file nặng ở `media/` (local, không commit).
 
 ## Bắt đầu mỗi session
 
@@ -42,14 +42,14 @@ Chi tiết + quy tắc import: **`docs/08-cau-truc-thu-muc.md`**. Tóm tắt:
 - Mọi asset tải từ ngoài phải có `data/assets/<id>.json` với `source`, `license`, `commercialUse`.
 - Đổi cấu trúc dữ liệu → tăng `schemaVersion` + viết script chuyển đổi, không để hai kiểu cùng tồn tại.
 
-## Quy tắc asset 3D
+## Quy tắc asset 2D
 
-- Đơn vị **1 = 1 mét**, trục **Y lên**, nhân vật nhìn về **+Z**, gốc toạ độ ở **chân** (giữa hai bàn chân), đã *Apply transforms* trước khi xuất.
-- Tên file `<id>_v<n>.blend` (nguồn), `<id>_v<n>_hi.glb` (render), `<id>_v<n>.glb` (web, nén gltf-transform). Bản hi và bản web **cùng xương, cùng tên bone, cùng shape keys**.
-- Xương theo tên Mixamo (`mixamorig:Hips`…) cho người; đồ vật có bone `root` + bone riêng cho bộ phận động (`lid`, `eye_L`, `eye_R`).
-- Shape keys cố định (thiếu thì bỏ, không đặt tên khác): `eyes_blink`, `eyes_squint`, `eyes_wide`, `mouth_open`, `mouth_smile`, `mouth_frown`, `brow_angry`, `brow_sad`.
-- Mỗi nhân vật có **điểm mắt POV**: empty tên `pov_eye` (vị trí + hướng nhìn) – web / render đặt camera POV từ điểm này, không tự đoán toạ độ trong code.
-- Ngân sách web: một nhân vật ≤ 20k tam giác, texture 1K; cả cảnh `world-web` ≤ ~10 MB.
+*(Từ 2026-12-08 dự án bỏ 3D – xem `docs/tasks/decisions.md`.)*
+
+- Nhân vật = **character sheet** (`<id>_sheet_v1.png`, lưới 4×2: 4 góc nhìn + 4 biểu cảm) sinh bằng Codex, rồi tách nền bằng `tools/images/cut_sheet.py`.
+- Ảnh tách: `media/images/characters/<id>/<id>_<góc|biểu cảm>_v<n>.png`, PNG trong suốt. Góc cố định: `front`, `three_quarter`, `side`, `back`; biểu cảm đặt tên theo cảm xúc (`tired`, `shocked`…), liệt kê trong `media.expressions` của hồ sơ.
+- Mọi ảnh dùng chung một phong cách (hoạt hình chi tiết, theo Máy in già); đổi ảnh = tăng `_v<n>`, không ghi đè.
+- Ngân sách: mỗi ảnh tách ≤ ~1 MB khi đưa lên web; nền ảnh phông ≤ 2K.
 
 ## Quy tắc code (web / app / studio – từ GĐ 4)
 
