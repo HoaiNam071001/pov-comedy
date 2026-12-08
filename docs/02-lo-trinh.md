@@ -5,8 +5,8 @@
 | GĐ | Tên | Thời gian | Trạng thái |
 |---|---|---|---|
 | 0 | Nền tảng | Tuần 1 | ✅ Xong |
-| 1 | Nhân vật | Tuần 1–3 | ▶ Đang làm |
-| 2 | Thế giới khu phố | Tuần 3–6 | Chờ |
+| 1 | Nhân vật (2D) | Tuần 1–3 | ▶ Đang làm |
+| 2 | Bối cảnh 2D | Tuần 3–6 | Chờ |
 | 3 | Video MVP | Tuần 5–8 | Chờ |
 | 4 | Web xem thế giới | Tháng 3 | Chờ |
 | 5 | Studio nội bộ | Tháng 4+ | Chờ |
@@ -43,38 +43,35 @@ Mục tiêu: có repo, mô hình dữ liệu và quy ước để mọi bước 
 
 **Xong khi:** validate chạy sạch, cấu trúc `media/` thống nhất.
 
-## GĐ 1 – Nhân vật ▶
+## GĐ 1 – Nhân vật (2D) ▶
 
-Mục tiêu: chốt phong cách, dựng 4–5 nhân vật/đồ vật 3D có xương và giọng.
+*(Đổi hướng 2026-12-08: bỏ 3D, xem `decisions.md`.)*
 
-- [x] Chốt 4 quyết định: engine Blender, render thuần 3D cho MVP, giọng người thật + AI, phong cách hoạt hình chi tiết theo Máy in già (xem `decisions.md`)
-- [x] Chốt danh sách nhân vật: Máy in già, Sếp Hùng, Minh, Ghế xoay (đã có hồ sơ + sheet) + 0–1 nữa nếu cần
-- [ ] Sinh character sheet (ảnh) bằng Codex theo `prompt` trong `data/characters/*.json` – cách gọi ở `docs/07-tao-hinh-chat-luong-cao.md`; xong cả 4 (`may-in-01`, `sep-hung`, `minh-nhan-vien`, `ghe-xoay`), đã duyệt; model Codex: `gpt-6-luna`
-- [ ] Mỗi nhân vật đi đủ 6 bước: hồ sơ → concept → sheet → ảnh→3D → chỉnh & rig → giọng & duyệt
-- [ ] Cập nhật `data/characters/*.json` (prompt, media, voiceId)
-- [x] Thêm `.github/workflows/ci.yml` chạy validate + check-docs trên mỗi push / PR
-- [x] Quy tắc dự án: `CLAUDE.md`, skill `.claude/skills/`, hook trạng thái, `check-docs.mjs`, cấu trúc thư mục (`docs/08`)
-- [x] Tạo `tools/blender/check_asset.py`: kiểm quy ước asset (đơn vị, Apply transforms, gốc ở chân, tên bone, shape keys, `pov_eye`) – chạy `blender -b <file>.blend --python tools/blender/check_asset.py -- <person|object>`; `prepare_object.py` chuẩn hoá model thô của đồ vật + gắn rig khởi điểm (xem `docs/05`)
+Mục tiêu: 4 nhân vật dùng được cho video 2D từ character sheet đã duyệt, có giọng.
 
-Công cụ: AI ảnh (Codex), Meshy / Tripo / Hunyuan3D, Blender, Mixamo, ElevenLabs.
+- [x] Chốt phong cách hoạt hình chi tiết theo Máy in già; danh sách nhân vật: Máy in già, Sếp Hùng, Minh, Ghế xoay
+- [x] Sinh + duyệt 4 character sheet bằng Codex (`may-in-01`, `sep-hung`, `minh-nhan-vien`, `ghe-xoay`)
+- [ ] Từ mỗi sheet: tách nhân vật khỏi nền, bộ ảnh biểu cảm / góc nhìn cần dùng (sinh thêm bằng Codex nếu thiếu) *(người dùng yêu cầu 2026-12-08)*
+- [ ] Đổi hồ sơ `data/characters/*.json` + `schemas/schema.json` sang media 2D (bỏ rig / shape keys / `pov_eye`) – dùng skill `new-request` bước "đổi cấu trúc dữ liệu", tăng `schemaVersion` + script chuyển đổi
+- [ ] Giọng: thử 3 câu mỗi nhân vật (ElevenLabs)
+- [x] CI, quy tắc dự án, skill, `check-docs.mjs`
+- [~] 3D (Blender, rig, `check_asset.py`): **tạm bỏ**, giữ code trong `tools/blender/`
 
-**Xong khi:** mỗi nhân vật xoay 4 góc vẫn nhận ra, cùng phong cách, có giọng đọc thử 3 câu.
+**Xong khi:** mỗi nhân vật có bộ ảnh biểu cảm nhận ra được, cùng phong cách, có giọng đọc thử 3 câu.
 
-## GĐ 2 – Thế giới khu phố
+## GĐ 2 – Bối cảnh 2D
 
-Mục tiêu: khu phố 3–4 địa điểm, ánh sáng đổi theo giờ, camera đặt sẵn.
+Mục tiêu: 3–4 phông nền (văn phòng, ngã tư, quán cà phê, chung cư) cùng phong cách nhân vật, theo giờ trong ngày.
 
-- [ ] Chọn bộ asset (Kenney, Quaternius, Megascans, Poly Haven), ghi vào `data/assets/`
-- [ ] Dựng văn phòng tầng 3 trước, sau đó ngã tư, quán cà phê, chung cư
-- [ ] Ánh sáng 5 khung giờ (sáng, trưa, chiều, tối, đêm)
-- [ ] Xuất bản nhẹ cho web bằng gltf-transform (Draco/Meshopt, KTX2)
-- [ ] `data/locations/*.json` cho từng địa điểm
+- [ ] Sinh phông nền bằng Codex theo phong cách sheet, mỗi địa điểm vài góc + 5 khung giờ (sáng, trưa, chiều, tối, đêm)
+- [ ] `data/locations/*.json` trỏ tới ảnh nền qua `media://`
+- [ ] Chốt cách thể hiện "POV" bằng 2D (góc nhìn ảnh nền từ chỗ nhân vật đứng) – ghi `decisions.md`
 
-**Xong khi:** render 1 địa điểm ở 5 khung giờ; `world-web_v1.glb` dưới ~10 MB.
+**Xong khi:** văn phòng có đủ 5 khung giờ, nhân vật đặt vào nền vẫn hợp phong cách.
 
 ## GĐ 3 – Video MVP
 
-Mục tiêu: 1 tình huống ra 3–5 video POV, đăng thử để đo phản ứng.
+Mục tiêu: 1 tình huống ra 3–5 video POV (motion-comic 2D), đăng thử để đo phản ứng. *Quy trình 8 bước ở `03-quy-trinh-san-xuat.md` còn viết cho 3D – sửa lại khi vào GĐ này.*
 
 - [ ] Viết kịch bản POV cho "Sáng thứ Hai" vào `stories/sang-thu-hai/`
 - [ ] Đi đủ 8 bước sản xuất (xem [03-quy-trinh-san-xuat.md](03-quy-trinh-san-xuat.md)), qua 3 cổng duyệt: storyboard, animatic, QC
@@ -85,7 +82,7 @@ Mục tiêu: 1 tình huống ra 3–5 video POV, đăng thử để đo phản �
 
 ## GĐ 4 – Web xem thế giới
 
-Mục tiêu: người xem chọn địa điểm, giờ, POV trên bản đồ 3D.
+Mục tiêu: người xem chọn địa điểm, giờ, POV. *Bỏ 3D: R3F / `packages/world3d` thay bằng cảnh 2D; chốt lại khi vào GĐ này.*
 
 - [ ] Chuyển repo sang pnpm workspaces theo `docs/08-cau-truc-thu-muc.md`: `apps/web`, `packages/schema`, `packages/core`, `packages/world3d`, `packages/ui`, `packages/i18n`, `packages/config`
 - [ ] Chuyển `scripts/lib/media.mjs` vào `packages/schema` (`resolveMedia`), `validate.mjs` dùng lại schema zod
