@@ -18,6 +18,20 @@ Bắt đầu với **Máy in già** (`may-in-01`): hình khối đơn giản, d�
    - Chạy `node scripts/validate.mjs`
 6. **Ra 3D (tuỳ chọn)** – đưa mặt trước (hoặc nhiều góc) vào Meshy / Tripo → tải `.glb` → `media/models/characters/<id>_raw_v1.glb` → mở thử trong Blender.
 
+## Từ sheet đến model dùng được (đồ vật, vd Máy in già)
+
+1. **Ảnh → 3D (người dùng làm trên web):** đưa mặt trước của sheet (cắt từ `<id>_sheet_v1.png`) vào Meshy / Tripo / Hunyuan3D, tải `.glb` → `media/models/characters/<id>_raw_v1.glb`.
+2. **Chuẩn hoá (script):**
+   ```bash
+   blender -b --python tools/blender/prepare_object.py -- media/models/characters/<id>_raw_v1.glb media/models/characters/<id>_v1.blend 0.45
+   ```
+   Script đặt chiều cao (mét), gốc ở chân, Apply transforms, thêm armature (`root`, `lid`, `eye_L`, `eye_R`) và empty `pov_eye`.
+3. **Chỉnh tay trong Blender:** kéo bone `lid` / `eye_*` và `pov_eye` về đúng chỗ; sửa lưới, vật liệu, tạo shape keys (tên chuẩn ở `CLAUDE.md`).
+4. **Kiểm:** `blender -b <id>_v1.blend --python tools/blender/check_asset.py -- object` → phải "✓ Đạt quy ước asset".
+5. Xuất `<id>_v1_hi.glb` (render) và bản web (gltf-transform) – xem `docs/07-tao-hinh-chat-luong-cao.md`.
+
+Người (Sếp Hùng, Minh) dùng Mixamo để rig (xương `mixamorig:*`), chưa có script chuẩn hoá riêng.
+
 ## Prompt mẫu
 
 ### Máy in già (`may-in-01`)

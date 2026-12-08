@@ -54,7 +54,7 @@ Mục tiêu: chốt phong cách, dựng 4–5 nhân vật/đồ vật 3D có xư
 - [ ] Cập nhật `data/characters/*.json` (prompt, media, voiceId)
 - [x] Thêm `.github/workflows/ci.yml` chạy validate + check-docs trên mỗi push / PR
 - [x] Quy tắc dự án: `CLAUDE.md`, skill `.claude/skills/`, hook trạng thái, `check-docs.mjs`, cấu trúc thư mục (`docs/08`)
-- [x] Tạo `tools/blender/check_asset.py`: kiểm quy ước asset (đơn vị, Apply transforms, gốc ở chân, tên bone, shape keys, `pov_eye`) – chạy `blender -b <file>.blend --python tools/blender/check_asset.py -- <person|object>`
+- [x] Tạo `tools/blender/check_asset.py`: kiểm quy ước asset (đơn vị, Apply transforms, gốc ở chân, tên bone, shape keys, `pov_eye`) – chạy `blender -b <file>.blend --python tools/blender/check_asset.py -- <person|object>`; `prepare_object.py` chuẩn hoá model thô của đồ vật + gắn rig khởi điểm (xem `docs/05`)
 
 Công cụ: AI ảnh (Codex), Meshy / Tripo / Hunyuan3D, Blender, Mixamo, ElevenLabs.
 
