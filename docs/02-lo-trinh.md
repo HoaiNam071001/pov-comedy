@@ -48,13 +48,13 @@ Mục tiêu: có repo, mô hình dữ liệu và quy ước để mọi bước 
 Mục tiêu: chốt phong cách, dựng 4–5 nhân vật/đồ vật 3D có xương và giọng.
 
 - [x] Chốt 4 quyết định: engine Blender, render thuần 3D cho MVP, giọng người thật + AI, phong cách hoạt hình chi tiết theo Máy in già (xem `decisions.md`)
-- [ ] Chốt danh sách nhân vật: Máy in già, Sếp Hùng, Minh, + 1–2 (ví dụ Ghế xoay)
-- [ ] Sinh character sheet (ảnh) bằng Codex theo `prompt` trong `data/characters/*.json` – cách gọi ở `docs/07-tao-hinh-chat-luong-cao.md`; xong: `may-in-01` (chờ duyệt), còn `sep-hung`, `minh-nhan-vien`
+- [ ] Chốt danh sách nhân vật: Máy in già, Sếp Hùng, Minh, Ghế xoay (đã có hồ sơ + sheet) + 0–1 nữa nếu cần
+- [ ] Sinh character sheet (ảnh) bằng Codex theo `prompt` trong `data/characters/*.json` – cách gọi ở `docs/07-tao-hinh-chat-luong-cao.md`; xong cả 4 (`may-in-01`, `sep-hung`, `minh-nhan-vien`, `ghe-xoay`), chờ người dùng duyệt ảnh; model Codex: `gpt-6-luna`
 - [ ] Mỗi nhân vật đi đủ 6 bước: hồ sơ → concept → sheet → ảnh→3D → chỉnh & rig → giọng & duyệt
 - [ ] Cập nhật `data/characters/*.json` (prompt, media, voiceId)
 - [x] Thêm `.github/workflows/ci.yml` chạy validate + check-docs trên mỗi push / PR
 - [x] Quy tắc dự án: `CLAUDE.md`, skill `.claude/skills/`, hook trạng thái, `check-docs.mjs`, cấu trúc thư mục (`docs/08`)
-- [ ] Tạo `tools/blender/` khi làm nhân vật đầu tiên: script kiểm quy ước asset (đơn vị, trục, tên bone, shape keys, `pov_eye`)
+- [x] Tạo `tools/blender/check_asset.py`: kiểm quy ước asset (đơn vị, Apply transforms, gốc ở chân, tên bone, shape keys, `pov_eye`) – chạy `blender -b <file>.blend --python tools/blender/check_asset.py -- <person|object>`
 
 Công cụ: AI ảnh (Codex), Meshy / Tripo / Hunyuan3D, Blender, Mixamo, ElevenLabs.
 
