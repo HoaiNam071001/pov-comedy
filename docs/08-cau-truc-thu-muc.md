@@ -26,8 +26,9 @@ pov-comedy/
 │  └─ mobile/            GĐ 6 – Expo
 │
 ├─ tools/                CÔNG CỤ PIPELINE – GĐ 1+
-│  ├─ blender/           script Python cho Blender: kiểm quy ước asset, xuất glb hi / web
-│  └─ gltf/              gltf-transform: nén, giảm lưới, kiểm ngân sách
+│  ├─ blender/           script Python cho Blender: kiểm quy ước asset, dựng / chuẩn hoá model, xuất glb hi / web
+│  ├─ gltf/              gltf-transform: nén, giảm lưới, kiểm ngân sách
+│  └─ media-browser/     trình xem media nội bộ (node server.mjs): xem ảnh / video, mở .blend bằng Blender, tab Kế hoạch
 ├─ scripts/              Script repo: validate.mjs, check-docs.mjs, session-status.sh, lib/
 ├─ docs/                 Tài liệu, prototype/, tasks/ (decisions, checks, log)
 └─ .claude/              Skill + hook cho Claude Code

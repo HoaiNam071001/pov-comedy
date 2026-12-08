@@ -14,3 +14,4 @@ Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** 
 - **2026-12-08** – Thêm nhân vật Ghế xoay (`data/characters/ghe-xoay.json`, sheet sinh bằng Codex gpt-6-luna sau khi so với sol); thêm `tools/blender/check_asset.py` (Blender 5.3 đã cài sẵn). Kiểm tra: validate + check-docs OK.
 - **2026-12-08** – Thêm `tools/blender/prepare_object.py` (model thô → .blend đúng quy ước + rig root/lid/eye_L/eye_R + pov_eye), hướng dẫn từng bước ở docs/05. Thử trên khối mẫu: check_asset đạt. Chưa thử trên model thật (chờ ảnh→3D).
 - **2026-12-08** – Người dùng duyệt 4 sheet (Máy in già, Sếp Hùng, Minh, Ghế xoay); chốt danh sách nhân vật GĐ 1. Bước tiếp: ảnh→3D cho Máy in già.
+- **2026-12-08** – Thêm `tools/media-browser/` (xem media, mở Blender, tab Kế hoạch) và `tools/blender/build_may_in.py` (Luna dựng Máy in già thô từ khối, check_asset đạt). Mới thử bằng curl (list, chặn ../, chặn không token / host lạ), chưa mở trên trình duyệt.

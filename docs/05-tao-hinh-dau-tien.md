@@ -32,6 +32,14 @@ Bắt đầu với **Máy in già** (`may-in-01`): hình khối đơn giản, d�
 
 Người (Sếp Hùng, Minh) dùng Mixamo để rig (xương `mixamorig:*`), chưa có script chuẩn hoá riêng.
 
+## Xem file media và mở bằng Blender
+
+```bash
+node tools/media-browser/server.mjs      # rồi mở http://127.0.0.1:4173
+```
+
+Tab **Media**: duyệt `media/`, xem ảnh / video / âm thanh, bấm **Mở bằng Blender** cho `.blend` / `.glb`. Tab **Kế hoạch**: tiến độ từng giai đoạn từ `docs/02-lo-trinh.md` và việc chờ thử tay từ `docs/tasks/checks.md`. Chỉ nghe localhost.
+
 ## Prompt mẫu
 
 ### Máy in già (`may-in-01`)
