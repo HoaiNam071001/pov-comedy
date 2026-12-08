@@ -42,6 +42,7 @@ docs/                                Tài liệu, prototype/, tasks/ (decisions,
 ## Quy tắc dự án
 
 - [CLAUDE.md](CLAUDE.md) – quy tắc dữ liệu, asset 3D, code, UI, Git.
+- [AGENTS.md](AGENTS.md) – cho Codex / agent khác: trỏ về CLAUDE.md, thứ tự đọc, ranh giới (nhánh riêng, không push).
 - Skill trong `.claude/skills/`: `implement-step`, `new-request`, `add-character`, `add-scenario`, `add-asset`, `fix-bug`, `senior-review`, `wrap-up`.
 - CI (`.github/workflows/ci.yml`): validate + check-docs mỗi push / PR.
 
