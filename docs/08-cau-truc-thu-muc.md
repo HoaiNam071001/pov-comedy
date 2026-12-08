@@ -27,6 +27,7 @@ pov-comedy/
 │
 ├─ tools/                CÔNG CỤ PIPELINE – GĐ 1+
 │  ├─ images/            xử lý ảnh: cut_sheet.py tách nền character sheet
+│  ├─ video/             animatic.py dựng bản thô từ shot JSON (stories/*/animatic/)
 │  ├─ gltf/              gltf-transform: nén, giảm lưới, kiểm ngân sách
 │  └─ media-browser/     trình xem media nội bộ (node server.mjs): xem ảnh / video, tab Kế hoạch
 ├─ scripts/              Script repo: validate.mjs, check-docs.mjs, session-status.sh, lib/

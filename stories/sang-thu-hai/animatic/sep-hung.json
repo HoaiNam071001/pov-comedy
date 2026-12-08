@@ -1,0 +1,260 @@
+{
+ "id": "sang-thu-hai_pov-sep-hung",
+ "location": "van-phong-tang-3",
+ "timeSlot": "sang",
+ "povName": "Sếp Hùng",
+ "shots": [
+  {
+   "start": 0,
+   "end": 6,
+   "cam": [
+    [
+     0.792,
+     0.58,
+     1.18
+    ],
+    [
+     0.8,
+     0.58,
+     1.27
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "tired",
+     "x": 0.84,
+     "y": 0.6,
+     "h": 0.16
+    },
+    {
+     "char": "sep-hung",
+     "pose": "stern",
+     "x": 0.752,
+     "y": 0.85,
+     "h": 0.22
+    }
+   ],
+   "caption": "Họp tám giờ mười lăm. Bốn mươi trang. Dễ."
+  },
+  {
+   "start": 6,
+   "end": 12,
+   "cam": [
+    [
+     0.832,
+     0.58,
+     1.36
+    ],
+    [
+     0.768,
+     0.62,
+     1.24
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "pained",
+     "x": 0.84,
+     "y": 0.6,
+     "h": 0.16,
+     "shake": 3
+    },
+    {
+     "char": "sep-hung",
+     "pose": "puzzled",
+     "x": 0.76,
+     "y": 0.85,
+     "h": 0.22
+    }
+   ],
+   "caption": "Sao nó dừng? Bình tĩnh. Trưởng phòng thì không nhìn máy in lâu quá."
+  },
+  {
+   "start": 12,
+   "end": 20,
+   "cam": [
+    [
+     0.808,
+     0.58,
+     1.36
+    ],
+    [
+     0.808,
+     0.58,
+     1.42
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "pained",
+     "x": 0.84,
+     "y": 0.6,
+     "h": 0.16
+    },
+    {
+     "char": "sep-hung",
+     "pose": "flustered",
+     "x": 0.768,
+     "y": 0.9,
+     "h": 0.275
+    }
+   ],
+   "caption": "Khay nào là khay giấy? Không được để ai thấy."
+  },
+  {
+   "start": 20,
+   "end": 28,
+   "cam": [
+    [
+     0.704,
+     0.55,
+     1.06
+    ],
+    [
+     0.724,
+     0.55,
+     1.12
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "tired",
+     "x": 0.84,
+     "y": 0.6,
+     "h": 0.16
+    },
+    {
+     "char": "sep-hung",
+     "pose": "stern",
+     "x": 0.784,
+     "y": 0.8,
+     "h": 0.187
+    },
+    {
+     "char": "minh-nhan-vien",
+     "pose": "panic",
+     "x": 0.536,
+     "y": 0.82,
+     "h": 0.24,
+     "move": [
+      0.664,
+      0.82
+     ]
+    }
+   ],
+   "caption": "\"Cậu biết sửa máy in không?\" – nói như công việc, đừng lộ là cầu cứu."
+  },
+  {
+   "start": 28,
+   "end": 36,
+   "cam": [
+    [
+     0.768,
+     0.6,
+     1.27
+    ],
+    [
+     0.768,
+     0.6,
+     1.33
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "sep-hung",
+     "pose": "flustered",
+     "x": 0.752,
+     "y": 0.9,
+     "h": 0.303
+    },
+    {
+     "char": "minh-nhan-vien",
+     "pose": "panic",
+     "x": 0.616,
+     "y": 0.82,
+     "h": 0.208
+    }
+   ],
+   "caption": "Nếu cậu ta không sửa được, mình mất mặt."
+  },
+  {
+   "start": 36,
+   "end": 42,
+   "cam": [
+    [
+     0.792,
+     0.6,
+     1.24
+    ],
+    [
+     0.816,
+     0.6,
+     1.3
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "shocked",
+     "x": 0.84,
+     "y": 0.6,
+     "h": 0.16,
+     "shake": 5
+    },
+    {
+     "char": "minh-nhan-vien",
+     "pose": "panic",
+     "x": 0.712,
+     "y": 0.88,
+     "h": 0.198
+    },
+    {
+     "char": "sep-hung",
+     "pose": "shocked",
+     "x": 0.776,
+     "y": 0.9,
+     "h": 0.22
+    }
+   ],
+   "caption": "Một. Cái. Vỗ.",
+   "note": "SFX: bốp!"
+  },
+  {
+   "start": 42,
+   "end": 48,
+   "cam": [
+    [
+     0.768,
+     0.62,
+     1.27
+    ],
+    [
+     0.768,
+     0.62,
+     1.36
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "sep-hung",
+     "pose": "impressed",
+     "x": 0.752,
+     "y": 0.9,
+     "h": 0.303
+    },
+    {
+     "char": "minh-nhan-vien",
+     "pose": "proud",
+     "x": 0.64,
+     "y": 0.88,
+     "h": 0.187
+    }
+   ],
+   "caption": "Thiên tài. Từ nay máy in giao cho cậu."
+  }
+ ]
+}

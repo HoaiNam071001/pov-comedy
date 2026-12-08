@@ -16,3 +16,4 @@ Mới nhất ở trên. Người dùng thử xong → tick `[x]` + ghi `log.md`.
 - [x] Duyệt 4 sheet (Máy in già, Sếp Hùng, Minh, Ghế xoay): đủ 4 góc + 4 biểu cảm, cùng phong cách, không chữ lẫn
 - [x] Chép `media/images/compare/luna/ghe-xoay_sheet.png` → `media/images/characters/ghe-xoay_sheet_v1.png` (Claude bị chặn ghi `media/`)
 - [x] GĐ 3: Duyệt storyboard 3 POV trong stories/sang-thu-hai/storyboard-*.md (cổng 1) trước khi dựng
+- [ ] GĐ 3: Xem 3 animatic ở `media/videos/animatic/sang-thu-hai_pov-*_animatic_v1.mp4` (nhịp, bố cục, phụ đề, thứ tự thông tin) – duyệt cổng 2 hoặc ghi shot cần sửa

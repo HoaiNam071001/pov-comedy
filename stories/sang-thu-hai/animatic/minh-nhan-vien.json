@@ -1,0 +1,241 @@
+{
+ "id": "sang-thu-hai_pov-minh-nhan-vien",
+ "location": "van-phong-tang-3",
+ "timeSlot": "sang",
+ "povName": "Minh",
+ "shots": [
+  {
+   "start": 0,
+   "end": 7,
+   "cam": [
+    [
+     0.584,
+     0.6,
+     1.15
+    ],
+    [
+     0.784,
+     0.6,
+     1.15
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "minh-nhan-vien",
+     "pose": "tired",
+     "x": 0.564,
+     "y": 0.88,
+     "h": 0.176,
+     "move": [
+      0.844,
+      0.88
+     ]
+    }
+   ],
+   "caption": "Ba cái báo thức. Mình tắt cả ba.",
+   "dim": 0.45,
+   "note": "nền mờ: chưa vào tới"
+  },
+  {
+   "start": 7,
+   "end": 14,
+   "cam": [
+    [
+     0.704,
+     0.6,
+     1.36
+    ],
+    [
+     0.704,
+     0.6,
+     1.48
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "minh-nhan-vien",
+     "pose": "panic",
+     "x": 0.704,
+     "y": 0.9,
+     "h": 0.33,
+     "shake": 2
+    }
+   ],
+   "caption": "Trễ năm phút thôi. Chưa ai để ý đâu.",
+   "dim": 0.45
+  },
+  {
+   "start": 14,
+   "end": 21,
+   "cam": [
+    [
+     0.624,
+     0.6,
+     1.15
+    ],
+    [
+     0.684,
+     0.6,
+     1.15
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "minh-nhan-vien",
+     "pose": "panic",
+     "x": 0.564,
+     "y": 0.9,
+     "h": 0.187,
+     "move": [
+      0.684,
+      0.9
+     ]
+    }
+   ],
+   "caption": "Thang máy hỏng, leo bộ. Sếp mà thấy là xong.",
+   "dim": 0.2
+  },
+  {
+   "start": 21,
+   "end": 29,
+   "cam": [
+    [
+     0.724,
+     0.58,
+     1.12
+    ],
+    [
+     0.744,
+     0.58,
+     1.18
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "tired",
+     "x": 0.84,
+     "y": 0.6,
+     "h": 0.16
+    },
+    {
+     "char": "sep-hung",
+     "pose": "stern",
+     "x": 0.792,
+     "y": 0.82,
+     "h": 0.187
+    },
+    {
+     "char": "minh-nhan-vien",
+     "pose": "sheepish",
+     "x": 0.664,
+     "y": 0.86,
+     "h": 0.187
+    }
+   ],
+   "caption": "\"Cậu biết sửa máy in không?\" – Dạ biết ạ! (Không.)"
+  },
+  {
+   "start": 29,
+   "end": 37,
+   "cam": [
+    [
+     0.816,
+     0.6,
+     1.36
+    ],
+    [
+     0.824,
+     0.6,
+     1.45
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "shocked",
+     "x": 0.84,
+     "y": 0.74,
+     "h": 0.187,
+     "shake": 5
+    },
+    {
+     "char": "minh-nhan-vien",
+     "pose": "panic",
+     "x": 0.76,
+     "y": 0.9,
+     "h": 0.275
+    }
+   ],
+   "caption": "Mình vỗ vì mình cuống.",
+   "note": "SFX: bốp!"
+  },
+  {
+   "start": 37,
+   "end": 44,
+   "cam": [
+    [
+     0.792,
+     0.6,
+     1.24
+    ],
+    [
+     0.792,
+     0.6,
+     1.24
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "may-in-01",
+     "pose": "smug",
+     "x": 0.84,
+     "y": 0.6,
+     "h": 0.16
+    },
+    {
+     "char": "sep-hung",
+     "pose": "impressed",
+     "x": 0.784,
+     "y": 0.9,
+     "h": 0.22
+    },
+    {
+     "char": "minh-nhan-vien",
+     "pose": "relieved",
+     "x": 0.688,
+     "y": 0.9,
+     "h": 0.22
+    }
+   ],
+   "caption": "Nó chạy. Thôi, nhận luôn.",
+   "note": "SFX: giấy nhả ra"
+  },
+  {
+   "start": 44,
+   "end": 48,
+   "cam": [
+    [
+     0.704,
+     0.62,
+     1.36
+    ],
+    [
+     0.704,
+     0.62,
+     1.54
+    ]
+   ],
+   "sprites": [
+    {
+     "char": "minh-nhan-vien",
+     "pose": "proud",
+     "x": 0.704,
+     "y": 0.9,
+     "h": 0.33
+    }
+   ],
+   "caption": "Em đang trên đường rồi ạ!"
+  }
+ ]
+}

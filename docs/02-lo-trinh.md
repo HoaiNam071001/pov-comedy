@@ -79,8 +79,9 @@ Mục tiêu: 1 tình huống ra 3–5 video POV (motion-comic 2D), đăng thử 
   - [x] Sửa quy trình cho 2D / CapCut, chốt công cụ dựng
   - [x] Storyboard 3 POV – đã duyệt (cổng 1)
   - [x] Danh sách lồng tiếng `stories/sang-thu-hai/long-tieng.md` (22 dòng + 1 dòng sếp)
-  - [ ] Chốt giọng (`voiceId`) và thu / sinh 23 file thoại
-  - [ ] Dựng animatic, QC
+  - [x] Dựng animatic 3 POV bằng `tools/video/animatic.py` (shot ở `stories/sang-thu-hai/animatic/*.json`, ra `media/videos/animatic/`) – **chờ duyệt (cổng 2)**
+  - [ ] Người dùng tự thu 23 file thoại theo `long-tieng.md`
+  - [ ] Dựng bản tinh ở CapCut (ghép giọng, SFX, nhạc), QC
 - [ ] Đăng TikTok / YouTube Shorts / Reels, điền `youtubeId`, `status = published`
 - [ ] Ghi chi phí mỗi tập
 

@@ -32,3 +32,4 @@ Chỉ thêm dòng bằng `>>`, không sửa dòng cũ. Mẫu: `- **YYYY-MM-DD** 
 - 2026-12-08: GĐ 3 – viết 3 kịch bản POV sang-thu-hai + bản ghi video POV Minh
 - 2026-12-08: GĐ 3 – chốt CapCut, sửa quy trình 2D, viết storyboard 3 POV
 - 2026-12-08: GĐ 3 – duyệt storyboard (cổng 1), viết danh sách lồng tiếng
+- 2026-12-08: GĐ 3 – thêm tools/video/animatic.py, dựng animatic 3 POV Sáng thứ Hai
