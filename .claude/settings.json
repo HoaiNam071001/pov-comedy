@@ -26,7 +26,6 @@
       "Bash(git branch:*)"
     ],
     "deny": [
-      "Read(./media/**)",
       "Read(./**/node_modules/**)",
       "Read(./pnpm-lock.yaml)",
       "Read(./**/dist/**)",
