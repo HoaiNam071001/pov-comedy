@@ -24,8 +24,10 @@ Codex cài qua extension VS Code nên không có trong PATH; binary nằm trong 
 
 ```bash
 C=$(ls -d ~/.vscode/extensions/openai.chatgpt-*/bin/macos-aarch64/codex | tail -1)
-"$C" exec -s workspace-write -C "$PWD" "<prompt>"
+"$C" exec -m gpt-6-luna -c model_reasoning_effort=low -s workspace-write -C "$PWD" "<prompt>"
 ```
+
+Dùng model tiết kiệm `gpt-6-luna` (mặc định `gpt-6.2-sol` đắt hơn, không cần cho việc chỉ gọi công cụ tạo ảnh). Xem danh sách model: `"$C" debug models`.
 
 - Prompt: lấy `prompt` + `colors` + `personality` từ `data/characters/<id>.json`; yêu cầu sheet 4 góc nhìn + 4 biểu cảm, nền xám, không chữ, phong cách hoạt hình 3D chi tiết như Máy in già; chỉ cho ghi đúng một file đích.
 - Một sheet mất vài phút. Ảnh nằm trong `media/` (local, không commit) – người dùng duyệt bằng mắt trước khi sang bước ảnh → 3D.
